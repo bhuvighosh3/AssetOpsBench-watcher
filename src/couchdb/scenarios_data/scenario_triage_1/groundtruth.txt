@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-CH6-001", "action": "wake_investigator", "failure_mode": "condenser water-side fouling", "failure_code": "FC004", "urgency": 3, "covered_by_wo": false, "same_root_cause": {"yes": true, "related_alarm": "ALR-CH6-002"}}

@@ -1,0 +1,82 @@
+[
+  {
+    "rule_id": "RULE_CH_FLOW_LOW",
+    "description": "Condenser water flow below minimum threshold",
+    "equipment_class": "chiller",
+    "sensor": "Condenser Water Flow",
+    "condition": "below",
+    "threshold": 50.0,
+    "threshold_unit": "GPM",
+    "severity": 3
+  },
+  {
+    "rule_id": "RULE_CH_EFF_DROP",
+    "description": "Chiller efficiency degradation beyond tolerance",
+    "equipment_class": "chiller",
+    "sensor": "Efficiency",
+    "condition": "below",
+    "threshold": 0.75,
+    "threshold_unit": "ratio",
+    "severity": 2
+  },
+  {
+    "rule_id": "RULE_CH_TEMP_HIGH",
+    "description": "Condenser water temperature exceeds safe operating limit",
+    "equipment_class": "chiller",
+    "sensor": "Condenser Water Temperature",
+    "condition": "above",
+    "threshold": 95.0,
+    "threshold_unit": "F",
+    "severity": 4
+  },
+  {
+    "rule_id": "RULE_CH_APPROACH_HIGH",
+    "description": "Evaporator approach temperature abnormally high",
+    "equipment_class": "chiller",
+    "sensor": "Evaporator Temperature",
+    "condition": "above",
+    "threshold": 5.0,
+    "threshold_unit": "delta_F",
+    "severity": 2
+  },
+  {
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "description": "Excessive vibration detected on pump",
+    "equipment_class": "pump",
+    "sensor": "vibration_rms",
+    "condition": "above",
+    "threshold": 7.1,
+    "threshold_unit": "mm/s",
+    "severity": 3
+  },
+  {
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "description": "Discharge pressure below expected operating range",
+    "equipment_class": "pump",
+    "sensor": "PS1",
+    "condition": "below",
+    "threshold": 100.0,
+    "threshold_unit": "bar",
+    "severity": 3
+  },
+  {
+    "rule_id": "RULE_PUMP_FLOW_LOW",
+    "description": "Volume flow below minimum threshold",
+    "equipment_class": "pump",
+    "sensor": "FS1",
+    "condition": "below",
+    "threshold": 1.5,
+    "threshold_unit": "l/min",
+    "severity": 2
+  },
+  {
+    "rule_id": "RULE_MOTOR_CURR_HIGH",
+    "description": "Motor current draw exceeds rated value",
+    "equipment_class": "motor",
+    "sensor": "motor_current",
+    "condition": "above",
+    "threshold": 15.0,
+    "threshold_unit": "A",
+    "severity": 4
+  }
+]

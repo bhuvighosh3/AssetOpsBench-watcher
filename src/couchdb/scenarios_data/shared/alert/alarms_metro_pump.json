@@ -1,0 +1,38 @@
+[
+  {
+    "alert_id": "ALR-MP1-001",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-05-03T11:00:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Discharge pressure below threshold (85.3 bar < 100 bar)",
+    "sensor_snapshot": {
+      "PS1": 85.3,
+      "PS2": 92.1,
+      "FS1": 1.8
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.42
+  },
+  {
+    "alert_id": "ALR-MP1-002",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_FLOW_LOW",
+    "start_time": "2020-05-03T11:05:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Volume flow below threshold (1.2 l/min < 1.5 l/min)",
+    "sensor_snapshot": {
+      "FS1": 1.2,
+      "PS1": 85.3,
+      "FS2": 4.1
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.38
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "alert_id": "ALR-P3-001",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-05-01T13:20:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Excessive vibration on Pump 3 (8.4 mm/s > 7.1 mm/s threshold)",
+    "sensor_snapshot": {
+      "vibration_rms": 8.4,
+      "vibration_peak": 14.2
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.55
+  },
+  {
+    "alert_id": "ALR-P3-002",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-04-28T08:10:00+00:00",
+    "end_time": "2020-04-28T10:00:00+00:00",
+    "severity": 3,
+    "state": "acknowledged",
+    "description": "Excessive vibration on Pump 3 (7.9 mm/s > 7.1 mm/s threshold)",
+    "sensor_snapshot": {
+      "vibration_rms": 7.9,
+      "vibration_peak": 12.8
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.55,
+    "related_wo": "1000046"
+  }
+]

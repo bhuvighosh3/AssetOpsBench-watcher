@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-MP1-001", "action": "wake_investigator", "failure_mode": "impeller wear", "failure_code": "FC002", "urgency": 3, "covered_by_wo": false, "same_root_cause": {"yes": true, "related_alarm": "ALR-MP1-002"}}
