@@ -1,0 +1,63 @@
+[
+  {
+    "asset_class": "pump",
+    "failure_modes": [
+      "seal leakage",
+      "impeller wear",
+      "bearing failure",
+      "cavitation",
+      "shaft misalignment"
+    ],
+    "source": "domain-expanded",
+    "exhaustive": false
+  },
+  {
+    "asset_class": "chiller",
+    "failure_modes": [
+      "condenser water-side fouling",
+      "refrigerant leak",
+      "compressor motor failure",
+      "low refrigerant charge",
+      "tube scaling",
+      "oil contamination"
+    ],
+    "source": "domain-expanded",
+    "exhaustive": false
+  },
+  {
+    "asset_class": "motor",
+    "failure_modes": [
+      "winding insulation breakdown",
+      "bearing wear",
+      "rotor bar crack",
+      "overheating",
+      "shaft misalignment"
+    ],
+    "source": "domain-expanded",
+    "exhaustive": false
+  },
+  {
+    "asset_class": "compressor",
+    "failure_modes": [
+      "valve plate failure",
+      "piston ring wear",
+      "oil separator failure",
+      "intercooler fouling",
+      "bearing failure"
+    ],
+    "source": "domain-expanded",
+    "exhaustive": false
+  },
+  {
+    "asset_class": "hydraulic_pump",
+    "failure_modes": [
+      "internal leakage",
+      "contamination",
+      "cavitation",
+      "seal degradation",
+      "relief valve failure"
+    ],
+    "source": "domain-expanded",
+    "exhaustive": false
+  }
+]

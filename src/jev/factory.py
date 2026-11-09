@@ -8,8 +8,8 @@ from .base import DecisionBackend
 def make_decision_backend(provider: str = "jev") -> DecisionBackend:
     """Create a decision backend by provider name.
 
-    Supported: ``"jev"`` (TypeSafe API), ``"mock"`` (deterministic fixtures).
-    Extensible to ``"laya"`` and ``"kev"`` in the future.
+    Supported: ``"jev"`` (TypeSafe API), ``"mock"`` (deterministic fixtures),
+    ``"laya"`` (fine-tuned ModernBERT).
     """
     if provider == "jev":
         from .client import JevClient
@@ -19,4 +19,8 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from .mock import MockDecisionBackend
 
         return MockDecisionBackend()
-    raise ValueError(f"unknown decision provider {provider!r}; expected jev, mock")
+    if provider == "laya":
+        from laya.backend import LayaDecisionBackend
+
+        return LayaDecisionBackend()
+    raise ValueError(f"unknown decision provider {provider!r}; expected jev, mock, laya")

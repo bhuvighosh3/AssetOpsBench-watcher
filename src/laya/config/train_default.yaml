@@ -1,0 +1,39 @@
+model:
+  base_model: "answerdotai/ModernBERT-large"
+  max_seq_len: 512
+  max_mc_options: 16
+  num_rating_levels: 5
+  dropout: 0.1
+  freeze_encoder_epochs: 2
+
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 2.0e-5
+  encoder_lr_factor: 0.1
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  lr_scheduler: cosine
+  gradient_accumulation_steps: 2
+  fp16: true
+  max_grad_norm: 1.0
+
+loss:
+  mc_weight: 1.0
+  rating_weight: 0.5
+  yn_weight: 0.5
+  kl_weight: 0.1
+
+data:
+  train_path: "data/laya_training/train.jsonl"
+  val_path: "data/laya_training/val.jsonl"
+  test_path: "data/laya_training/test.jsonl"
+
+calibration:
+  method: "temperature_scaling"
+  val_split_for_calibration: 0.2
+
+output:
+  checkpoint_dir: "checkpoints/laya"
+  save_every_n_epochs: 2
+  save_best: true

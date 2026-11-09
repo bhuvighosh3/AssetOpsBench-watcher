@@ -202,5 +202,9 @@ mcp/couchdb/sample_data/bulk_docs.json
 mcp/servers/tsfm/artifacts/tsfm_models/
 src/tmp/
 
+# Laya training artifacts (generated, large)
+data/laya_training/
+checkpoints/
+
 # Observability artifacts (OTLP-JSON traces + per-run trajectory JSON).
 traces/
