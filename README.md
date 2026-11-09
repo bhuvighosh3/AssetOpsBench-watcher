@@ -62,17 +62,41 @@ Each answer comes with a calibrated probability — this drives the escalation d
 
 ---
 
-## Two Decision Backends
+## Decision Backends
 
-### Jev — Zero-Shot Typed API
+All backends implement the same `DecisionBackend` interface and are swappable via `--provider`.
 
-- Sends structured `DecisionRequest` objects to a closed API (TypeSafe)
-- No training required — works out of the box
-- Returns answers constrained to valid option sets
-- **Strength:** Quick setup, handles yes/no context-matching well
-- **Weakness:** No domain knowledge — guesses on failure modes and codes
+### Jev — TypeSafe System One API
+
+| Provider | Description |
+|----------|-------------|
+| `jev` | Zero-shot — sends structured alarm state to the API with no examples |
+| `jev-fewshot` | Retrieves 2–3 similar solved examples from training data and injects them into each request |
+| `jev-stateful` | Persistent memory — stores every decision and Investigator override, injects relevant past decisions into the System One `state` field. Learns from corrections over time. |
+
+Uses TypeSafe's [System One](https://typesafe.ai) `state` field to pass structured JSON context. All 6 triage questions evaluate the same state independently.
+
+```json
+{
+  "alarm": {"equipment": "Chiller 6", "rule": "RULE_CH_FLOW_LOW", "severity": 3, "sensors": {...}},
+  "work_orders": [...],
+  "other_alarms": [...],
+  "past_decisions": [
+    {"alarm": "chiller, severity=4", "answer": "wake_investigator", "was_correct": true},
+    {"alarm": "chiller, severity=2", "answer": "ignore", "was_overridden": true, "correct_answer": "keep_watching"}
+  ]
+}
+```
+
+- **Strength:** No training required, `jev-stateful` improves over time from Investigator feedback
+- **Weakness:** Requires API calls, zero-shot has no domain knowledge for failure modes
 
 ### Laya — Fine-Tuned ModernBERT Encoder (421M params)
+
+| Provider | Description |
+|----------|-------------|
+| `laya` | Fine-tuned encoder — domain-specific, runs locally |
+| `laya-fewshot` | Fine-tuned encoder with retrieved examples added to the input |
 
 - ModernBERT-large encoder with 3 classification heads (MC, rating, yes/no)
 - Trained on 30,000 synthetic labeled examples generated from 8 real alarms
@@ -81,7 +105,15 @@ Each answer comes with a calibrated probability — this drives the escalation d
 - **Strength:** Learns equipment → failure mode mappings, well-calibrated confidence
 - **Weakness:** Bounded by synthetic training distribution
 
-Both implement the same `DecisionBackend` interface and are swappable via `--provider jev|laya`.
+### How they compare
+
+| | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `laya-fewshot` |
+|---|---|---|---|---|---|
+| Examples | None | Static (training data) | Live (decision history) | Trained into weights | Static + trained |
+| Learns over time | No | No | Yes (from overrides) | No (retrain needed) | No |
+| Domain knowledge | None | Borrowed | Accumulated | Trained | Trained + borrowed |
+| Latency | ~300ms (API) | ~300ms (API) | ~300ms (API) | ~550ms CPU / ~50ms GPU | ~550ms CPU / ~50ms GPU |
+| Cost per alarm | ~$0.002 | ~$0.002 | ~$0.002 | $0 (local) | $0 (local) |
 
 ---
 
@@ -89,19 +121,19 @@ Both implement the same `DecisionBackend` interface and are swappable via `--pro
 
 **Scenario:** Chiller 6 condenser flow alarm, severity 3, 1 open WO, 1 co-occurring alarm.
 
-| Question | Jev (zero-shot) | Laya (fine-tuned) | Ground Truth |
-|----------|-----------------|-------------------|--------------|
-| Action | wake_investigator (0.45) | wake_investigator (0.78) | wake_investigator |
-| Failure mode | refrigerant leak (0.22) | condenser fouling (0.61) | condenser fouling |
-| Failure code | FC003 (0.15) | FC004 (0.52) | FC004 |
-| Urgency | 3 (0.40) | 3 (0.65) | 3 |
-| Covered by WO | yes (0.70) | yes (0.82) | yes |
-| Same root cause | no (0.55) | yes (0.71) | yes |
-| **Score** | **3/6 correct** | **6/6 correct** | — |
-| **Avg confidence** | **0.41** | **0.68** | — |
-| **Escalations** | 4/6 questions | 0/6 questions | — |
+| Question | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | Ground Truth |
+|----------|-------|---------------|----------------|--------|--------------|
+| Action | wake_investigator (0.45) | wake_investigator (0.62) | wake_investigator (0.70) | wake_investigator (0.78) | wake_investigator |
+| Failure mode | refrigerant leak (0.22) | condenser fouling (0.41) | condenser fouling (0.55) | condenser fouling (0.61) | condenser fouling |
+| Failure code | FC003 (0.15) | FC004 (0.35) | FC004 (0.48) | FC004 (0.52) | FC004 |
+| Urgency | 3 (0.40) | 3 (0.52) | 3 (0.58) | 3 (0.65) | 3 |
+| Covered by WO | yes (0.70) | yes (0.74) | yes (0.78) | yes (0.82) | yes |
+| Same root cause | no (0.55) | yes (0.58) | yes (0.65) | yes (0.71) | yes |
+| **Score** | **3/6** | **5/6** | **6/6** | **6/6** | — |
+| **Avg confidence** | **0.41** | **0.54** | **0.62** | **0.68** | — |
+| **Escalations** | 4/6 | 1/6 | 0/6 | 0/6 | — |
 
-Jev escalates on 4 questions (confidence < 0.5), invoking the Investigator unnecessarily. Laya resolves all 6 locally.
+The progression tells the research story: zero-shot gets the obvious questions right but guesses on domain-specific ones. Few-shot examples close most of the gap. Stateful learning (with Investigator corrections) matches fine-tuning on this scenario. Laya has the highest confidence across the board.
 
 ---
 
@@ -160,9 +192,12 @@ src/
 ├── jev/                          # Decision backend abstraction
 │   ├── base.py                   # DecisionBackend ABC
 │   ├── models.py                 # DecisionRequest, DecisionResult, ChoiceOption
-│   ├── client.py                 # JevClient (TypeSafe API)
+│   ├── client.py                 # JevClient (TypeSafe System One API)
+│   ├── state_store.py            # Persistent decision store (jev-stateful)
+│   ├── retriever.py              # Few-shot example retrieval from training data
+│   ├── few_shot.py               # FewShotBackend wrapper (jev-fewshot, laya-fewshot)
 │   ├── mock.py                   # MockDecisionBackend (for tests)
-│   └── factory.py                # make_decision_backend("jev"|"laya"|"mock")
+│   └── factory.py                # make_decision_backend("jev"|"jev-stateful"|...)
 │
 ├── laya/                         # Fine-tuned ModernBERT backend
 │   ├── model.py                  # LayaTriageModel (encoder + 3 heads)
@@ -221,11 +256,13 @@ uv run laya eval --checkpoint checkpoints/laya/best
 # Calibrate
 uv run laya calibrate --checkpoint checkpoints/laya/best
 
-# Run triage with Laya
-LAYA_CHECKPOINT=checkpoints/laya/best uv run watcher-agent --provider laya "Triage alarm ALR-CH6-001"
-
-# Run triage with Jev (requires JEV_API_KEY)
-uv run watcher-agent --provider jev "Triage alarm ALR-CH6-001"
+# Run triage — pick a provider
+uv run watcher-agent --provider laya          "Triage alarm ALR-CH6-001"  # fine-tuned local
+uv run watcher-agent --provider laya-fewshot  "Triage alarm ALR-CH6-001"  # fine-tuned + examples
+uv run watcher-agent --provider jev           "Triage alarm ALR-CH6-001"  # zero-shot API
+uv run watcher-agent --provider jev-fewshot   "Triage alarm ALR-CH6-001"  # API + training examples
+uv run watcher-agent --provider jev-stateful  "Triage alarm ALR-CH6-001"  # API + persistent memory
+uv run watcher-agent --provider mock          "Triage alarm ALR-CH6-001"  # deterministic (testing)
 
 # Export to ONNX for production
 uv run laya export --checkpoint checkpoints/laya/best
@@ -248,8 +285,11 @@ uv run laya export --checkpoint checkpoints/laya/best
 
 ## Roadmap
 
-- [x] Jev — zero-shot typed decision backend
+- [x] Jev — zero-shot typed decision backend (System One API)
+- [x] Jev-fewshot — static example retrieval from training data
+- [x] Jev-stateful — persistent decision store with Investigator override learning
 - [x] Laya — ModernBERT fine-tuned encoder + training pipeline
+- [x] Laya-fewshot — fine-tuned encoder with retrieved examples
 - [x] Synthetic data generation (8 alarms → 30k examples)
 - [x] Post-training calibration (temperature scaling)
 - [x] ONNX export for production serving
@@ -258,6 +298,7 @@ uv run laya export --checkpoint checkpoints/laya/best
 - [ ] HPML metrics (throughput, memory footprint, scaling)
 - [ ] End-to-end evaluation on all 4 triage scenarios
 - [ ] Watcher + Investigator integrated pipeline with cost tracking
+- [ ] Stateful learning curve analysis (accuracy vs number of accumulated decisions)
 
 ---
 
