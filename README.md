@@ -174,14 +174,16 @@ Train/Val/Test split (80/10/10)
 
 **Epoch 1 metrics (CPU, 100 test examples):**
 
-| Head | Accuracy | ECE | Brier Score |
-|------|----------|-----|-------------|
-| MC (53 examples) | 37.7% | 0.088 | 0.734 |
-| Rating (20 examples) | 25.0% | 0.002 | 0.780 |
-| Yes/No (27 examples) | 55.6% | 0.204 | 0.466 |
-| **Weighted** | **40.3%** | — | — |
+| Head | `laya` Accuracy | `laya-fewshot` Accuracy | Change | ECE (`laya`) | ECE (`laya-fewshot`) |
+|------|-----------------|-------------------------|--------|--------------|----------------------|
+| MC (53 examples) | 37.7% | 35.8% | -1.9% | 0.197 | 0.179 |
+| Rating (20 examples) | 25.0% | 25.0% | — | 0.014 | 0.018 |
+| **Yes/No (27 examples)** | **55.6%** | **74.1%** | **+18.5%** | 0.166 | 0.143 |
+| **Weighted** | **40.3%** | **43.8%** | **+3.5%** | — | — |
 
-These are after 1 epoch with the encoder frozen — full training (10 epochs, GPU) is expected to improve substantially.
+**Key finding:** Few-shot examples give a large boost to yes/no questions (+18.5% accuracy, better calibration). These are context-matching tasks (does this alarm match a work order? do co-occurring alarms share a root cause?) where seeing a similar solved example helps the encoder make the right comparison. MC accuracy dipped slightly — the extra input text adds noise for the encoder at epoch 1 where the classification heads aren't yet strong enough to leverage it. With full training (10 epochs, GPU), we expect the MC head to benefit from examples too.
+
+These are after 1 epoch with the encoder frozen — full training (10 epochs, GPU) is expected to improve substantially across all heads.
 
 ---
 
