@@ -15,11 +15,12 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
     """Create a decision backend by provider name.
 
     Supported providers:
-        ``"jev"``          — TypeSafe API (zero-shot)
-        ``"jev-fewshot"``  — TypeSafe API with retrieved examples
-        ``"mock"``         — deterministic fixtures
-        ``"laya"``         — fine-tuned ModernBERT
-        ``"laya-fewshot"`` — fine-tuned ModernBERT with retrieved examples
+        ``"jev"``           — TypeSafe System One API (zero-shot)
+        ``"jev-fewshot"``   — System One with retrieved training examples
+        ``"jev-stateful"``  — System One with persistent decision memory
+        ``"mock"``          — deterministic fixtures
+        ``"laya"``          — fine-tuned ModernBERT
+        ``"laya-fewshot"``  — fine-tuned ModernBERT with retrieved examples
     """
     if provider == "jev":
         from .client import JevClient
@@ -29,6 +30,10 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from .client import JevClient
 
         return _wrap_fewshot(JevClient())
+    if provider == "jev-stateful":
+        from .client import JevClient
+
+        return JevClient(stateful=True)
     if provider == "mock":
         from .mock import MockDecisionBackend
 
@@ -43,5 +48,5 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         return _wrap_fewshot(LayaDecisionBackend())
     raise ValueError(
         f"unknown decision provider {provider!r}; "
-        f"expected jev, jev-fewshot, mock, laya, laya-fewshot"
+        f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot"
     )

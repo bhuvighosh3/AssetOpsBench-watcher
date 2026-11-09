@@ -206,5 +206,8 @@ src/tmp/
 data/laya_training/
 checkpoints/
 
+# Jev stateful decision store (runtime, per-deployment)
+data/jev_decisions.jsonl
+
 # Observability artifacts (OTLP-JSON traces + per-run trajectory JSON).
 traces/
