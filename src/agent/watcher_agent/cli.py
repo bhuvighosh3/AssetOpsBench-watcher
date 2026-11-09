@@ -39,7 +39,7 @@ examples:
     parser.add_argument(
         "--provider",
         default="jev",
-        choices=["jev", "mock", "laya"],
+        choices=["jev", "jev-fewshot", "mock", "laya", "laya-fewshot"],
         help="Decision backend provider (default: jev).",
     )
     return parser

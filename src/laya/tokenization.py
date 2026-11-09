@@ -72,4 +72,14 @@ def serialize_request(request: DecisionRequest) -> str:
         else:
             parts.append("[OTHER_ALARMS] none")
 
+        examples = ctx.get("examples", [])
+        if examples:
+            ex_strs = []
+            for ex in examples[:3]:
+                summary = ex.get("alarm_summary", "")
+                answer = ex.get("answer", "")
+                conf = ex.get("confidence", "")
+                ex_strs.append(f"{summary} → {answer} ({conf})")
+            parts.append(f"[EXAMPLES] {' | '.join(ex_strs)}")
+
     return "\n".join(parts)

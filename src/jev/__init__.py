@@ -23,6 +23,8 @@ __all__ = [
     "DecisionBackend",
     "DecisionRequest",
     "DecisionResult",
+    "FewShotBackend",
+    "FewShotRetriever",
     "TriageBatch",
     "TriageVerdict",
     "make_decision_backend",
