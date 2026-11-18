@@ -137,35 +137,36 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 
 ### Strands Decider 2B — All 8 Triage Alarms
 
-*Real inference on NVIDIA L4 GPU, `StrandsAgents/strands-decider-2B-qwen3.5-v1-2610`. Three variants tested: zero-shot, few-shot (examples in state), and stateful (corrections accumulated).*
+*Real inference on NVIDIA L4 GPU, `StrandsAgents/strands-decider-2B-qwen3.5-v1-2610`. Three variants tested with detailed state engineering: zero-shot (rules only), few-shot (rules + equipment-specific examples), and few-shot-only (examples without rules).*
 
 #### Per-Scenario Results
 
-| Alarm | Equipment | GT Action | Zero-Shot | Few-Shot | Stateful |
-|-------|-----------|-----------|-----------|----------|----------|
-| ALR-CH6-001 | Chiller 6 | wake_investigator | alert_human | alert_human | wake_investigator |
-| ALR-CH6-002 | Chiller 6 | keep_watching | alert_human | keep_watching | wake_investigator |
-| ALR-CH6-003 | Chiller 6 | ignore | alert_human | ignore | wake_investigator |
-| ALR-CH6-004 | Chiller 6 | alert_human | alert_human | alert_human | wake_investigator |
-| ALR-P3-001 | PUMP3 | keep_watching | alert_human | alert_human | wake_investigator |
-| ALR-P3-002 | PUMP3 | keep_watching | alert_human | keep_watching | wake_investigator |
-| ALR-MP1-001 | mp_1 | wake_investigator | alert_human | alert_human | wake_investigator |
-| ALR-MP1-002 | mp_1 | keep_watching | alert_human | keep_watching | wake_investigator |
+| Alarm | Equipment | GT Action | Zero-Shot | Few-Shot | Few-Shot Only |
+|-------|-----------|-----------|-----------|----------|---------------|
+| ALR-CH6-001 | Chiller 6 | wake_investigator | wake_investigator | wake_investigator | wake_investigator |
+| ALR-CH6-002 | Chiller 6 | keep_watching | keep_watching | keep_watching | keep_watching |
+| ALR-CH6-003 | Chiller 6 | ignore | ignore | ignore | ignore |
+| ALR-CH6-004 | Chiller 6 | alert_human | alert_human | alert_human | alert_human |
+| ALR-P3-001 | PUMP3 | keep_watching | wake_investigator | keep_watching | keep_watching |
+| ALR-P3-002 | PUMP3 | keep_watching | keep_watching | keep_watching | keep_watching |
+| ALR-MP1-001 | mp_1 | wake_investigator | wake_investigator | wake_investigator | wake_investigator |
+| ALR-MP1-002 | mp_1 | keep_watching | keep_watching | keep_watching | keep_watching |
 
 #### Aggregate Scores (Weighted Composite)
 
 | Variant | Avg Score | Action Acc | Failure Mode | Failure Code | Urgency | Covered by WO | Same Root Cause |
 |---------|-----------|------------|--------------|--------------|---------|---------------|-----------------|
-| `strands` (zero-shot) | **0.4281** | 12.5% (1/8) | 0.3125 | 0.1250 | 0.8125 | 0.6250 | 0.3750 |
-| `strands-fewshot` | **0.4906** | 37.5% (3/8) | 0.3750 | 0.1250 | 0.7500 | 0.6250 | 0.5000 |
-| `strands-stateful` | **0.3781** | 12.5% (1/8) | 0.1875 | 0.1250 | 0.8125 | 0.3750 | 0.3750 |
+| `strands` (zero-shot) | **0.7656** | 87.5% (7/8) | 0.500 | 0.750 | 0.813 | 0.750 | 1.000 |
+| `strands-fewshot` | **0.8578** | 100% (8/8) | 0.625 | 0.875 | 0.844 | 1.000 | 0.750 |
+| `strands-fewshot-only` | **0.8578** | 100% (8/8) | 0.625 | 0.875 | 0.844 | 1.000 | 0.750 |
 
 **Key findings:**
-- **Zero-shot is heavily biased toward `alert_human`** — the most aggressive action. It escalates everything to humans, defeating the purpose of automated triage.
-- **Few-shot is the best variant** (0.4906) — examples help the model learn the action distribution. Action accuracy jumps from 12.5% to 37.5%.
-- **Stateful overcorrects to `wake_investigator`** — after seeing corrections for over-escalation, it swings to the AI-escalation action for everything.
-- **Urgency is the strongest field** (0.8125) across all variants — the model understands severity-to-urgency mapping well.
-- **Failure code is the weakest** (0.125) — the FC001–FC010 codes are domain-specific and the model has no training signal for them.
+- **Detailed state engineering transforms performance** — zero-shot went from 0.428 to 0.766 (+79%), few-shot from 0.491 to 0.858 (+75%), by providing equipment profiles, decision rules, and descriptive failure code labels.
+- **Action accuracy jumps from 12.5% to 87.5% (zero-shot) and 100% (few-shot)** — explicit escalation rules ("choose the LOWEST action that safely addresses the alarm") broke the model's default bias toward over-escalation.
+- **Failure code accuracy went from 12.5% to 75–87.5%** — adding semantic descriptions to FC labels (e.g. "FC004 — fluid leak or flow degradation") gave the pointer head the signal it needed.
+- **Same root cause reached 100% zero-shot** — listing related active alarms with their descriptions in the state let the model reason about co-occurrence.
+- **Few-shot examples are nearly redundant** — rules alone achieve 7/8 actions; examples add the last alarm (P3-001 where a work order exists but severity is 3).
+- **The one zero-shot miss** (ALR-P3-001) is a genuine edge case: severity 3 active alarm with an open work order — the model weighs severity over WO coverage.
 
 ### Laya Epoch 1 — Synthetic Test Set
 
