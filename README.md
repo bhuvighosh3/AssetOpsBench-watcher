@@ -105,35 +105,61 @@ Uses TypeSafe's [System One](https://typesafe.ai) `state` field to pass structur
 - **Strength:** Learns equipment → failure mode mappings, well-calibrated confidence
 - **Weakness:** Bounded by synthetic training distribution
 
+### Strands Decider — Open-Source Decision Model (2B–26B params)
+
+| Provider | Description |
+|----------|-------------|
+| `strands` | Zero-shot — self-hosted open model, same System One question types |
+| `strands-fewshot` | Self-hosted with retrieved examples added to the state |
+| `strands-stateful` | Self-hosted with persistent decision memory |
+
+Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open-source decision model with a pointer head (no text generation). Run `strands-decider serve <model> --port 8000` and the backend calls it over HTTP at `/v1/systemone`.
+
+- Models: 2B Qwen3.5, E2B/E4B/12B/26B Gemma 4 — all on HuggingFace
+- Fine-tunable with included training pipeline (~11hrs on one RTX 3090)
+- **Strength:** Open source, self-hosted ($0 per alarm), fine-tunable, ~100–150ms local latency
+- **Weakness:** Requires hosting the model (GPU recommended for throughput)
+
 ### How they compare
 
-| | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `laya-fewshot` |
-|---|---|---|---|---|---|
-| Examples | None | Static (training data) | Live (decision history) | Trained into weights | Static + trained |
-| Learns over time | No | No | Yes (from overrides) | No (retrain needed) | No |
-| Domain knowledge | None | Borrowed | Accumulated | Trained | Trained + borrowed |
-| Latency | ~300ms (API) | ~300ms (API) | ~300ms (API) | ~550ms CPU / ~50ms GPU | ~550ms CPU / ~50ms GPU |
-| Cost per alarm | ~$0.002 | ~$0.002 | ~$0.002 | $0 (local) | $0 (local) |
+| | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `laya-fewshot` | `strands` | `strands-stateful` |
+|---|---|---|---|---|---|---|---|
+| Examples | None | Static (training data) | Live (decision history) | Trained into weights | Static + trained | None | Live (decision history) |
+| Learns over time | No | No | Yes (from overrides) | No (retrain needed) | No | No | Yes (from overrides) |
+| Domain knowledge | None | Borrowed | Accumulated | Trained | Trained + borrowed | None | Accumulated |
+| Latency | ~300ms (API) | ~300ms (API) | ~300ms (API) | ~550ms CPU / ~50ms GPU | ~550ms CPU / ~50ms GPU | ~100–150ms (local) | ~100–150ms (local) |
+| Cost per alarm | ~$0.002 | ~$0.002 | ~$0.002 | $0 (local) | $0 (local) | $0 (self-hosted) | $0 (self-hosted) |
+| Open source | No | No | No | Yes | Yes | Yes | Yes |
 
 ---
 
-## Example Comparison
+## Measured Results
 
-**Scenario:** Chiller 6 condenser flow alarm, severity 3, 1 open WO, 1 co-occurring alarm.
+### Strands Decider 2B — Scenario 1 (ALR-CH6-001)
 
-| Question | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | Ground Truth |
-|----------|-------|---------------|----------------|--------|--------------|
-| Action | wake_investigator (0.45) | wake_investigator (0.62) | wake_investigator (0.70) | wake_investigator (0.78) | wake_investigator |
-| Failure mode | refrigerant leak (0.22) | condenser fouling (0.41) | condenser fouling (0.55) | condenser fouling (0.61) | condenser fouling |
-| Failure code | FC003 (0.15) | FC004 (0.35) | FC004 (0.48) | FC004 (0.52) | FC004 |
-| Urgency | 3 (0.40) | 3 (0.52) | 3 (0.58) | 3 (0.65) | 3 |
-| Covered by WO | yes (0.70) | yes (0.74) | yes (0.78) | yes (0.82) | yes |
-| Same root cause | no (0.55) | yes (0.58) | yes (0.65) | yes (0.71) | yes |
-| **Score** | **3/6** | **5/6** | **6/6** | **6/6** | — |
-| **Avg confidence** | **0.41** | **0.54** | **0.62** | **0.68** | — |
-| **Escalations** | 4/6 | 1/6 | 0/6 | 0/6 | — |
+*Real inference on NVIDIA L4 GPU, `StrandsAgents/strands-decider-2B-qwen3.5-v1-2610`, zero-shot (no domain knowledge).*
 
-The progression tells the research story: zero-shot gets the obvious questions right but guesses on domain-specific ones. Few-shot examples close most of the gap. Stateful learning (with Investigator corrections) matches fine-tuning on this scenario. Laya has the highest confidence across the board.
+| Question | Strands (zero-shot) | Ground Truth | Correct? |
+|----------|---------------------|--------------|----------|
+| Action | alert_human (0.86) | wake_investigator | No — too aggressive, should escalate to AI not human |
+| Failure mode | condenser_fouling (0.61) | condenser water-side fouling | Partial — fuzzy match ~0.7 |
+| Failure code | FC001 (0.95) | FC004 | No — high confidence, wrong answer |
+| Urgency | 2.2 → 2 (0.42) | 3 | Partial — within 1 (50% credit) |
+| Covered by WO | no (0.83) | false | Yes |
+| Same root cause | no (0.83) | yes (ALR-CH6-002) | No — missed co-occurring alarm |
+
+- **Weighted score:** ~0.27 (using triage scorer weights)
+- **Inference latency:** 894ms for all 6 questions
+- **Model load:** 10.2s (cached weights on L4)
+- **Tokens:** 703 input, 6 output (pointer head, no text generation)
+
+**Takeaway:** Strands zero-shot is fast and confident, but without domain knowledge it gets the domain-specific questions wrong (failure code, root cause analysis). High confidence + wrong answer is the worst case for an escalation system — it wouldn't know to escalate.
+
+### Laya Epoch 1 — Synthetic Test Set
+
+*Real training metrics from 1 epoch on CPU, 100 synthetic test examples. Encoder frozen (heads-only training).*
+
+> **Note:** These metrics are on **synthetic test data**, not on the 4 triage scenarios above. Scenario-level evaluation has not been run yet.
 
 ---
 
@@ -184,6 +210,17 @@ Train/Val/Test split (80/10/10)
 **Key finding:** Few-shot examples give a large boost to yes/no questions (+18.5% accuracy, better calibration). These are context-matching tasks (does this alarm match a work order? do co-occurring alarms share a root cause?) where seeing a similar solved example helps the encoder make the right comparison. MC accuracy dipped slightly — the extra input text adds noise for the encoder at epoch 1 where the classification heads aren't yet strong enough to leverage it. With full training (10 epochs, GPU), we expect the MC head to benefit from examples too.
 
 These are after 1 epoch with the encoder frozen — full training (10 epochs, GPU) is expected to improve substantially across all heads.
+
+### Not Yet Measured
+
+The following backends have not been run against the 4 triage scenarios:
+
+| Backend | Blocker |
+|---------|---------|
+| `jev` / `jev-fewshot` / `jev-stateful` | Requires TypeSafe Jev API key |
+| `laya` / `laya-fewshot` | Needs full training (10 epochs on GPU) + scenario-level eval |
+| `strands-fewshot` / `strands-stateful` | Needs few-shot example store + scenario eval harness |
+| `strands` on scenarios 2–4 | VM is provisioned, scripts ready to run |
 
 ---
 

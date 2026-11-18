@@ -40,10 +40,13 @@ async def fetch_triage_context(
 
     ctx = TriageContext()
 
+    def _docs(res: object) -> list[dict]:
+        return res.get("docs", []) if isinstance(res, dict) else []
+
     # Failure modes
     try:
         fm_db = server["failure_mode"]
-        for doc in fm_db.find({}):
+        for doc in _docs(fm_db.find({})):
             modes = doc.get("failure_modes", [])
             if isinstance(modes, list):
                 ctx.failure_modes.extend(modes)
@@ -54,7 +57,7 @@ async def fetch_triage_context(
     # Failure codes
     try:
         fc_db = server["failure_code"]
-        for doc in fc_db.find({}):
+        for doc in _docs(fc_db.find({})):
             ctx.failure_codes.append({
                 "code": doc.get("code", ""),
                 "description": doc.get("description", ""),
@@ -65,10 +68,10 @@ async def fetch_triage_context(
     # Open work orders for this equipment
     try:
         wo_db = server["workorder"]
-        for doc in wo_db.find(
+        for doc in _docs(wo_db.find(
             {"assetnum": equipment_id, "status": {"$in": ["WAPPR", "APPR", "INPRG"]}},
             limit=20,
-        ):
+        )):
             ctx.open_work_orders.append({
                 k: doc.get(k)
                 for k in ("wonum", "description", "status", "failurecode", "wopriority", "assetnum")
@@ -80,14 +83,14 @@ async def fetch_triage_context(
     try:
         alert_db = server["alert"]
         alarm_id = alarm.get("alert_id", "")
-        for doc in alert_db.find(
+        for doc in _docs(alert_db.find(
             {
                 "equipment_id": equipment_id,
                 "state": {"$in": ["active", "acknowledged"]},
                 "alert_id": {"$ne": alarm_id},
             },
             limit=20,
-        ):
+        )):
             ctx.other_active_alarms.append({
                 k: doc.get(k)
                 for k in ("alert_id", "rule_id", "description", "severity", "start_time")

@@ -27,6 +27,7 @@ provider choices:
 environment variables:
   JEV_API_KEY       Jev API key (for --provider jev)
   JEV_BASE_URL      Jev API endpoint (default: https://api.typesafe.ai)
+  STRANDS_BASE_URL  Strands Decider endpoint (default: http://localhost:8000)
   COUCHDB_URL       CouchDB connection (default: http://localhost:5984)
 
 examples:
@@ -39,7 +40,11 @@ examples:
     parser.add_argument(
         "--provider",
         default="jev",
-        choices=["jev", "jev-fewshot", "jev-stateful", "mock", "laya", "laya-fewshot"],
+        choices=[
+            "jev", "jev-fewshot", "jev-stateful",
+            "strands", "strands-fewshot", "strands-stateful",
+            "mock", "laya", "laya-fewshot",
+        ],
         help="Decision backend provider (default: jev).",
     )
     return parser

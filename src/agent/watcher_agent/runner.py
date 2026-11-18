@@ -41,7 +41,8 @@ async def _fetch_alarm_doc(
     server = couchdb3.Server(couch_url, user=couch_user, password=couch_password)
     try:
         alert_db = server["alert"]
-        docs = list(alert_db.find({"alert_id": alarm_id}, limit=1))
+        res = alert_db.find({"alert_id": alarm_id}, limit=1)
+        docs = res.get("docs", []) if isinstance(res, dict) else []
         return docs[0] if docs else None
     except Exception:
         return None

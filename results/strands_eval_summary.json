@@ -1,0 +1,60 @@
+{
+  "model": "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+  "model_load_time_s": 5.1,
+  "variants": {
+    "strands": {
+      "variant": "strands",
+      "model": "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+      "n_alarms": 8,
+      "n_scored": 8,
+      "n_errors": 0,
+      "avg_weighted_score": 0.4281,
+      "avg_latency_s": 0.625,
+      "total_latency_s": 4.996,
+      "per_field_avg": {
+        "action": 0.125,
+        "failure_mode": 0.5,
+        "failure_code": 0.5,
+        "urgency": 0.8125,
+        "covered_by_wo": 0.5,
+        "same_root_cause": 0.25
+      }
+    },
+    "strands-fewshot": {
+      "variant": "strands-fewshot",
+      "model": "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+      "n_alarms": 8,
+      "n_scored": 8,
+      "n_errors": 0,
+      "avg_weighted_score": 0.4906,
+      "avg_latency_s": 0.561,
+      "total_latency_s": 4.49,
+      "per_field_avg": {
+        "action": 0.375,
+        "failure_mode": 0.25,
+        "failure_code": 0.625,
+        "urgency": 0.8125,
+        "covered_by_wo": 0.625,
+        "same_root_cause": 0.375
+      }
+    },
+    "strands-stateful": {
+      "variant": "strands-stateful",
+      "model": "StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+      "n_alarms": 8,
+      "n_scored": 8,
+      "n_errors": 0,
+      "avg_weighted_score": 0.3781,
+      "avg_latency_s": 0.566,
+      "total_latency_s": 4.525,
+      "per_field_avg": {
+        "action": 0.125,
+        "failure_mode": 0.25,
+        "failure_code": 0.5,
+        "urgency": 0.8125,
+        "covered_by_wo": 0.5,
+        "same_root_cause": 0.25
+      }
+    }
+  }
+}

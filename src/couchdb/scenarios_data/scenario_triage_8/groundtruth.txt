@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-MP1-002", "action": "keep_watching", "failure_mode": "internal leakage", "failure_code": "FC002", "urgency": 2, "covered_by_wo": false, "same_root_cause": {"yes": true, "related_alarm": "ALR-MP1-001"}}

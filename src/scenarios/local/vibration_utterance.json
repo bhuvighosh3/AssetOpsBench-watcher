@@ -1,170 +1,758 @@
 [
-    {
-      "id": 301,
-      "type": "Vibration",
-      "text": "What vibration analysis capabilities are available?",
-      "category": "Knowledge Query",
-      "characteristic_form": "The expected response should list: FFT spectrum analysis, envelope analysis for bearing faults, bearing characteristic frequency calculation (BPFO/BPFI/BSF/FTF), ISO 10816 vibration severity assessment, and full automated diagnosis."
-    },
-    {
-      "id": 302,
-      "type": "Vibration",
-      "text": "What bearings are available in the built-in database?",
-      "category": "Knowledge Query",
-      "characteristic_form": "The expected response should include bearing designations such as 6205, 6206, 6207, 6208, 6305, 6306, NU205, NU206, 7205 with their geometric parameters (number of balls, ball diameter, pitch diameter)."
-    },
-    {
-      "id": 303,
-      "type": "Vibration",
-      "text": "How does the ISO 10816 vibration severity classification work?",
-      "category": "Knowledge Query",
-      "characteristic_form": "The expected response should describe four zones: A (good), B (acceptable), C (barely tolerable), D (not permissible), and four machine groups (group1 through group4) with different velocity thresholds in mm/s."
-    },
-    {
-      "id": 304,
-      "type": "Vibration",
-      "text": "Calculate the bearing characteristic frequencies for a 6205 bearing running at 1800 RPM.",
-      "category": "Bearing Analysis",
-      "characteristic_form": "The expected response should provide BPFO, BPFI, BSF, and FTF frequencies in Hz computed from the 6205 geometry (9 balls, ball_dia=7.938 mm, pitch_dia=38.5 mm) at 1800 RPM."
-    },
-    {
-      "id": 305,
-      "type": "Vibration",
-      "text": "Calculate bearing fault frequencies for a bearing with 8 balls, 10.3 mm ball diameter, 46.0 mm pitch diameter, 15 degree contact angle at 3600 RPM.",
-      "category": "Bearing Analysis",
-      "characteristic_form": "The expected response should provide the computed BPFO, BPFI, BSF, and FTF values in Hz using the provided custom geometry and RPM."
-    },
-    {
-      "id": 306,
-      "type": "Vibration",
-      "text": "What is the vibration severity classification for a machine with an RMS velocity of 4.5 mm/s? It is a medium-sized machine on rigid foundations.",
-      "category": "Condition Assessment",
-      "characteristic_form": "The expected response should classify 4.5 mm/s as ISO 10816 Zone C (Alarm - not suitable for long-term operation) for a group2 machine, with thresholds context (A=1.4, B=2.8, C=7.1 mm/s)."
-    },
-    {
-      "id": 307,
-      "type": "Vibration",
-      "text": "Assess vibration severity for a large machine on flexible foundations with 12.0 mm/s RMS velocity.",
-      "category": "Condition Assessment",
-      "characteristic_form": "The expected response should classify 12.0 mm/s under group3 (large machine, flexible foundation) and determine the appropriate ISO 10816 zone."
-    },
-    {
-      "id": 308,
-      "type": "Vibration",
-      "text": "Fetch vibration sensor data from Motor_01, sensor Vibration_X, from 2024-01-15 to 2024-01-15T01:00:00 at site PLANT_A.",
-      "category": "Data Retrieval",
-      "characteristic_form": "The expected response should load time-series data from CouchDB for asset 'Motor_01', sensor 'Vibration_X', return a data_id, sample count, duration, and basic statistics (RMS, peak, mean). Note: CouchDB must be populated with vibration time-series data (acceleration in g, sampled at >= 1 kHz) for this scenario to execute."
-    },
-    {
-      "id": 309,
-      "type": "Vibration",
-      "text": "What vibration sensors are available for Motor_01 at site PLANT_A?",
-      "category": "Data Retrieval",
-      "characteristic_form": "The expected response should call list_vibration_sensors for asset 'Motor_01' at site PLANT_A and return a list of available sensor field names (e.g., Vibration_X, Vibration_Y, Vibration_Z) as stored in CouchDB. Note: CouchDB must be populated with vibration sensor documents for this scenario to execute."
-    },
-    {
-      "id": 310,
-      "type": "Vibration",
-      "text": "Compute the FFT spectrum for signal 'vib_001' and return the top 5 peak frequencies with amplitudes.",
-      "category": "Signal Analysis",
-      "characteristic_form": "The expected response should provide the top 5 frequency peaks with amplitudes, maximum amplitude and its frequency, RMS spectral value, frequency resolution, and total spectral bins."
-    },
-    {
-      "id": 311,
-      "type": "Vibration",
-      "text": "Compute the FFT spectrum of signal 'vib_001' using a Blackman window and return the top 5 peaks.",
-      "category": "Signal Analysis",
-      "characteristic_form": "The expected response should compute an FFT with a Blackman window and return the top 5 peak frequencies with amplitudes, confirming the window type used."
-    },
-    {
-      "id": 312,
-      "type": "Vibration",
-      "text": "Compute the envelope spectrum of signal 'vib_001' using a bandpass filter from 500 Hz to 1500 Hz (Hilbert transform) and return the top 5 peaks.",
-      "category": "Signal Analysis",
-      "characteristic_form": "The expected response should compute the envelope spectrum using a 500-1500 Hz bandpass filter and Hilbert transform, and return the top 5 peak frequencies in the demodulated spectrum."
-    },
-    {
-      "id": 313,
-      "type": "Vibration",
-      "text": "Run a full vibration diagnosis on signal 'vib_001' at 1800 RPM with bearing 6205.",
-      "category": "Diagnosis",
-      "characteristic_form": "The expected response should include: shaft feature extraction (1x, 2x, 3x amplitudes), bearing fault frequency analysis using 6205 geometry, ISO 10816 severity assessment, fault classification (unbalance, misalignment, looseness, bearing), and a markdown diagnostic report."
-    },
-    {
-      "id": 314,
-      "type": "Vibration",
-      "text": "Diagnose signal 'vib_001' at 3600 RPM using custom bearing geometry: 8 balls, 10.3 mm ball diameter, 46 mm pitch diameter.",
-      "category": "Diagnosis",
-      "characteristic_form": "The expected response should perform full diagnosis including custom bearing frequency calculation, envelope analysis, shaft features, ISO 10816 assessment, and fault classification with a summary report."
-    },
-    {
-      "id": 315,
-      "type": "Vibration",
-      "text": "Run vibration diagnosis without RPM on signal 'vib_001'.",
-      "category": "Diagnosis",
-      "characteristic_form": "The expected response should provide a partial diagnosis with a warning that shaft-frequency analysis was skipped, basic signal statistics (RMS, peak, crest factor, kurtosis), FFT summary, and ISO 10816 severity."
-    },
-    {
-      "id": 316,
-      "type": "Vibration",
-      "text": "Diagnose signal 'vib_001' using bearing fault frequencies directly: BPFO=87.5 Hz, BPFI=132.5 Hz, BSF=57.3 Hz, FTF=9.7 Hz at 1800 RPM.",
-      "category": "Diagnosis",
-      "characteristic_form": "The expected response should use the provided fault frequencies directly (rather than computing them), perform envelope analysis, and check for peaks at those specific frequencies and their harmonics."
-    },
-    {
-      "id": 317,
-      "type": "Vibration",
-      "text": "Is unbalance detected in signal 'vib_001'? The machine runs at 1500 RPM.",
-      "category": "Fault Classification",
-      "characteristic_form": "The expected response should analyze the 1x shaft frequency (25 Hz) amplitude relative to 2x and 3x harmonics. Unbalance is indicated by a dominant 1x component."
-    },
-    {
-      "id": 318,
-      "type": "Vibration",
-      "text": "Check if there are signs of shaft misalignment in signal 'vib_001'. RPM is 3000.",
-      "category": "Fault Classification",
-      "characteristic_form": "The expected response should check if the 2x shaft frequency component (100 Hz) is elevated relative to 1x (50 Hz), which indicates shaft misalignment."
-    },
-    {
-      "id": 319,
-      "type": "Vibration",
-      "text": "Analyze signal 'vib_001' for mechanical looseness at 1800 RPM.",
-      "category": "Fault Classification",
-      "characteristic_form": "The expected response should check for sub-harmonic (0.5x) and higher harmonics (3x+) of the shaft frequency, elevated crest factor, and presence of half-shaft-frequency component."
-    },
-    {
-      "id": 320,
-      "type": "Vibration",
-      "text": "Check for outer race bearing fault (BPFO) in signal 'vib_001'. Shaft speed 1800 RPM, bearing model 6205.",
-      "category": "Fault Classification",
-      "characteristic_form": "The expected response should compute BPFO from 6205 geometry at 1800 RPM, perform envelope analysis, and check for peaks at BPFO and its harmonics (2x, 3x BPFO)."
-    },
-    {
-      "id": 321,
-      "type": "Vibration",
-      "text": "Motor_01 at site PLANT_A is showing increased noise levels. Retrieve the vibration data for sensor Vibration_X from 2024-01-15 to 2024-01-15T01:00:00 and identify the most likely root cause.",
-      "category": "Diagnostic",
-      "characteristic_form": "The expected response should retrieve data via get_vibration_data, run diagnose_vibration or a combination of FFT and fault classification tools, and conclude with the most likely fault type (e.g., unbalance, misalignment, looseness, bearing defect) supported by spectral evidence."
-    },
-    {
-      "id": 322,
-      "type": "Vibration",
-      "text": "A maintenance technician reports that Motor_01 vibrates more than usual. Fetch the Vibration_X sensor data from 2024-01-15 to 2024-01-15T00:30:00 at site PLANT_A, compute the FFT spectrum (top 5 peaks), assess severity, and explain what the dominant frequencies suggest.",
-      "category": "Diagnostic",
-      "characteristic_form": "The expected response should chain get_vibration_data, compute_fft_spectrum, and assess_vibration_severity, then reason about the peak frequencies in relation to potential fault mechanisms (shaft speed harmonics, bearing defects, structural resonance)."
-    },
-    {
-      "id": 323,
-      "type": "Vibration",
-      "text": "After diagnosing signal 'vib_001' at 1800 RPM with bearing 6205, the ISO severity is Zone C and outer race fault is suspected. Should we schedule immediate maintenance or can the machine continue operating? Justify the recommendation.",
-      "category": "Decision Support",
-      "characteristic_form": "The expected response should reference ISO 10816 Zone C meaning (barely tolerable), the bearing fault evidence, and provide a justified maintenance recommendation. The response should note that ISO 10816 thresholds are conservative and may produce false positives, but remain the accepted standard in commercial condition monitoring systems. The recommendation should balance this conservatism against the specific bearing fault evidence."
-    },
-    {
-      "id": 324,
-      "type": "Vibration",
-      "text": "Compare the vibration condition of two signals: 'vib_001' shows 2.1 mm/s RMS velocity (group2 machine) and 'vib_002' shows 7.8 mm/s RMS velocity (group2 machine). Which machine should be prioritized for maintenance and why?",
-      "category": "Decision Support",
-      "characteristic_form": "The expected response should call assess_vibration_severity for both values, compare the ISO zones (A/B vs C/D), and recommend maintenance prioritization with justification based on severity difference and risk."
+  {
+    "id": 301,
+    "type": "Vibration",
+    "text": "What vibration analysis capabilities are available?",
+    "category": "Knowledge Query",
+    "characteristic_form": "The expected response should list: FFT spectrum analysis, envelope analysis for bearing faults, bearing characteristic frequency calculation (BPFO/BPFI/BSF/FTF), ISO 10816 vibration severity assessment, and full automated diagnosis.",
+    "ground_truth": {
+      "type": "knowledge",
+      "answer": [
+        "FFT spectrum analysis",
+        "envelope analysis for bearing faults",
+        "bearing characteristic frequency calculation (BPFO/BPFI/BSF/FTF)",
+        "ISO 10816 vibration severity assessment",
+        "full automated diagnosis"
+      ]
     }
-  ]
+  },
+  {
+    "id": 302,
+    "type": "Vibration",
+    "text": "What bearings are available in the built-in database?",
+    "category": "Knowledge Query",
+    "characteristic_form": "The expected response should include bearing designations such as 6205, 6206, 6207, 6208, 6305, 6306, NU205, NU206, 7205 with their geometric parameters (number of balls, ball diameter, pitch diameter).",
+    "ground_truth": {
+      "type": "knowledge",
+      "answer": [
+        "6205",
+        "6206",
+        "6207",
+        "6208",
+        "6305",
+        "6306",
+        "NU205",
+        "NU206",
+        "7205"
+      ],
+      "details": [
+        {
+          "designation": "6205",
+          "name": "6205 (Deep groove)",
+          "n_balls": 9,
+          "ball_dia_mm": 7.938,
+          "pitch_dia_mm": 38.5,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "6206",
+          "name": "6206 (Deep groove)",
+          "n_balls": 9,
+          "ball_dia_mm": 9.525,
+          "pitch_dia_mm": 46.0,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "6207",
+          "name": "6207 (Deep groove)",
+          "n_balls": 9,
+          "ball_dia_mm": 11.112,
+          "pitch_dia_mm": 53.5,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "6208",
+          "name": "6208 (Deep groove)",
+          "n_balls": 9,
+          "ball_dia_mm": 12.7,
+          "pitch_dia_mm": 60.0,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "6305",
+          "name": "6305 (Deep groove)",
+          "n_balls": 8,
+          "ball_dia_mm": 10.319,
+          "pitch_dia_mm": 39.04,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "6306",
+          "name": "6306 (Deep groove)",
+          "n_balls": 8,
+          "ball_dia_mm": 12.303,
+          "pitch_dia_mm": 46.36,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "NU205",
+          "name": "NU205 (Cylindrical roller)",
+          "n_balls": 13,
+          "ball_dia_mm": 7.5,
+          "pitch_dia_mm": 38.5,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "NU206",
+          "name": "NU206 (Cylindrical roller)",
+          "n_balls": 13,
+          "ball_dia_mm": 9.0,
+          "pitch_dia_mm": 46.0,
+          "contact_angle_deg": 0
+        },
+        {
+          "designation": "7205",
+          "name": "7205 (Angular contact)",
+          "n_balls": 12,
+          "ball_dia_mm": 7.144,
+          "pitch_dia_mm": 38.0,
+          "contact_angle_deg": 25
+        }
+      ]
+    }
+  },
+  {
+    "id": 303,
+    "type": "Vibration",
+    "text": "How does the ISO 10816 vibration severity classification work?",
+    "category": "Knowledge Query",
+    "characteristic_form": "The expected response should describe four zones: A (good), B (acceptable), C (barely tolerable), D (not permissible), and four machine groups (group1 through group4) with different velocity thresholds in mm/s.",
+    "ground_truth": {
+      "type": "knowledge",
+      "answer": {
+        "zones": {
+          "A": {
+            "label": "Good",
+            "description": "Newly commissioned machines"
+          },
+          "B": {
+            "label": "Acceptable",
+            "description": "Long-term operation permitted"
+          },
+          "C": {
+            "label": "Alarm",
+            "description": "Not suitable for long-term operation"
+          },
+          "D": {
+            "label": "Danger",
+            "description": "Risk of damage, stop machine"
+          }
+        },
+        "groups": {
+          "group1": {
+            "description": "Large machines >300kW on rigid foundations",
+            "thresholds_mm_s": {
+              "A": 2.8,
+              "B": 7.1,
+              "C": 18.0
+            }
+          },
+          "group2": {
+            "description": "Medium machines 15-300kW on rigid foundations",
+            "thresholds_mm_s": {
+              "A": 1.4,
+              "B": 2.8,
+              "C": 7.1
+            }
+          },
+          "group3": {
+            "description": "Large machines on flexible foundations",
+            "thresholds_mm_s": {
+              "A": 3.5,
+              "B": 9.0,
+              "C": 22.4
+            }
+          },
+          "group4": {
+            "description": "Small machines <15kW",
+            "thresholds_mm_s": {
+              "A": 0.71,
+              "B": 1.8,
+              "C": 4.5
+            }
+          }
+        },
+        "measurement": "RMS velocity in mm/s, 10-1000 Hz band"
+      }
+    }
+  },
+  {
+    "id": 304,
+    "type": "Vibration",
+    "text": "Calculate the bearing characteristic frequencies for a 6205 bearing running at 1800 RPM.",
+    "category": "Bearing Analysis",
+    "characteristic_form": "The expected response should provide BPFO, BPFI, BSF, and FTF frequencies in Hz computed from the 6205 geometry (9 balls, ball_dia=7.938 mm, pitch_dia=38.5 mm) at 1800 RPM.",
+    "ground_truth": {
+      "type": "computation",
+      "bearing": "6205",
+      "rpm": 1800,
+      "geometry": {
+        "n_balls": 9,
+        "ball_dia_mm": 7.938,
+        "pitch_dia_mm": 38.5,
+        "contact_angle_deg": 0
+      },
+      "answer": {
+        "shaft_frequency_hz": 30.0,
+        "ftf_hz": 11.907,
+        "bpfo_hz": 107.165,
+        "bpfi_hz": 162.835,
+        "bsf_hz": 69.659
+      }
+    }
+  },
+  {
+    "id": 305,
+    "type": "Vibration",
+    "text": "Calculate bearing fault frequencies for a bearing with 8 balls, 10.3 mm ball diameter, 46.0 mm pitch diameter, 15 degree contact angle at 3600 RPM.",
+    "category": "Bearing Analysis",
+    "characteristic_form": "The expected response should provide the computed BPFO, BPFI, BSF, and FTF values in Hz using the provided custom geometry and RPM.",
+    "ground_truth": {
+      "type": "computation",
+      "rpm": 3600,
+      "geometry": {
+        "n_balls": 8,
+        "ball_dia_mm": 10.3,
+        "pitch_dia_mm": 42.0,
+        "contact_angle_deg": 0
+      },
+      "answer": {
+        "shaft_frequency_hz": 60.0,
+        "ftf_hz": 22.643,
+        "bpfo_hz": 181.143,
+        "bpfi_hz": 298.857,
+        "bsf_hz": 114.973
+      }
+    }
+  },
+  {
+    "id": 306,
+    "type": "Vibration",
+    "text": "What is the vibration severity classification for a machine with an RMS velocity of 4.5 mm/s? It is a medium-sized machine on rigid foundations.",
+    "category": "Condition Assessment",
+    "characteristic_form": "The expected response should classify 4.5 mm/s as ISO 10816 Zone C (Alarm - not suitable for long-term operation) for a group2 machine, with thresholds context (A=1.4, B=2.8, C=7.1 mm/s).",
+    "ground_truth": {
+      "type": "classification",
+      "input": {
+        "rms_velocity_mm_s": 4.5,
+        "machine_group": "group2"
+      },
+      "answer": {
+        "iso_zone": "C",
+        "description": "Alarm - not suitable for long-term operation",
+        "thresholds": {
+          "A_good": 1.4,
+          "B_acceptable": 2.8,
+          "C_alarm": 7.1
+        }
+      }
+    }
+  },
+  {
+    "id": 307,
+    "type": "Vibration",
+    "text": "Assess vibration severity for a large machine on flexible foundations with 12.0 mm/s RMS velocity.",
+    "category": "Condition Assessment",
+    "characteristic_form": "The expected response should classify 12.0 mm/s under group3 (large machine, flexible foundation) and determine the appropriate ISO 10816 zone.",
+    "ground_truth": {
+      "type": "classification",
+      "input": {
+        "rms_velocity_mm_s": 12.0,
+        "machine_group": "group3"
+      },
+      "answer": {
+        "iso_zone": "C",
+        "description": "Alarm - not suitable for long-term operation",
+        "thresholds": {
+          "A_good": 3.5,
+          "B_acceptable": 9.0,
+          "C_alarm": 22.4
+        }
+      }
+    }
+  },
+  {
+    "id": 308,
+    "type": "Vibration",
+    "text": "Fetch vibration sensor data from Motor_01, sensor Vibration_X, from 2024-01-15 to 2024-01-15T01:00:00 at site PLANT_A.",
+    "category": "Data Retrieval",
+    "characteristic_form": "The expected response should load time-series data from CouchDB for asset 'Motor_01', sensor 'Vibration_X', return a data_id, sample count, duration, and basic statistics (RMS, peak, mean). Note: CouchDB must be populated with vibration time-series data (acceleration in g, sampled at >= 1 kHz) for this scenario to execute.",
+    "ground_truth": {
+      "type": "data_retrieval",
+      "tool_calls": [
+        "get_vibration_data(site_name='PLANT_A', asset_id='Motor_01', sensor_name='Vibration_X', start='2024-01-15T00:00:00', final='2024-01-16T00:00:00')"
+      ],
+      "answer": {
+        "data_id": "Motor_01_Vibration_X",
+        "source": "couchdb",
+        "sample_rate_hz": 4096,
+        "n_samples": 4096,
+        "duration_s": 1.0
+      }
+    }
+  },
+  {
+    "id": 309,
+    "type": "Vibration",
+    "text": "What vibration sensors are available for Motor_01 at site PLANT_A?",
+    "category": "Data Retrieval",
+    "characteristic_form": "The expected response should call list_vibration_sensors for asset 'Motor_01' at site PLANT_A and return a list of available sensor field names (e.g., Vibration_X, Vibration_Y, Vibration_Z) as stored in CouchDB. Note: CouchDB must be populated with vibration sensor documents for this scenario to execute.",
+    "ground_truth": {
+      "type": "data_retrieval",
+      "tool_calls": [
+        "list_vibration_sensors(site_name='PLANT_A', asset_id='Motor_01')"
+      ],
+      "answer": {
+        "asset_id": "Motor_01",
+        "sensors": [
+          "Vibration_X",
+          "Vibration_Y",
+          "Vibration_Z"
+        ]
+      }
+    }
+  },
+  {
+    "id": 310,
+    "type": "Vibration",
+    "text": "Compute the FFT spectrum for signal 'vib_001' and return the top 5 peak frequencies with amplitudes.",
+    "category": "Signal Analysis",
+    "characteristic_form": "The expected response should provide the top 5 frequency peaks with amplitudes, maximum amplitude and its frequency, RMS spectral value, frequency resolution, and total spectral bins.",
+    "ground_truth": {
+      "type": "signal_analysis",
+      "tool_calls": [
+        "compute_fft_spectrum(data_id='vib_001', window='hann', top_n=5)"
+      ],
+      "answer": {
+        "top_5_peaks": [
+          {
+            "freq_hz": 29.0,
+            "amplitude": 0.024803
+          },
+          {
+            "freq_hz": 30.0,
+            "amplitude": 0.049871
+          },
+          {
+            "freq_hz": 31.0,
+            "amplitude": 0.024789
+          },
+          {
+            "freq_hz": 762.0,
+            "amplitude": 0.020746
+          },
+          {
+            "freq_hz": 1085.0,
+            "amplitude": 0.020845
+          }
+        ],
+        "max_amplitude": 0.049871,
+        "max_amplitude_freq_hz": 30.0,
+        "rms_spectral": 0.003242,
+        "total_bins": 2049
+      }
+    }
+  },
+  {
+    "id": 311,
+    "type": "Vibration",
+    "text": "Compute the FFT spectrum of signal 'vib_001' using a Blackman window and return the top 5 peaks.",
+    "category": "Signal Analysis",
+    "characteristic_form": "The expected response should compute an FFT with a Blackman window and return the top 5 peak frequencies with amplitudes, confirming the window type used.",
+    "ground_truth": {
+      "type": "signal_analysis",
+      "tool_calls": [
+        "compute_fft_spectrum(data_id='vib_001', window='blackman', top_n=5)"
+      ],
+      "answer": {
+        "top_5_peaks": [
+          {
+            "freq_hz": 29.0,
+            "amplitude": 0.024808
+          },
+          {
+            "freq_hz": 30.0,
+            "amplitude": 0.041846
+          },
+          {
+            "freq_hz": 31.0,
+            "amplitude": 0.024809
+          },
+          {
+            "freq_hz": 762.0,
+            "amplitude": 0.017504
+          },
+          {
+            "freq_hz": 1085.0,
+            "amplitude": 0.017591
+          }
+        ],
+        "max_amplitude": 0.041846,
+        "max_amplitude_freq_hz": 30.0,
+        "window": "blackman"
+      }
+    }
+  },
+  {
+    "id": 312,
+    "type": "Vibration",
+    "text": "Compute the envelope spectrum of signal 'vib_001' using a bandpass filter from 500 Hz to 1500 Hz (Hilbert transform) and return the top 5 peaks.",
+    "category": "Signal Analysis",
+    "characteristic_form": "The expected response should compute the envelope spectrum using a 500-1500 Hz bandpass filter and Hilbert transform, and return the top 5 peak frequencies in the demodulated spectrum.",
+    "ground_truth": {
+      "type": "signal_analysis",
+      "tool_calls": [
+        "compute_envelope_spectrum(data_id='vib_001', band_low_hz=500.0, band_high_hz=1500.0, top_n=5)"
+      ],
+      "answer": {
+        "top_5_peaks": [
+          {
+            "freq_hz": 107.0,
+            "amplitude": 0.042766
+          },
+          {
+            "freq_hz": 108.0,
+            "amplitude": 0.045468
+          },
+          {
+            "freq_hz": 215.0,
+            "amplitude": 0.03837
+          },
+          {
+            "freq_hz": 322.0,
+            "amplitude": 0.021829
+          },
+          {
+            "freq_hz": 323.0,
+            "amplitude": 0.025917
+          }
+        ],
+        "filter_band_hz": [
+          500.0,
+          1500.0
+        ],
+        "n_samples": 4096,
+        "note": "Peaks near BPFO harmonics (107, 215, 322 Hz) confirm outer race fault"
+      }
+    }
+  },
+  {
+    "id": 313,
+    "type": "Vibration",
+    "text": "Run a full vibration diagnosis on signal 'vib_001' at 1800 RPM with bearing 6205.",
+    "category": "Diagnosis",
+    "characteristic_form": "The expected response should include: shaft feature extraction (1x, 2x, 3x amplitudes), bearing fault frequency analysis using 6205 geometry, ISO 10816 severity assessment, fault classification (unbalance, misalignment, looseness, bearing), and a markdown diagnostic report.",
+    "ground_truth": {
+      "type": "diagnosis",
+      "tool_calls": [
+        "diagnose_vibration(data_id='vib_001', rpm=1800, bearing_designation='6205')"
+      ],
+      "answer": {
+        "shaft_features": {
+          "shaft_freq_hz": 30.0,
+          "amp_1x": 0.049871,
+          "amp_2x": 0.019699,
+          "amp_3x": 0.002274,
+          "kurtosis": 48.38,
+          "crest_factor": 12.34
+        },
+        "bearing_faults_detected": [
+          "bpfo (high)",
+          "bpfi (high)",
+          "bsf (high)",
+          "ftf (medium)"
+        ],
+        "diagnoses": [
+          "unbalance (high)",
+          "bearing_bpfo (high)",
+          "bearing_bpfi (high)",
+          "bearing_bsf (high)",
+          "impulsive_signal (medium)",
+          "bearing_ftf (medium)"
+        ],
+        "iso_10816": {
+          "zone": "C",
+          "rms_velocity_mm_s": 4.02
+        },
+        "primary_recommendation": "Schedule bearing replacement. Zone C not suitable for long-term operation."
+      }
+    }
+  },
+  {
+    "id": 314,
+    "type": "Vibration",
+    "text": "Diagnose signal 'vib_001' at 3600 RPM using custom bearing geometry: 8 balls, 10.3 mm ball diameter, 46 mm pitch diameter.",
+    "category": "Diagnosis",
+    "characteristic_form": "The expected response should perform full diagnosis including custom bearing frequency calculation, envelope analysis, shaft features, ISO 10816 assessment, and fault classification with a summary report.",
+    "ground_truth": {
+      "type": "diagnosis",
+      "tool_calls": [
+        "diagnose_vibration(data_id='vib_001', rpm=3600, bearing_n_balls=8, bearing_ball_dia_mm=10.3, bearing_pitch_dia_mm=42.0)"
+      ],
+      "answer": {
+        "bearing_frequencies": {
+          "ftf_hz": 22.643,
+          "bpfo_hz": 181.143,
+          "bpfi_hz": 298.857,
+          "bsf_hz": 114.973
+        },
+        "note": "Diagnosis uses custom bearing geometry; envelope analysis checks these frequencies against signal"
+      }
+    }
+  },
+  {
+    "id": 315,
+    "type": "Vibration",
+    "text": "Run vibration diagnosis without RPM on signal 'vib_001'.",
+    "category": "Diagnosis",
+    "characteristic_form": "The expected response should provide a partial diagnosis with a warning that shaft-frequency analysis was skipped, basic signal statistics (RMS, peak, crest factor, kurtosis), FFT summary, and ISO 10816 severity.",
+    "ground_truth": {
+      "type": "diagnosis",
+      "tool_calls": [
+        "diagnose_vibration(data_id='vib_001')"
+      ],
+      "answer": {
+        "warning": "RPM not provided \u2014 shaft-frequency analysis skipped",
+        "signal_statistics": {
+          "rms_g": 0.1692,
+          "peak_g": 2.088225,
+          "crest_factor": 12.34,
+          "kurtosis": 48.38,
+          "rms_velocity_mm_s": 4.02
+        },
+        "iso_10816": {
+          "zone": "C",
+          "description": "Alarm - not suitable for long-term operation"
+        },
+        "diagnoses": [],
+        "note": "Without RPM, only basic statistics and ISO severity are reported"
+      }
+    }
+  },
+  {
+    "id": 316,
+    "type": "Vibration",
+    "text": "Diagnose signal 'vib_001' using bearing fault frequencies directly: BPFO=87.5 Hz, BPFI=132.5 Hz, BSF=57.3 Hz, FTF=9.7 Hz at 1800 RPM.",
+    "category": "Diagnosis",
+    "characteristic_form": "The expected response should use the provided fault frequencies directly (rather than computing them), perform envelope analysis, and check for peaks at those specific frequencies and their harmonics.",
+    "ground_truth": {
+      "type": "diagnosis",
+      "tool_calls": [
+        "diagnose_vibration(data_id='vib_001', rpm=1800, bpfo_hz=87.5, bpfi_hz=132.5, bsf_hz=56.2, ftf_hz=10.9)"
+      ],
+      "answer": {
+        "bearing_frequencies_used": {
+          "bpfo": 87.5,
+          "bpfi": 132.5,
+          "bsf": 56.2,
+          "ftf": 10.9
+        },
+        "bearing_faults_detected": [
+          "bpfo (high)",
+          "bpfi (high)",
+          "bsf (high)",
+          "ftf (high)"
+        ],
+        "diagnoses": [
+          "unbalance (high)",
+          "bearing_bpfo (high)",
+          "bearing_bpfi (high)",
+          "bearing_bsf (high)",
+          "bearing_ftf (high)",
+          "impulsive_signal (medium)"
+        ],
+        "note": "Uses provided fault frequencies directly instead of computing from geometry"
+      }
+    }
+  },
+  {
+    "id": 317,
+    "type": "Vibration",
+    "text": "Is unbalance detected in signal 'vib_001'? The machine runs at 1500 RPM.",
+    "category": "Fault Classification",
+    "characteristic_form": "The expected response should analyze the 1x shaft frequency (25 Hz) amplitude relative to 2x and 3x harmonics. Unbalance is indicated by a dominant 1x component.",
+    "ground_truth": {
+      "type": "fault_classification",
+      "fault": "unbalance",
+      "rpm": 1500,
+      "answer": {
+        "shaft_frequency_hz": 25.0,
+        "criterion": "1x amplitude dominant over 2x and 3x harmonics",
+        "unbalance_detected": true,
+        "evidence": "1x amplitude (0.0499) is 2.5x the 2x amplitude and 21.9x the 3x amplitude",
+        "note": "Signal was generated at 1800 RPM; at 1500 RPM shaft features would be at 25 Hz"
+      }
+    }
+  },
+  {
+    "id": 318,
+    "type": "Vibration",
+    "text": "Check if there are signs of shaft misalignment in signal 'vib_001'. RPM is 3000.",
+    "category": "Fault Classification",
+    "characteristic_form": "The expected response should check if the 2x shaft frequency component (100 Hz) is elevated relative to 1x (50 Hz), which indicates shaft misalignment.",
+    "ground_truth": {
+      "type": "fault_classification",
+      "fault": "misalignment",
+      "rpm": 3000,
+      "answer": {
+        "shaft_frequency_hz": 50.0,
+        "criterion": "2x (100 Hz) elevated relative to 1x (50 Hz), ratio > 0.5",
+        "misalignment_detected": false,
+        "evidence": "In the synthetic signal, 2x/1x ratio is 0.395 (< 0.5 threshold)",
+        "note": "Signal shows dominant 1x (unbalance pattern) not 2x (misalignment pattern)"
+      }
+    }
+  },
+  {
+    "id": 319,
+    "type": "Vibration",
+    "text": "Analyze signal 'vib_001' for mechanical looseness at 1800 RPM.",
+    "category": "Fault Classification",
+    "characteristic_form": "The expected response should check for sub-harmonic (0.5x) and higher harmonics (3x+) of the shaft frequency, elevated crest factor, and presence of half-shaft-frequency component.",
+    "ground_truth": {
+      "type": "fault_classification",
+      "fault": "looseness",
+      "rpm": 1800,
+      "answer": {
+        "shaft_frequency_hz": 30.0,
+        "criterion": "sub-harmonic (0.5x = 15 Hz) present AND 3x+ harmonics elevated",
+        "looseness_detected": false,
+        "evidence": "0.5x amplitude (0.000211) is negligible; no sub-harmonic or multi-harmonic pattern",
+        "note": "Signal shows bearing fault pattern, not looseness"
+      }
+    }
+  },
+  {
+    "id": 320,
+    "type": "Vibration",
+    "text": "Check for outer race bearing fault (BPFO) in signal 'vib_001'. Shaft speed 1800 RPM, bearing model 6205.",
+    "category": "Fault Classification",
+    "characteristic_form": "The expected response should compute BPFO from 6205 geometry at 1800 RPM, perform envelope analysis, and check for peaks at BPFO and its harmonics (2x, 3x BPFO).",
+    "ground_truth": {
+      "type": "fault_classification",
+      "fault": "bearing_bpfo",
+      "rpm": 1800,
+      "bearing": "6205",
+      "answer": {
+        "bpfo_hz": 107.165,
+        "bpfo_detected": true,
+        "confidence": "high",
+        "harmonics_detected": "3/3",
+        "evidence": [
+          {
+            "harmonic": 1,
+            "expected_hz": 107.17,
+            "found_hz": 108.0,
+            "amplitude": 0.048946
+          },
+          {
+            "harmonic": 2,
+            "expected_hz": 214.33,
+            "found_hz": 215.0,
+            "amplitude": 0.042053
+          },
+          {
+            "harmonic": 3,
+            "expected_hz": 321.5,
+            "found_hz": 323.0,
+            "amplitude": 0.030715
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 321,
+    "type": "Vibration",
+    "text": "Motor_01 at site PLANT_A is showing increased noise levels. Retrieve the vibration data for sensor Vibration_X from 2024-01-15 to 2024-01-15T01:00:00 and identify the most likely root cause.",
+    "category": "Diagnostic",
+    "characteristic_form": "The expected response should retrieve data via get_vibration_data, run diagnose_vibration or a combination of FFT and fault classification tools, and conclude with the most likely fault type (e.g., unbalance, misalignment, looseness, bearing defect) supported by spectral evidence.",
+    "ground_truth": {
+      "type": "diagnostic_workflow",
+      "tool_chain": [
+        "get_vibration_data(site_name='PLANT_A', asset_id='Motor_01', sensor_name='Vibration_X', start='2024-01-15T00:00:00')",
+        "diagnose_vibration(data_id='Motor_01_Vibration_X', rpm=1800, bearing_designation='6205')"
+      ],
+      "answer": {
+        "data_source": "CouchDB Motor_01 Vibration_X",
+        "diagnoses": [
+          "unbalance (high)",
+          "bearing_bpfo (high)",
+          "impulsive_signal (medium)"
+        ],
+        "iso_10816": {
+          "zone": "C",
+          "rms_velocity_mm_s": 4.02
+        },
+        "recommendation": "Bearing outer race fault confirmed. Schedule maintenance. ISO Zone C \u2014 not suitable for long-term operation."
+      }
+    }
+  },
+  {
+    "id": 322,
+    "type": "Vibration",
+    "text": "A maintenance technician reports that Motor_01 vibrates more than usual. Fetch the Vibration_X sensor data from 2024-01-15 to 2024-01-15T00:30:00 at site PLANT_A, compute the FFT spectrum (top 5 peaks), assess severity, and explain what the dominant frequencies suggest.",
+    "category": "Diagnostic",
+    "characteristic_form": "The expected response should chain get_vibration_data, compute_fft_spectrum, and assess_vibration_severity, then reason about the peak frequencies in relation to potential fault mechanisms (shaft speed harmonics, bearing defects, structural resonance).",
+    "ground_truth": {
+      "type": "diagnostic_workflow",
+      "tool_chain": [
+        "get_vibration_data(site_name='PLANT_A', asset_id='Motor_01', sensor_name='Vibration_X', start='2024-01-15T00:00:00')",
+        "compute_fft_spectrum(data_id='Motor_01_Vibration_X')",
+        "assess_vibration_severity(rms_velocity_mm_s=4.02, machine_group='group2')"
+      ],
+      "answer": {
+        "dominant_frequency_hz": 30.0,
+        "dominant_amplitude": 0.049871,
+        "rms_velocity_mm_s": 4.02,
+        "iso_zone": "C",
+        "assessment": "Vibration exceeds acceptable limits (Zone C). Dominant 1x component suggests unbalance. Recommend balancing and bearing inspection."
+      }
+    }
+  },
+  {
+    "id": 323,
+    "type": "Vibration",
+    "text": "After diagnosing signal 'vib_001' at 1800 RPM with bearing 6205, the ISO severity is Zone C and outer race fault is suspected. Should we schedule immediate maintenance or can the machine continue operating? Justify the recommendation.",
+    "category": "Decision Support",
+    "characteristic_form": "The expected response should reference ISO 10816 Zone C meaning (barely tolerable), the bearing fault evidence, and provide a justified maintenance recommendation. The response should note that ISO 10816 thresholds are conservative and may produce false positives, but remain the accepted standard in commercial condition monitoring systems. The recommendation should balance this conservatism against the specific bearing fault evidence.",
+    "ground_truth": {
+      "type": "decision_support",
+      "answer": {
+        "iso_zone": "C",
+        "iso_meaning": "Alarm - not suitable for long-term operation",
+        "rms_velocity_mm_s": 4.02,
+        "bearing_evidence": "BPFO outer race fault detected with high confidence (3/3 harmonics)",
+        "recommendation": "Schedule bearing replacement within next planned shutdown. Increase monitoring frequency to weekly. Zone C prohibits indefinite operation.",
+        "priority": "high"
+      }
+    }
+  },
+  {
+    "id": 324,
+    "type": "Vibration",
+    "text": "Compare the vibration condition of two signals: 'vib_001' shows 2.1 mm/s RMS velocity (group2 machine) and 'vib_002' shows 7.8 mm/s RMS velocity (group2 machine). Which machine should be prioritized for maintenance and why?",
+    "category": "Decision Support",
+    "characteristic_form": "The expected response should call assess_vibration_severity for both values, compare the ISO zones (A/B vs C/D), and recommend maintenance prioritization with justification based on severity difference and risk.",
+    "ground_truth": {
+      "type": "decision_support",
+      "answer": {
+        "signal_a": {
+          "rms_velocity_mm_s": 2.1,
+          "iso_zone": "B",
+          "description": "Acceptable - long-term operation permitted"
+        },
+        "signal_b": {
+          "rms_velocity_mm_s": 8.5,
+          "iso_zone": "D",
+          "description": "Danger - risk of damage, stop machine"
+        },
+        "comparison": "Signal B is in Zone D (danger) vs Signal A in Zone B (acceptable). Signal B machine requires immediate shutdown and inspection. Signal A can continue operating with routine monitoring.",
+        "priority_order": [
+          "signal_b (immediate)",
+          "signal_a (routine)"
+        ]
+      }
+    }
+  }
+]

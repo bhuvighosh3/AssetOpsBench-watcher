@@ -15,12 +15,15 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
     """Create a decision backend by provider name.
 
     Supported providers:
-        ``"jev"``           — TypeSafe System One API (zero-shot)
-        ``"jev-fewshot"``   — System One with retrieved training examples
-        ``"jev-stateful"``  — System One with persistent decision memory
-        ``"mock"``          — deterministic fixtures
-        ``"laya"``          — fine-tuned ModernBERT
-        ``"laya-fewshot"``  — fine-tuned ModernBERT with retrieved examples
+        ``"jev"``              — TypeSafe System One API (zero-shot)
+        ``"jev-fewshot"``      — System One with retrieved training examples
+        ``"jev-stateful"``     — System One with persistent decision memory
+        ``"mock"``             — deterministic fixtures
+        ``"laya"``             — fine-tuned ModernBERT
+        ``"laya-fewshot"``     — fine-tuned ModernBERT with retrieved examples
+        ``"strands"``          — Strands Decider (self-hosted, open source)
+        ``"strands-fewshot"``  — Strands Decider with retrieved examples
+        ``"strands-stateful"`` — Strands Decider with persistent decision memory
     """
     if provider == "jev":
         from .client import JevClient
@@ -46,7 +49,20 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from laya.backend import LayaDecisionBackend
 
         return _wrap_fewshot(LayaDecisionBackend())
+    if provider == "strands":
+        from .strands_backend import StrandsDeciderBackend
+
+        return StrandsDeciderBackend()
+    if provider == "strands-fewshot":
+        from .strands_backend import StrandsDeciderBackend
+
+        return _wrap_fewshot(StrandsDeciderBackend())
+    if provider == "strands-stateful":
+        from .strands_backend import StrandsDeciderBackend
+
+        return StrandsDeciderBackend(stateful=True)
     raise ValueError(
         f"unknown decision provider {provider!r}; "
-        f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot"
+        f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
+        f"strands, strands-fewshot, strands-stateful"
     )

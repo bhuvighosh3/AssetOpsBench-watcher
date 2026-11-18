@@ -109,9 +109,27 @@ print(result.probabilities)  # {"ignore": 0.29, "wake_investigator": 0.71}
 | Provider | Model | Status |
 |----------|-------|--------|
 | `jev` | TypeSafe Jev API (closed, zero-shot) | Ready |
+| `jev-fewshot` | Jev with retrieved training examples | Ready |
+| `jev-stateful` | Jev with persistent decision memory | Ready |
+| `strands` | [Strands Decider](https://github.com/strands-labs/strands-decider) (open, self-hosted, 2B–26B) | Ready |
+| `strands-fewshot` | Strands Decider with retrieved examples | Ready |
+| `strands-stateful` | Strands Decider with persistent decision memory | Ready |
 | `mock` | Deterministic fixtures for testing | Ready |
-| `laya` | ModernBERT 421M (open, fine-tunable) | Planned |
+| `laya` | ModernBERT 421M (open, fine-tunable) | Ready |
+| `laya-fewshot` | Laya with retrieved training examples | Ready |
 | `kev` | Qwen-based 0.8B–27B (open, LoRA) | Planned |
+
+### With Strands Decider (open source, self-hosted)
+
+```bash
+# Install and start the model server
+pip install strands-decider
+strands-decider serve StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 --port 8000
+
+# In another terminal
+export STRANDS_BASE_URL=http://localhost:8000  # default
+uv run watcher-agent --provider strands "Triage alarm ALR-CH6-001"
+```
 
 ## Alarm MCP Server (`src/servers/alarm/`)
 
@@ -177,6 +195,7 @@ uv run pytest src/ -k "not integration"
 |----------|---------|-------------|
 | `JEV_API_KEY` | _(required for jev)_ | TypeSafe Jev API key |
 | `JEV_BASE_URL` | `https://api.typesafe.ai` | Jev API endpoint |
+| `STRANDS_BASE_URL` | `http://localhost:8000` | Strands Decider server endpoint |
 | `COUCHDB_URL` | `http://localhost:5984` | CouchDB connection |
 | `ALERT_DBNAME` | `alert` | Alert database name |
 
