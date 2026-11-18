@@ -21,7 +21,65 @@ from .base import DecisionBackend
 from .models import DecisionRequest, DecisionResult
 from .state_store import DecisionRecord, DecisionStore
 
-_NOUL_THRESHOLD = 0.5
+_NOUL_THRESHOLD = 0.3
+
+_DECISION_RULES = """ALARM TRIAGE DECISION FRAMEWORK
+
+CONTEXT: You are an automated triage system for industrial equipment alarms. Your job is to decide the minimum appropriate response — over-escalating wastes human time, under-escalating risks equipment damage.
+
+ACTION DEFINITIONS:
+- ignore: No response needed. Alarm has auto-cleared (state="cleared"), severity is low (1-2), condition is transient (high alarm count + low repair rate), or reading is within normal variance.
+- keep_watching: Noted but no immediate action. Already covered by an open work order, related alarm on same equipment already under investigation, alarm is acknowledged and stable, or severity is moderate (2-3) with no new information.
+- wake_investigator: Needs AI-driven root cause analysis but not immediate human intervention. Severity >= 3, no existing work order covers it, sensor readings show clear deviation but not safety-critical.
+- alert_human: Needs immediate human attention. Severity >= 4, safety-critical parameter exceeded, repair rate > 0.5, or multiple related alarms suggest cascading failure.
+
+ESCALATION PRIORITY: ignore < keep_watching < wake_investigator < alert_human
+RULE: Choose the LOWEST action that safely addresses the alarm.
+
+WORK ORDER LOGIC:
+- Work order exists for this equipment or related alarm → covered_by_wo = yes
+- No work order mentioned → covered_by_wo = no
+
+ROOT CAUSE LOGIC:
+- Multiple alarms on same equipment in same time window → likely same root cause
+- Alarms on different equipment types → same_root_cause = no"""
+
+_FC_LABELS = {
+    "FC001": "FC001 — equipment won't start",
+    "FC002": "FC002 — stops unexpectedly or loss of output",
+    "FC003": "FC003 — abnormal noise",
+    "FC004": "FC004 — fluid leak or flow degradation",
+    "FC005": "FC005 — excessive vibration",
+    "FC006": "FC006 — overheating or temperature exceedance",
+    "FC007": "FC007 — indicator light or display off",
+    "FC008": "FC008 — gauge or sensor malfunction",
+    "FC009": "FC009 — structural damage or corrosion",
+    "FC010": "FC010 — loose connection or misalignment",
+}
+
+_EQUIPMENT_PROFILES = {
+    "chiller": {
+        "type": "Centrifugal Water-Cooled Chiller",
+        "critical_params": "Condenser water flow, condenser water temperature, evaporator approach, efficiency (kW/ton), percent loaded",
+        "normal_ranges": "Flow: 50-80 GPM, Condenser temp: 75-95°F, Efficiency: >0.75, Approach: <5°F",
+        "common_failures": "Condenser water-side fouling (flow reduction + temp increase + efficiency drop), refrigerant leak, compressor motor failure, tube scaling",
+        "failure_cascade": "Fouling → reduced flow → increased condenser temp → decreased efficiency → potential overheating",
+    },
+    "pump": {
+        "type": "Centrifugal Process Pump",
+        "critical_params": "Vibration RMS (mm/s), vibration peak, bearing temperature, flow rate, discharge pressure",
+        "normal_ranges": "Vibration RMS: <7.1 mm/s (ISO 10816), Peak: <12 mm/s, Bearing temp: <80°C",
+        "common_failures": "Bearing failure (vibration + heat), seal leakage (vibration + fluid), impeller wear (flow + pressure), cavitation, shaft misalignment",
+        "failure_cascade": "Misalignment → vibration → bearing wear → seal damage → leakage",
+    },
+    "hydraulic_pump": {
+        "type": "Variable Displacement Hydraulic Pump",
+        "critical_params": "Discharge pressure (PS1), system pressure (PS2), volume flow (FS1), return flow (FS2), oil temperature",
+        "normal_ranges": "PS1: >100 bar, FS1: >1.5 l/min, PS2: 90-120 bar",
+        "common_failures": "Internal leakage (pressure + flow drop), contamination, cavitation, seal degradation, relief valve failure",
+        "failure_cascade": "Wear → internal leakage → pressure drop → flow reduction → system underperformance",
+    },
+}
 
 
 class StrandsDeciderBackend(DecisionBackend):
@@ -69,42 +127,87 @@ class StrandsDeciderBackend(DecisionBackend):
     # -- State & question building -----------------------------------------
 
     def _build_state(self, request: DecisionRequest) -> str:
-        """Build a text state from the request context.
+        """Build a detailed text state from the request context.
 
-        Strands Decider takes ``state`` as a string (or structured JSON
-        serialized to string), not a nested object like Jev.
+        Includes equipment profile, sensor readings, related alarms,
+        work orders, and decision rules so the pointer head has enough
+        signal to triage correctly.
         """
         ctx = request.context
         alarm = ctx.get("alarm", {})
+        eq_class = ctx.get("equipment_class", "unknown")
+        profile = _EQUIPMENT_PROFILES.get(eq_class, {})
 
-        state_obj: dict[str, Any] = {
-            "alarm": {
-                "equipment": alarm.get("equipment_id", "unknown"),
-                "equipment_class": ctx.get("equipment_class", "unknown"),
-                "rule": alarm.get("rule_id", ""),
-                "severity": alarm.get("severity", 0),
-                "description": alarm.get("description", ""),
-                "sensors": alarm.get("sensor_snapshot", {}),
-                "alarm_count_7d": alarm.get("alarm_count_7d", 0),
-                "repair_rate": alarm.get("previous_repair_rate", 0.0),
-            },
-            "work_orders": ctx.get("open_work_orders", []),
-            "other_alarms": ctx.get("other_active_alarms", []),
-        }
+        severity = alarm.get("severity", 0)
+        state_val = alarm.get("state", "unknown")
+        repair_rate = alarm.get("previous_repair_rate", 0.0)
+
+        parts = [
+            "CURRENT ALARM UNDER TRIAGE",
+            "========================",
+            f"Alarm ID: {alarm.get('alert_id', request.question_id)}",
+            f"Equipment: {alarm.get('equipment_id', 'unknown')} ({profile.get('type', eq_class)})",
+            f"Equipment class: {eq_class}",
+            f"Severity: {severity}/5",
+            f"Alarm state: {state_val}",
+            f"Description: {alarm.get('description', '')}",
+            "",
+            "SENSOR READINGS:",
+            json.dumps(alarm.get("sensor_snapshot", {}), indent=2),
+        ]
+
+        if profile:
+            parts += [
+                "",
+                "EQUIPMENT PROFILE:",
+                f"- Type: {profile.get('type', '')}",
+                f"- Critical parameters: {profile.get('critical_params', '')}",
+                f"- Normal operating ranges: {profile.get('normal_ranges', '')}",
+                f"- Common failure modes: {profile.get('common_failures', '')}",
+                f"- Typical failure cascade: {profile.get('failure_cascade', '')}",
+            ]
+
+        parts += [
+            "",
+            "ALARM HISTORY:",
+            f"- Alarms on this equipment in last 7 days: {alarm.get('alarm_count_7d', 0)}",
+            f"- Historical repair rate: {repair_rate} ({repair_rate*100:.0f}% of times this alarm fires, it needs repair)",
+        ]
+
+        wos = ctx.get("open_work_orders", [])
+        if wos:
+            parts += ["", "WORK ORDERS:"]
+            for wo in wos:
+                parts.append(f"- {wo}")
+        else:
+            parts += ["", "WORK ORDERS:", "- No open work orders for this equipment"]
+
+        other = ctx.get("other_active_alarms", [])
+        if other:
+            parts += ["", "RELATED ACTIVE ALARMS ON SAME EQUIPMENT:"]
+            for oa in other:
+                if isinstance(oa, dict):
+                    parts.append(f"- {oa.get('alarm_id', '')}: {oa.get('description', '')} (severity={oa.get('severity', '')}, state={oa.get('state', '')})")
+                else:
+                    parts.append(f"- {oa}")
+        else:
+            parts += ["", "RELATED ALARMS:", "- No other active alarms on this equipment"]
+
+        state_text = "\n".join(parts) + "\n\n" + _DECISION_RULES
 
         if self._stateful and self._store:
             past = self._store.retrieve(
                 question_type=request.question_type,
-                equipment_class=ctx.get("equipment_class", ""),
+                equipment_class=eq_class,
                 rule_id=alarm.get("rule_id", ""),
                 max_results=self._max_past,
             )
             if past:
-                state_obj["past_decisions"] = [
-                    r.summary_for_state() for r in past
-                ]
+                state_text += "\n\nPAST DECISIONS ON SIMILAR ALARMS:\n"
+                for i, r in enumerate(past, 1):
+                    state_text += f"{i}. {r.summary_for_state()}\n"
 
-        return json.dumps(state_obj, separators=(",", ":"))
+        return state_text
 
     def _build_question(
         self, request: DecisionRequest
@@ -113,11 +216,17 @@ class StrandsDeciderBackend(DecisionBackend):
 
         Strands v0.3+ uses ``criteria`` — a dict for choice (option→description),
         an array of strings for score, and optional for noul.
+
+        For failure code questions, uses descriptive labels so the pointer
+        head has semantic signal (e.g. "FC004 — fluid leak" instead of bare "FC004").
         """
         if request.question_type == "multiple_choice":
-            criteria = {
-                o.label: o.description for o in request.options
-            } if request.options else {}
+            criteria: dict[str, str] = {}
+            if request.options:
+                for o in request.options:
+                    label = o.label
+                    desc = _FC_LABELS.get(label, o.description)
+                    criteria[label] = desc
             return {
                 "type": "choice",
                 "instructions": request.question_text,
@@ -131,11 +240,11 @@ class StrandsDeciderBackend(DecisionBackend):
         if request.question_type == "rating":
             lo = request.rating_min or 1
             hi = request.rating_max or 5
-            criteria = [str(i) for i in range(lo, hi + 1)]
+            criteria_list = [str(i) for i in range(lo, hi + 1)]
             return {
                 "type": "score",
                 "instructions": request.question_text,
-                "criteria": criteria,
+                "criteria": criteria_list,
             }
         raise ValueError(f"unsupported question type: {request.question_type}")
 
