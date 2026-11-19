@@ -68,18 +68,75 @@ flowchart TD
 
 ## The 6 Triage Questions
 
-For every alarm, the Watcher answers:
+For every alarm, the Watcher answers 6 structured questions. Each answer comes with a calibrated probability — this drives the escalation decision.
 
-| # | Question | Type | Options |
-|---|----------|------|---------|
-| 1 | **Action** | Multiple choice | ignore, keep_watching, wake_investigator, alert_human |
-| 2 | **Failure mode** | Multiple choice | Equipment-specific (e.g., condenser fouling, bearing wear) |
-| 3 | **Failure code** | Multiple choice | FC001–FC010 |
-| 4 | **Urgency** | Rating | 1–5 |
-| 5 | **Covered by work order?** | Yes/No | Checks open WOs for the asset |
-| 6 | **Same root cause?** | Yes/No | Checks co-occurring alarms |
+| # | Question | Type | What it determines |
+|---|----------|------|--------------------|
+| 1 | **Action** | Multiple choice | What to do right now: `ignore`, `keep_watching`, `wake_investigator`, or `alert_human` |
+| 2 | **Failure mode** | Multiple choice | Most likely root cause, equipment-specific (e.g., condenser fouling, bearing wear, seal leakage) |
+| 3 | **Failure code** | Multiple choice | Standardized failure code FC001–FC010 (e.g., FC004 = fluid leak or flow degradation) |
+| 4 | **Urgency** | Rating 1–5 | How fast this needs attention (1 = routine, 5 = safety-critical) |
+| 5 | **Covered by work order?** | Yes/No | Is there already an open WO addressing this equipment? Avoids duplicate dispatches |
+| 6 | **Same root cause?** | Yes/No | Does this share a root cause with another active alarm? Prevents treating symptoms as separate problems |
 
-Each answer comes with a calibrated probability — this drives the escalation decision.
+### Real example: ALR-CH6-001
+
+A real alarm from the eval set — condenser water flow on Chiller 6 drops below threshold:
+
+```
+Alarm:       ALR-CH6-001
+Equipment:   Chiller 6 (centrifugal water-cooled chiller)
+Description: Condenser water flow below threshold (42.1 GPM < 50 GPM)
+Severity:    3/5
+State:       active
+Sensors:     Flow=42.1 GPM, Supply Temp=48.3F, Condenser Temp=88.7F, Load=72.4%
+Other alarms: ALR-CH6-002 also active on same equipment (efficiency dropped to 0.68)
+Open WOs:    None for Chiller 6
+```
+
+The Watcher answers all 6 questions in under 1 second:
+
+| Question | Watcher's answer | Ground truth | Why it matters |
+|----------|-----------------|--------------|----------------|
+| Action | wake_investigator | wake_investigator | Severity 3, no work order, clear sensor deviation — needs investigation but not an emergency |
+| Failure mode | condenser water-side fouling | condenser water-side fouling | Flow drop + rising condenser temp + efficiency loss = classic fouling pattern |
+| Failure code | FC004 | FC004 | FC004 = fluid leak or flow degradation |
+| Urgency | 3 | 3 | Not safety-critical, but actively degrading — can't wait |
+| Covered by WO? | No | No | No open work order — this is a new issue |
+| Same root cause? | Yes (ALR-CH6-002) | Yes (ALR-CH6-002) | The efficiency drop is a downstream symptom of the flow problem, not a separate failure |
+
+### Without The Watcher vs with The Watcher
+
+**Without** — every alarm goes straight to the LLM Investigator:
+
+```
+ALR-CH6-001  -->  Investigator (LLM agent)  -->  "wake_investigator"
+                  15-30 seconds, $0.10-0.50
+                  Full reasoning chain, tool calls, retrieval
+
+ALR-CH6-002  -->  Investigator (LLM agent)  -->  "keep_watching"
+                  15-30 seconds, $0.10-0.50
+                  Doesn't know ALR-CH6-001 already flagged the same root cause
+```
+
+A plant with 200 alarms/day spends $20–100/day and 1–2 hours of wall-clock LLM time. Most of those alarms are routine.
+
+**With The Watcher** — fast triage first, escalate only when uncertain:
+
+```
+ALR-CH6-001  -->  Watcher (0.8s, $0)  -->  "wake_investigator" (confidence: 0.82)
+                  High confidence --> resolve directly, dispatch investigator
+
+ALR-CH6-002  -->  Watcher (0.8s, $0)  -->  "keep_watching" (confidence: 0.91)
+                  Knows it shares root cause with ALR-CH6-001
+                  High confidence --> resolve directly, no escalation
+
+ALR-CH6-003  -->  Watcher (0.8s, $0)  -->  "ignore" (confidence: 0.38)
+                  Low confidence --> escalate to Investigator for full analysis
+                                     Investigator confirms: "ignore" (transient spike)
+```
+
+The Watcher resolves 60–90% of alarms without touching the LLM. The Investigator only sees alarms the Watcher is uncertain about — the hard cases where full reasoning actually helps. Same 200 alarms/day costs $2–10 instead of $20–100.
 
 ---
 
