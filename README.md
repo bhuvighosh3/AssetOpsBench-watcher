@@ -94,6 +94,20 @@ Other alarms: ALR-CH6-002 also active on same equipment (efficiency dropped to 0
 Open WOs:    None for Chiller 6
 ```
 
+Each question is sent to the backend as a structured `DecisionRequest` — the backend serializes it into a text input. Here is the actual input the Laya encoder sees for the "action" question on this alarm:
+
+```
+[QUESTION] Alarm ALR-CH6-001 on Chiller 6. Severity: 3. State: active.
+Description: Condenser water flow below threshold (42.1 GPM < 50 GPM).
+Sensors: {"Chiller 6 Condenser Water Flow": 42.1, "Chiller 6 Supply Temperature": 48.3,
+"Chiller 6 Condenser Water Temperature": 88.7, "Chiller 6 Percent Loaded": 72.4}.
+Alarms 7d: 3. Repair rate: 0.12. What triage action?
+[TYPE] multiple_choice
+[OPTIONS] ignore: ignore | keep_watching: keep_watching | wake_investigator: wake_investigator | alert_human: alert_human
+```
+
+The Strands backend sees the same alarm data but with richer state — equipment profiles, decision rules, and descriptive failure code labels injected into the prompt, which is why it scores higher.
+
 The Watcher answers all 6 questions in under 1 second:
 
 | Question | Watcher's answer | Ground truth | Why it matters |
