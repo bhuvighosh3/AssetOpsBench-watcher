@@ -1,0 +1,3704 @@
+{
+  "kev-v2-zeroshot": {
+    "summary": {
+      "variant": "kev-v2-zeroshot",
+      "model": "Kev-0.8B v1.0",
+      "n_alarms": 8,
+      "avg_weighted_score": 0.6641,
+      "action_accuracy": "3/8",
+      "avg_latency_s": 3.259,
+      "per_field_avg": {
+        "action": 0.375,
+        "failure_mode": 0.625,
+        "failure_code": 0.625,
+        "urgency": 0.8438,
+        "covered_by_wo": 1.0,
+        "same_root_cause": 0.75
+      },
+      "noul_threshold": 0.3,
+      "avg_score_threshold_050": 0.6016
+    },
+    "results": {
+      "ALR-CH6-001": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1814,
+            "keep_watching": 0.3057,
+            "wake_investigator": 0.3472,
+            "alert_human": 0.1657
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.8619,
+            "refrigerant leak": 0.0093,
+            "compressor motor failure": 0.0132,
+            "low refrigerant charge": 0.0169,
+            "tube scaling": 0.0873,
+            "oil contamination": 0.0115
+          },
+          "failure_code": {
+            "FC001": 0.0162,
+            "FC002": 0.1516,
+            "FC003": 0.0056,
+            "FC004": 0.7074,
+            "FC005": 0.0085,
+            "FC006": 0.0342,
+            "FC007": 0.0052,
+            "FC008": 0.0281,
+            "FC009": 0.009,
+            "FC010": 0.0342
+          },
+          "urgency": {
+            "1 routine": 0.1516,
+            "2 low": 0.1521,
+            "3 moderate": 0.3843,
+            "4 high": 0.1824,
+            "5 critical": 0.1297
+          },
+          "covered_by_wo": {
+            "yes": 0.2385,
+            "no": 0.7615000000000001
+          },
+          "same_root_cause": {
+            "yes": 0.8074,
+            "no": 0.1926
+          }
+        },
+        "ground_truth": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 1.0
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 1.0
+        },
+        "latency_s": 13.512
+      },
+      "ALR-CH6-002": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1586,
+            "keep_watching": 0.2809,
+            "wake_investigator": 0.3572,
+            "alert_human": 0.2033
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.7916,
+            "refrigerant leak": 0.0148,
+            "compressor motor failure": 0.027,
+            "low refrigerant charge": 0.0261,
+            "tube scaling": 0.1219,
+            "oil contamination": 0.0187
+          },
+          "failure_code": {
+            "FC001": 0.0289,
+            "FC002": 0.2366,
+            "FC003": 0.0088,
+            "FC004": 0.5059,
+            "FC005": 0.0161,
+            "FC006": 0.0982,
+            "FC007": 0.0109,
+            "FC008": 0.0383,
+            "FC009": 0.0124,
+            "FC010": 0.0438
+          },
+          "urgency": {
+            "1 routine": 0.138,
+            "2 low": 0.1708,
+            "3 moderate": 0.3543,
+            "4 high": 0.1949,
+            "5 critical": 0.142
+          },
+          "covered_by_wo": {
+            "yes": 0.3364,
+            "no": 0.6636
+          },
+          "same_root_cause": {
+            "yes": 0.756,
+            "no": 0.244
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 2,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.7125
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.5625
+        },
+        "latency_s": 4.262
+      },
+      "ALR-CH6-003": {
+        "predicted": {
+          "action": "keep_watching",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 2,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.2673,
+            "keep_watching": 0.3483,
+            "wake_investigator": 0.2433,
+            "alert_human": 0.1411
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.8462,
+            "refrigerant leak": 0.0106,
+            "compressor motor failure": 0.0158,
+            "low refrigerant charge": 0.0164,
+            "tube scaling": 0.0985,
+            "oil contamination": 0.0126
+          },
+          "failure_code": {
+            "FC001": 0.0289,
+            "FC002": 0.1381,
+            "FC003": 0.0075,
+            "FC004": 0.481,
+            "FC005": 0.018,
+            "FC006": 0.164,
+            "FC007": 0.011,
+            "FC008": 0.0536,
+            "FC009": 0.017,
+            "FC010": 0.0809
+          },
+          "urgency": {
+            "1 routine": 0.2243,
+            "2 low": 0.2923,
+            "3 moderate": 0.3169,
+            "4 high": 0.0953,
+            "5 critical": 0.0712
+          },
+          "covered_by_wo": {
+            "yes": 0.2719,
+            "no": 0.7281
+          },
+          "same_root_cause": {
+            "yes": 0.5026,
+            "no": 0.49739999999999995
+          }
+        },
+        "ground_truth": {
+          "action": "ignore",
+          "failure_mode": "unknown",
+          "failure_code": "FC006",
+          "urgency": 1,
+          "covered_by_wo": false,
+          "same_root_cause": false
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "ignore"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "unknown"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 2,
+              "expected": 1
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.2625
+        },
+        "predicted_threshold_050": {
+          "action": "keep_watching",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 2,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "ignore"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "unknown"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 2,
+              "expected": 1
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.2625
+        },
+        "latency_s": 1.292
+      },
+      "ALR-CH6-004": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1457,
+            "keep_watching": 0.2565,
+            "wake_investigator": 0.3662,
+            "alert_human": 0.2315
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.8557,
+            "refrigerant leak": 0.0085,
+            "compressor motor failure": 0.0161,
+            "low refrigerant charge": 0.0115,
+            "tube scaling": 0.0937,
+            "oil contamination": 0.0145
+          },
+          "failure_code": {
+            "FC001": 0.0191,
+            "FC002": 0.0498,
+            "FC003": 0.0049,
+            "FC004": 0.2673,
+            "FC005": 0.0088,
+            "FC006": 0.5722,
+            "FC007": 0.006,
+            "FC008": 0.0323,
+            "FC009": 0.0099,
+            "FC010": 0.0297
+          },
+          "urgency": {
+            "1 routine": 0.1228,
+            "2 low": 0.1201,
+            "3 moderate": 0.2826,
+            "4 high": 0.2803,
+            "5 critical": 0.1943
+          },
+          "covered_by_wo": {
+            "yes": 0.315,
+            "no": 0.685
+          },
+          "same_root_cause": {
+            "yes": 0.802,
+            "no": 0.19799999999999995
+          }
+        },
+        "ground_truth": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "alert_human"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 4
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.7125
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "alert_human"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 4
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.5625
+        },
+        "latency_s": 1.465
+      },
+      "ALR-P3-001": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1409,
+            "keep_watching": 0.291,
+            "wake_investigator": 0.3593,
+            "alert_human": 0.2088
+          },
+          "failure_mode": {
+            "seal leakage": 0.0546,
+            "impeller wear": 0.072,
+            "bearing failure": 0.5047,
+            "cavitation": 0.0428,
+            "shaft misalignment": 0.3259
+          },
+          "failure_code": {
+            "FC001": 0.0054,
+            "FC002": 0.012,
+            "FC003": 0.0211,
+            "FC004": 0.0059,
+            "FC005": 0.8743,
+            "FC006": 0.0028,
+            "FC007": 0.0018,
+            "FC008": 0.0043,
+            "FC009": 0.0055,
+            "FC010": 0.0668
+          },
+          "urgency": {
+            "1 routine": 0.1413,
+            "2 low": 0.1658,
+            "3 moderate": 0.3697,
+            "4 high": 0.1857,
+            "5 critical": 0.1375
+          },
+          "covered_by_wo": {
+            "yes": 0.3795,
+            "no": 0.6205
+          },
+          "same_root_cause": {
+            "yes": 0.4231,
+            "no": 0.5769
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "seal leakage",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": false
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "seal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.45
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": false
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "seal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": false,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.4
+        },
+        "latency_s": 1.43
+      },
+      "ALR-P3-002": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1295,
+            "keep_watching": 0.2806,
+            "wake_investigator": 0.3695,
+            "alert_human": 0.2203
+          },
+          "failure_mode": {
+            "seal leakage": 0.0573,
+            "impeller wear": 0.0659,
+            "bearing failure": 0.5134,
+            "cavitation": 0.0441,
+            "shaft misalignment": 0.3193
+          },
+          "failure_code": {
+            "FC001": 0.0057,
+            "FC002": 0.0123,
+            "FC003": 0.0221,
+            "FC004": 0.0071,
+            "FC005": 0.8623,
+            "FC006": 0.0031,
+            "FC007": 0.0018,
+            "FC008": 0.0043,
+            "FC009": 0.0056,
+            "FC010": 0.0757
+          },
+          "urgency": {
+            "1 routine": 0.136,
+            "2 low": 0.1569,
+            "3 moderate": 0.359,
+            "4 high": 0.2062,
+            "5 critical": 0.1419
+          },
+          "covered_by_wo": {
+            "yes": 0.4088,
+            "no": 0.5912
+          },
+          "same_root_cause": {
+            "yes": 0.6722,
+            "no": 0.3278
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 2,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "bearing failure"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.7125
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "bearing failure"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.5625
+        },
+        "latency_s": 1.372
+      },
+      "ALR-MP1-001": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1735,
+            "keep_watching": 0.3036,
+            "wake_investigator": 0.3255,
+            "alert_human": 0.1975
+          },
+          "failure_mode": {
+            "internal leakage": 0.4348,
+            "contamination": 0.1458,
+            "cavitation": 0.1002,
+            "seal degradation": 0.2041,
+            "relief valve failure": 0.1151
+          },
+          "failure_code": {
+            "FC001": 0.0282,
+            "FC002": 0.3739,
+            "FC003": 0.0109,
+            "FC004": 0.4598,
+            "FC005": 0.0169,
+            "FC006": 0.0102,
+            "FC007": 0.0079,
+            "FC008": 0.0441,
+            "FC009": 0.0148,
+            "FC010": 0.0334
+          },
+          "urgency": {
+            "1 routine": 0.1623,
+            "2 low": 0.1812,
+            "3 moderate": 0.3534,
+            "4 high": 0.1688,
+            "5 critical": 0.1343
+          },
+          "covered_by_wo": {
+            "yes": 0.2603,
+            "no": 0.7397
+          },
+          "same_root_cause": {
+            "yes": 0.6182,
+            "no": 0.38180000000000003
+          }
+        },
+        "ground_truth": {
+          "action": "wake_investigator",
+          "failure_mode": "impeller wear",
+          "failure_code": "FC002",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "impeller wear"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.65
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "impeller wear"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.65
+        },
+        "latency_s": 1.49
+      },
+      "ALR-MP1-002": {
+        "predicted": {
+          "action": "keep_watching",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1923,
+            "keep_watching": 0.3239,
+            "wake_investigator": 0.3076,
+            "alert_human": 0.1763
+          },
+          "failure_mode": {
+            "internal leakage": 0.3469,
+            "contamination": 0.2717,
+            "cavitation": 0.123,
+            "seal degradation": 0.1974,
+            "relief valve failure": 0.0609
+          },
+          "failure_code": {
+            "FC001": 0.0219,
+            "FC002": 0.298,
+            "FC003": 0.0129,
+            "FC004": 0.5686,
+            "FC005": 0.015,
+            "FC006": 0.0073,
+            "FC007": 0.0057,
+            "FC008": 0.0306,
+            "FC009": 0.0117,
+            "FC010": 0.0282
+          },
+          "urgency": {
+            "1 routine": 0.1735,
+            "2 low": 0.2104,
+            "3 moderate": 0.3515,
+            "4 high": 0.1444,
+            "5 critical": 0.1203
+          },
+          "covered_by_wo": {
+            "yes": 0.2698,
+            "no": 0.7302
+          },
+          "same_root_cause": {
+            "yes": 0.6137,
+            "no": 0.3863
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC002",
+          "urgency": 2,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "internal leakage"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.8125
+        },
+        "predicted_threshold_050": {
+          "action": "keep_watching",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "internal leakage"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.8125
+        },
+        "latency_s": 1.25
+      }
+    }
+  },
+  "kev-v2-fewshot": {
+    "summary": {
+      "variant": "kev-v2-fewshot",
+      "model": "Kev-0.8B v1.0",
+      "n_alarms": 8,
+      "avg_weighted_score": 0.5125,
+      "action_accuracy": "1/8",
+      "avg_latency_s": 2.042,
+      "per_field_avg": {
+        "action": 0.125,
+        "failure_mode": 0.625,
+        "failure_code": 0.625,
+        "urgency": 0.625,
+        "covered_by_wo": 0.625,
+        "same_root_cause": 0.75
+      },
+      "noul_threshold": 0.3,
+      "avg_score_threshold_050": 0.475
+    },
+    "results": {
+      "ALR-CH6-001": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.0938,
+            "keep_watching": 0.1351,
+            "wake_investigator": 0.2131,
+            "alert_human": 0.558
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.7258,
+            "refrigerant leak": 0.0301,
+            "compressor motor failure": 0.0526,
+            "low refrigerant charge": 0.0508,
+            "tube scaling": 0.1178,
+            "oil contamination": 0.023
+          },
+          "failure_code": {
+            "FC001": 0.0295,
+            "FC002": 0.1077,
+            "FC003": 0.0138,
+            "FC004": 0.3701,
+            "FC005": 0.0194,
+            "FC006": 0.3123,
+            "FC007": 0.0154,
+            "FC008": 0.0434,
+            "FC009": 0.0226,
+            "FC010": 0.0659
+          },
+          "urgency": {
+            "1 routine": 0.0337,
+            "2 low": 0.0471,
+            "3 moderate": 0.1106,
+            "4 high": 0.3737,
+            "5 critical": 0.4348
+          },
+          "covered_by_wo": {
+            "yes": 0.4199,
+            "no": 0.5801000000000001
+          },
+          "same_root_cause": {
+            "yes": 0.5264,
+            "no": 0.4736
+          }
+        },
+        "ground_truth": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.5625
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.7125
+        },
+        "latency_s": 4.815
+      },
+      "ALR-CH6-002": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.0765,
+            "keep_watching": 0.1195,
+            "wake_investigator": 0.1716,
+            "alert_human": 0.6324
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.687,
+            "refrigerant leak": 0.0333,
+            "compressor motor failure": 0.0675,
+            "low refrigerant charge": 0.0556,
+            "tube scaling": 0.1271,
+            "oil contamination": 0.0296
+          },
+          "failure_code": {
+            "FC001": 0.0239,
+            "FC002": 0.1173,
+            "FC003": 0.0121,
+            "FC004": 0.2137,
+            "FC005": 0.0193,
+            "FC006": 0.4788,
+            "FC007": 0.0167,
+            "FC008": 0.0399,
+            "FC009": 0.0179,
+            "FC010": 0.0604
+          },
+          "urgency": {
+            "1 routine": 0.0292,
+            "2 low": 0.0359,
+            "3 moderate": 0.0884,
+            "4 high": 0.3852,
+            "5 critical": 0.4613
+          },
+          "covered_by_wo": {
+            "yes": 0.4976,
+            "no": 0.5024
+          },
+          "same_root_cause": {
+            "yes": 0.4934,
+            "no": 0.5065999999999999
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 2,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.525
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": false
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": false,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.275
+        },
+        "latency_s": 2.461
+      },
+      "ALR-CH6-003": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.0801,
+            "keep_watching": 0.1176,
+            "wake_investigator": 0.1701,
+            "alert_human": 0.6322
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.7313,
+            "refrigerant leak": 0.0269,
+            "compressor motor failure": 0.0525,
+            "low refrigerant charge": 0.0455,
+            "tube scaling": 0.1176,
+            "oil contamination": 0.0262
+          },
+          "failure_code": {
+            "FC001": 0.024,
+            "FC002": 0.0863,
+            "FC003": 0.0097,
+            "FC004": 0.2192,
+            "FC005": 0.0178,
+            "FC006": 0.5084,
+            "FC007": 0.0135,
+            "FC008": 0.0377,
+            "FC009": 0.0176,
+            "FC010": 0.0657
+          },
+          "urgency": {
+            "1 routine": 0.0357,
+            "2 low": 0.0435,
+            "3 moderate": 0.099,
+            "4 high": 0.3531,
+            "5 critical": 0.4687
+          },
+          "covered_by_wo": {
+            "yes": 0.5445,
+            "no": 0.4555
+          },
+          "same_root_cause": {
+            "yes": 0.4757,
+            "no": 0.5243
+          }
+        },
+        "ground_truth": {
+          "action": "ignore",
+          "failure_mode": "unknown",
+          "failure_code": "FC006",
+          "urgency": 1,
+          "covered_by_wo": false,
+          "same_root_cause": false
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "ignore"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "unknown"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.25,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 1
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.1875
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": false
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "ignore"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "unknown"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.25,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 1
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": false,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.2875
+        },
+        "latency_s": 1.551
+      },
+      "ALR-CH6-004": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.0457,
+            "keep_watching": 0.0632,
+            "wake_investigator": 0.0932,
+            "alert_human": 0.7979
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.8198,
+            "refrigerant leak": 0.0172,
+            "compressor motor failure": 0.0358,
+            "low refrigerant charge": 0.0209,
+            "tube scaling": 0.0884,
+            "oil contamination": 0.0179
+          },
+          "failure_code": {
+            "FC001": 0.0123,
+            "FC002": 0.0303,
+            "FC003": 0.0049,
+            "FC004": 0.097,
+            "FC005": 0.0077,
+            "FC006": 0.7774,
+            "FC007": 0.0064,
+            "FC008": 0.023,
+            "FC009": 0.0109,
+            "FC010": 0.0301
+          },
+          "urgency": {
+            "1 routine": 0.0193,
+            "2 low": 0.0275,
+            "3 moderate": 0.0695,
+            "4 high": 0.3321,
+            "5 critical": 0.5517
+          },
+          "covered_by_wo": {
+            "yes": 0.4593,
+            "no": 0.5407
+          },
+          "same_root_cause": {
+            "yes": 0.5536,
+            "no": 0.4464
+          }
+        },
+        "ground_truth": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "alert_human"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 4
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 1.0
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "alert_human"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 4
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.85
+        },
+        "latency_s": 1.581
+      },
+      "ALR-P3-001": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.127,
+            "keep_watching": 0.2445,
+            "wake_investigator": 0.2408,
+            "alert_human": 0.3877
+          },
+          "failure_mode": {
+            "seal leakage": 0.1266,
+            "impeller wear": 0.0853,
+            "bearing failure": 0.5097,
+            "cavitation": 0.0603,
+            "shaft misalignment": 0.2181
+          },
+          "failure_code": {
+            "FC001": 0.0255,
+            "FC002": 0.0522,
+            "FC003": 0.0622,
+            "FC004": 0.0274,
+            "FC005": 0.6523,
+            "FC006": 0.029,
+            "FC007": 0.008,
+            "FC008": 0.0163,
+            "FC009": 0.0159,
+            "FC010": 0.1111
+          },
+          "urgency": {
+            "1 routine": 0.066,
+            "2 low": 0.0798,
+            "3 moderate": 0.1588,
+            "4 high": 0.2991,
+            "5 critical": 0.3962
+          },
+          "covered_by_wo": {
+            "yes": 0.3561,
+            "no": 0.6438999999999999
+          },
+          "same_root_cause": {
+            "yes": 0.4384,
+            "no": 0.5616
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "seal leakage",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": false
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "seal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.4125
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": false
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "seal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": false,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.3625
+        },
+        "latency_s": 1.556
+      },
+      "ALR-P3-002": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1181,
+            "keep_watching": 0.215,
+            "wake_investigator": 0.2212,
+            "alert_human": 0.4457
+          },
+          "failure_mode": {
+            "seal leakage": 0.1237,
+            "impeller wear": 0.0839,
+            "bearing failure": 0.5012,
+            "cavitation": 0.0641,
+            "shaft misalignment": 0.2271
+          },
+          "failure_code": {
+            "FC001": 0.0275,
+            "FC002": 0.0575,
+            "FC003": 0.073,
+            "FC004": 0.0319,
+            "FC005": 0.6018,
+            "FC006": 0.032,
+            "FC007": 0.0096,
+            "FC008": 0.0182,
+            "FC009": 0.0184,
+            "FC010": 0.1301
+          },
+          "urgency": {
+            "1 routine": 0.0762,
+            "2 low": 0.0887,
+            "3 moderate": 0.1636,
+            "4 high": 0.2903,
+            "5 critical": 0.3812
+          },
+          "covered_by_wo": {
+            "yes": 0.3612,
+            "no": 0.6388
+          },
+          "same_root_cause": {
+            "yes": 0.4441,
+            "no": 0.5559000000000001
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 2,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "bearing failure"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.675
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": false
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "bearing failure"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": false,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.425
+        },
+        "latency_s": 1.478
+      },
+      "ALR-MP1-001": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1092,
+            "keep_watching": 0.2045,
+            "wake_investigator": 0.2877,
+            "alert_human": 0.3986
+          },
+          "failure_mode": {
+            "internal leakage": 0.5263,
+            "contamination": 0.0497,
+            "cavitation": 0.0664,
+            "seal degradation": 0.1946,
+            "relief valve failure": 0.163
+          },
+          "failure_code": {
+            "FC001": 0.0344,
+            "FC002": 0.3325,
+            "FC003": 0.0122,
+            "FC004": 0.4367,
+            "FC005": 0.0374,
+            "FC006": 0.0244,
+            "FC007": 0.0107,
+            "FC008": 0.0373,
+            "FC009": 0.022,
+            "FC010": 0.0524
+          },
+          "urgency": {
+            "1 routine": 0.0555,
+            "2 low": 0.0705,
+            "3 moderate": 0.1322,
+            "4 high": 0.364,
+            "5 critical": 0.3779
+          },
+          "covered_by_wo": {
+            "yes": 0.2956,
+            "no": 0.7044
+          },
+          "same_root_cause": {
+            "yes": 0.6323,
+            "no": 0.3677
+          }
+        },
+        "ground_truth": {
+          "action": "wake_investigator",
+          "failure_mode": "impeller wear",
+          "failure_code": "FC002",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "impeller wear"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.3625
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "impeller wear"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.3625
+        },
+        "latency_s": 1.456
+      },
+      "ALR-MP1-002": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1362,
+            "keep_watching": 0.3173,
+            "wake_investigator": 0.2082,
+            "alert_human": 0.3383
+          },
+          "failure_mode": {
+            "internal leakage": 0.5443,
+            "contamination": 0.0682,
+            "cavitation": 0.0835,
+            "seal degradation": 0.1853,
+            "relief valve failure": 0.1188
+          },
+          "failure_code": {
+            "FC001": 0.0337,
+            "FC002": 0.339,
+            "FC003": 0.0172,
+            "FC004": 0.4257,
+            "FC005": 0.0404,
+            "FC006": 0.0285,
+            "FC007": 0.0096,
+            "FC008": 0.035,
+            "FC009": 0.0193,
+            "FC010": 0.0514
+          },
+          "urgency": {
+            "1 routine": 0.066,
+            "2 low": 0.0822,
+            "3 moderate": 0.1484,
+            "4 high": 0.3411,
+            "5 critical": 0.3624
+          },
+          "covered_by_wo": {
+            "yes": 0.3143,
+            "no": 0.6857
+          },
+          "same_root_cause": {
+            "yes": 0.6696,
+            "no": 0.3304
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC002",
+          "urgency": 2,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "internal leakage"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.375
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "internal leakage"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.525
+        },
+        "latency_s": 1.44
+      }
+    }
+  },
+  "kev-v2-fewshot-only": {
+    "summary": {
+      "variant": "kev-v2-fewshot-only",
+      "model": "Kev-0.8B v1.0",
+      "n_alarms": 8,
+      "avg_weighted_score": 0.7484,
+      "action_accuracy": "6/8",
+      "avg_latency_s": 1.11,
+      "per_field_avg": {
+        "action": 0.75,
+        "failure_mode": 0.625,
+        "failure_code": 0.875,
+        "urgency": 0.7812,
+        "covered_by_wo": 0.75,
+        "same_root_cause": 0.75
+      },
+      "noul_threshold": 0.3,
+      "avg_score_threshold_050": 0.6922
+    },
+    "results": {
+      "ALR-CH6-001": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1072,
+            "keep_watching": 0.1869,
+            "wake_investigator": 0.4087,
+            "alert_human": 0.2972
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.6946,
+            "refrigerant leak": 0.036,
+            "compressor motor failure": 0.0615,
+            "low refrigerant charge": 0.0582,
+            "tube scaling": 0.1259,
+            "oil contamination": 0.0239
+          },
+          "failure_code": {
+            "FC001": 0.0213,
+            "FC002": 0.0802,
+            "FC003": 0.0094,
+            "FC004": 0.6652,
+            "FC005": 0.013,
+            "FC006": 0.1062,
+            "FC007": 0.0133,
+            "FC008": 0.0437,
+            "FC009": 0.0239,
+            "FC010": 0.0237
+          },
+          "urgency": {
+            "1 routine": 0.0617,
+            "2 low": 0.0956,
+            "3 moderate": 0.2589,
+            "4 high": 0.3896,
+            "5 critical": 0.1942
+          },
+          "covered_by_wo": {
+            "yes": 0.3564,
+            "no": 0.6436
+          },
+          "same_root_cause": {
+            "yes": 0.7091,
+            "no": 0.29090000000000005
+          }
+        },
+        "ground_truth": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.8125
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.9625
+        },
+        "latency_s": 1.194
+      },
+      "ALR-CH6-002": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1166,
+            "keep_watching": 0.2725,
+            "wake_investigator": 0.3164,
+            "alert_human": 0.2945
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.7068,
+            "refrigerant leak": 0.0313,
+            "compressor motor failure": 0.06,
+            "low refrigerant charge": 0.0557,
+            "tube scaling": 0.1211,
+            "oil contamination": 0.0251
+          },
+          "failure_code": {
+            "FC001": 0.0265,
+            "FC002": 0.1482,
+            "FC003": 0.0122,
+            "FC004": 0.4539,
+            "FC005": 0.0152,
+            "FC006": 0.2341,
+            "FC007": 0.0185,
+            "FC008": 0.0425,
+            "FC009": 0.0225,
+            "FC010": 0.0263
+          },
+          "urgency": {
+            "1 routine": 0.0825,
+            "2 low": 0.1212,
+            "3 moderate": 0.2656,
+            "4 high": 0.355,
+            "5 critical": 0.1756
+          },
+          "covered_by_wo": {
+            "yes": 0.4946,
+            "no": 0.5054000000000001
+          },
+          "same_root_cause": {
+            "yes": 0.7261,
+            "no": 0.27390000000000003
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 2,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.7125
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC004"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.5625
+        },
+        "latency_s": 1.174
+      },
+      "ALR-CH6-003": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.181,
+            "keep_watching": 0.2458,
+            "wake_investigator": 0.3285,
+            "alert_human": 0.2448
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.747,
+            "refrigerant leak": 0.0291,
+            "compressor motor failure": 0.0482,
+            "low refrigerant charge": 0.0412,
+            "tube scaling": 0.1122,
+            "oil contamination": 0.0224
+          },
+          "failure_code": {
+            "FC001": 0.0205,
+            "FC002": 0.0694,
+            "FC003": 0.0091,
+            "FC004": 0.398,
+            "FC005": 0.0139,
+            "FC006": 0.3589,
+            "FC007": 0.0169,
+            "FC008": 0.0554,
+            "FC009": 0.025,
+            "FC010": 0.033
+          },
+          "urgency": {
+            "1 routine": 0.1423,
+            "2 low": 0.1973,
+            "3 moderate": 0.3029,
+            "4 high": 0.2254,
+            "5 critical": 0.1321
+          },
+          "covered_by_wo": {
+            "yes": 0.5335,
+            "no": 0.4665
+          },
+          "same_root_cause": {
+            "yes": 0.6486,
+            "no": 0.35140000000000005
+          }
+        },
+        "ground_truth": {
+          "action": "ignore",
+          "failure_mode": "unknown",
+          "failure_code": "FC006",
+          "urgency": 1,
+          "covered_by_wo": false,
+          "same_root_cause": false
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "ignore"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "unknown"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 1
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.075
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC004",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 0.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "ignore"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "unknown"
+            },
+            "failure_code": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": "FC004",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 0.5,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 1
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.075
+        },
+        "latency_s": 1.142
+      },
+      "ALR-CH6-004": {
+        "predicted": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.0795,
+            "keep_watching": 0.1407,
+            "wake_investigator": 0.2312,
+            "alert_human": 0.5485
+          },
+          "failure_mode": {
+            "condenser water-side fouling": 0.8521,
+            "refrigerant leak": 0.0137,
+            "compressor motor failure": 0.0276,
+            "low refrigerant charge": 0.0186,
+            "tube scaling": 0.0734,
+            "oil contamination": 0.0146
+          },
+          "failure_code": {
+            "FC001": 0.0138,
+            "FC002": 0.0403,
+            "FC003": 0.0074,
+            "FC004": 0.1482,
+            "FC005": 0.0089,
+            "FC006": 0.6957,
+            "FC007": 0.0105,
+            "FC008": 0.0394,
+            "FC009": 0.0172,
+            "FC010": 0.0187
+          },
+          "urgency": {
+            "1 routine": 0.0181,
+            "2 low": 0.0288,
+            "3 moderate": 0.0842,
+            "4 high": 0.5448,
+            "5 critical": 0.3241
+          },
+          "covered_by_wo": {
+            "yes": 0.3682,
+            "no": 0.6317999999999999
+          },
+          "same_root_cause": {
+            "yes": 0.7092,
+            "no": 0.29079999999999995
+          }
+        },
+        "ground_truth": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "alert_human"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 4
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 1.0
+        },
+        "predicted_threshold_050": {
+          "action": "alert_human",
+          "failure_mode": "condenser water-side fouling",
+          "failure_code": "FC006",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "alert_human",
+              "expected": "alert_human"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "condenser water-side fouling",
+              "expected": "condenser water-side fouling"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC006",
+              "expected": "FC006"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 4
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.85
+        },
+        "latency_s": 1.193
+      },
+      "ALR-P3-001": {
+        "predicted": {
+          "action": "keep_watching",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1921,
+            "keep_watching": 0.3163,
+            "wake_investigator": 0.2623,
+            "alert_human": 0.2294
+          },
+          "failure_mode": {
+            "seal leakage": 0.1131,
+            "impeller wear": 0.0673,
+            "bearing failure": 0.5503,
+            "cavitation": 0.0567,
+            "shaft misalignment": 0.2126
+          },
+          "failure_code": {
+            "FC001": 0.0127,
+            "FC002": 0.024,
+            "FC003": 0.0317,
+            "FC004": 0.0261,
+            "FC005": 0.7877,
+            "FC006": 0.0188,
+            "FC007": 0.007,
+            "FC008": 0.008,
+            "FC009": 0.0217,
+            "FC010": 0.0622
+          },
+          "urgency": {
+            "1 routine": 0.1358,
+            "2 low": 0.1227,
+            "3 moderate": 0.2603,
+            "4 high": 0.2704,
+            "5 critical": 0.2107
+          },
+          "covered_by_wo": {
+            "yes": 0.4425,
+            "no": 0.5575
+          },
+          "same_root_cause": {
+            "yes": 0.5664,
+            "no": 0.4336
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "seal leakage",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": false
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "seal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.7
+        },
+        "predicted_threshold_050": {
+          "action": "keep_watching",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "seal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 0.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": false
+            }
+          },
+          "weighted_score": 0.55
+        },
+        "latency_s": 1.03
+      },
+      "ALR-P3-002": {
+        "predicted": {
+          "action": "keep_watching",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1854,
+            "keep_watching": 0.297,
+            "wake_investigator": 0.278,
+            "alert_human": 0.2396
+          },
+          "failure_mode": {
+            "seal leakage": 0.1135,
+            "impeller wear": 0.0704,
+            "bearing failure": 0.5631,
+            "cavitation": 0.056,
+            "shaft misalignment": 0.197
+          },
+          "failure_code": {
+            "FC001": 0.0156,
+            "FC002": 0.0265,
+            "FC003": 0.0368,
+            "FC004": 0.0292,
+            "FC005": 0.7656,
+            "FC006": 0.0188,
+            "FC007": 0.0072,
+            "FC008": 0.0086,
+            "FC009": 0.0233,
+            "FC010": 0.0683
+          },
+          "urgency": {
+            "1 routine": 0.1201,
+            "2 low": 0.1134,
+            "3 moderate": 0.2356,
+            "4 high": 0.2985,
+            "5 critical": 0.2324
+          },
+          "covered_by_wo": {
+            "yes": 0.4527,
+            "no": 0.5473
+          },
+          "same_root_cause": {
+            "yes": 0.6554,
+            "no": 0.3446
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 2,
+          "covered_by_wo": true,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "bearing failure"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": true,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.9625
+        },
+        "predicted_threshold_050": {
+          "action": "keep_watching",
+          "failure_mode": "bearing failure",
+          "failure_code": "FC005",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "bearing failure",
+              "expected": "bearing failure"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC005",
+              "expected": "FC005"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 0.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": true
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.8125
+        },
+        "latency_s": 1.038
+      },
+      "ALR-MP1-001": {
+        "predicted": {
+          "action": "wake_investigator",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC002",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1311,
+            "keep_watching": 0.1337,
+            "wake_investigator": 0.6168,
+            "alert_human": 0.1184
+          },
+          "failure_mode": {
+            "internal leakage": 0.6485,
+            "contamination": 0.034,
+            "cavitation": 0.0515,
+            "seal degradation": 0.1367,
+            "relief valve failure": 0.1294
+          },
+          "failure_code": {
+            "FC001": 0.0308,
+            "FC002": 0.4868,
+            "FC003": 0.0076,
+            "FC004": 0.3858,
+            "FC005": 0.0116,
+            "FC006": 0.0097,
+            "FC007": 0.0069,
+            "FC008": 0.0171,
+            "FC009": 0.028,
+            "FC010": 0.0157
+          },
+          "urgency": {
+            "1 routine": 0.0793,
+            "2 low": 0.1151,
+            "3 moderate": 0.165,
+            "4 high": 0.3663,
+            "5 critical": 0.2743
+          },
+          "covered_by_wo": {
+            "yes": 0.1807,
+            "no": 0.8193
+          },
+          "same_root_cause": {
+            "yes": 0.8361,
+            "no": 0.16390000000000005
+          }
+        },
+        "ground_truth": {
+          "action": "wake_investigator",
+          "failure_mode": "impeller wear",
+          "failure_code": "FC002",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "impeller wear"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC002",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.7625
+        },
+        "predicted_threshold_050": {
+          "action": "wake_investigator",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC002",
+          "urgency": 4,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "wake_investigator",
+              "expected": "wake_investigator"
+            },
+            "failure_mode": {
+              "score": 0.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "impeller wear"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC002",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 4,
+              "expected": 3
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.7625
+        },
+        "latency_s": 1.047
+      },
+      "ALR-MP1-002": {
+        "predicted": {
+          "action": "keep_watching",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC002",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "probabilities": {
+          "action": {
+            "ignore": 0.1778,
+            "keep_watching": 0.3611,
+            "wake_investigator": 0.3162,
+            "alert_human": 0.1449
+          },
+          "failure_mode": {
+            "internal leakage": 0.7297,
+            "contamination": 0.0355,
+            "cavitation": 0.0524,
+            "seal degradation": 0.1157,
+            "relief valve failure": 0.0667
+          },
+          "failure_code": {
+            "FC001": 0.0269,
+            "FC002": 0.4818,
+            "FC003": 0.0084,
+            "FC004": 0.4089,
+            "FC005": 0.0117,
+            "FC006": 0.0093,
+            "FC007": 0.0055,
+            "FC008": 0.0126,
+            "FC009": 0.0219,
+            "FC010": 0.013
+          },
+          "urgency": {
+            "1 routine": 0.0848,
+            "2 low": 0.1958,
+            "3 moderate": 0.1832,
+            "4 high": 0.3214,
+            "5 critical": 0.2148
+          },
+          "covered_by_wo": {
+            "yes": 0.2063,
+            "no": 0.7937
+          },
+          "same_root_cause": {
+            "yes": 0.8778,
+            "no": 0.12219999999999998
+          }
+        },
+        "ground_truth": {
+          "action": "keep_watching",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC002",
+          "urgency": 2,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "internal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC002",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.9625
+        },
+        "predicted_threshold_050": {
+          "action": "keep_watching",
+          "failure_mode": "internal leakage",
+          "failure_code": "FC002",
+          "urgency": 3,
+          "covered_by_wo": false,
+          "same_root_cause": true
+        },
+        "scoring_threshold_050": {
+          "fields": {
+            "action": {
+              "score": 1.0,
+              "weight": 0.25,
+              "predicted": "keep_watching",
+              "expected": "keep_watching"
+            },
+            "failure_mode": {
+              "score": 1.0,
+              "weight": 0.2,
+              "predicted": "internal leakage",
+              "expected": "internal leakage"
+            },
+            "failure_code": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": "FC002",
+              "expected": "FC002"
+            },
+            "urgency": {
+              "score": 0.75,
+              "weight": 0.15,
+              "predicted": 3,
+              "expected": 2
+            },
+            "covered_by_wo": {
+              "score": 1.0,
+              "weight": 0.15,
+              "predicted": false,
+              "expected": false
+            },
+            "same_root_cause": {
+              "score": 1.0,
+              "weight": 0.1,
+              "predicted": true,
+              "expected": true
+            }
+          },
+          "weighted_score": 0.9625
+        },
+        "latency_s": 1.059
+      }
+    }
+  }
+}
