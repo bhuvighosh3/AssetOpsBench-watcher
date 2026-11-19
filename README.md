@@ -211,6 +211,59 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 - **Strength:** Open source, self-hosted ($0 per alarm), fine-tunable, ~100–150ms local latency
 - **Weakness:** Requires hosting the model (GPU recommended for throughput)
 
+
+### Kev — Open-Source Local Decision Model (0.8B)
+
+| Provider | Description |
+|---|---|
+| `kev` | Zero-shot with domain rules, self-hosted via the System One API |
+
+Uses [Kev](https://github.com/jaredpalmer/kev), an open-source
+decision model based on Qwen3.5. The backend supports multiple-choice,
+rating, and yes/no questions through the shared `DecisionBackend`
+interface. It also supports batch inference.
+
+**Local setup**
+
+```bash
+git clone https://github.com/jaredpalmer/kev.git
+cd kev
+uv sync --extra serve --python 3.13
+uv run --extra serve --python 3.13 python -m kev.serve --run jaredpalmer/kev-0.8b@v1.0 --port 8009
+```
+
+From the AssetOpsBench-watcher repository:
+
+```bash
+uv run watcher-agent --provider kev "Triage alarm ALR-CH6-001"
+```
+
+**Environment variables**
+
+| Variable | Default |
+|---|---|
+| `KEV_BASE_URL` | `http://127.0.0.1:8009` |
+| `KEV_MODEL` | `kev-latest` |
+
+**Implementation status**
+
+- Integrated with the shared decision backend and CLI.
+- Verified local inference on Apple Silicon using MLX and bfloat16.
+- Verified all three decision types through live batch inference.
+- All 11 Kev unit tests pass, including a mocked six-question batch.
+- Full scenario evaluation, calibration, and performance benchmarking are pending.
+
+**Testing**
+
+```bash
+uv run pytest src/jev/tests/test_kev_backend.py -v
+```
+
+The backend maps zero-based rating indices to their labels using
+the response legend. Yes/no decisions use a probability threshold
+of 0.5. Per-question latency represents amortized batch latency.
+
+
 ### How they compare
 
 | | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `strands` | `strands-stateful` |
@@ -526,7 +579,8 @@ See `src/evaluation/laya_eval.py` for a complete reference implementation — th
 - [x] End-to-end evaluation on all 8 triage scenarios (Strands + Laya)
 - [x] Full GPU training (10 epochs, L4) for Laya — best checkpoint epoch 8
 - [x] Laya scenario-level evaluation on all 8 triage alarms (0.505 avg score)
-- [ ] Kev — Qwen-based small local LLM (third backend)
+- [x] Kev — local 0.8B model, backend integration and unit tests
+- [ ] Kev — full scenario evaluation and performance benchmarking
 - [ ] HPML metrics (throughput, memory footprint, scaling)
 - [ ] Watcher + Investigator integrated pipeline with cost tracking
 - [ ] Stateful learning curve analysis (accuracy vs number of accumulated decisions)

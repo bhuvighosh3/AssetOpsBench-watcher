@@ -21,10 +21,13 @@ def _build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 provider choices:
+  kev       Local Kev decision model (self-hosted)
   jev       TypeSafe Jev API (zero-shot, requires JEV_API_KEY)
   mock      Deterministic mock backend for testing
 
 environment variables:
+  KEV_BASE_URL      Kev API endpoint (default: http://127.0.0.1:8009)
+  KEV_MODEL         Kev model name (default: kev-latest)
   JEV_API_KEY       Jev API key (for --provider jev)
   JEV_BASE_URL      Jev API endpoint (default: https://api.typesafe.ai)
   STRANDS_BASE_URL  Strands Decider endpoint (default: http://localhost:8000)
@@ -44,6 +47,7 @@ examples:
             "jev", "jev-fewshot", "jev-stateful",
             "strands", "strands-fewshot", "strands-stateful",
             "mock", "laya", "laya-fewshot",
+            "kev",
         ],
         help="Decision backend provider (default: jev).",
     )

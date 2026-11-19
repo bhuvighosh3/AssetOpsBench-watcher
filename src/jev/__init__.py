@@ -11,6 +11,7 @@ but exposes ``decide`` / ``decide_batch`` instead of ``generate``.
 from .base import DecisionBackend
 from .factory import make_decision_backend
 from .strands_backend import StrandsDeciderBackend
+from .kev_backend import KevDecisionBackend
 from .models import (
     ChoiceOption,
     DecisionRequest,
@@ -27,6 +28,7 @@ __all__ = [
     "FewShotBackend",
     "FewShotRetriever",
     "StrandsDeciderBackend",
+    "KevDecisionBackend",
     "TriageBatch",
     "TriageVerdict",
     "make_decision_backend",

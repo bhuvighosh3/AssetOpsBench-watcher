@@ -24,6 +24,7 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"strands"``          — Strands Decider (self-hosted, open source)
         ``"strands-fewshot"``  — Strands Decider with retrieved examples
         ``"strands-stateful"`` — Strands Decider with persistent decision memory
+        ``"kev"``              — Kev (self-hosted, open source)
     """
     if provider == "jev":
         from .client import JevClient
@@ -61,8 +62,12 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from .strands_backend import StrandsDeciderBackend
 
         return StrandsDeciderBackend(stateful=True)
+    if provider == "kev":
+        from .kev_backend import KevDecisionBackend
+
+        return KevDecisionBackend()
     raise ValueError(
         f"unknown decision provider {provider!r}; "
         f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
-        f"strands, strands-fewshot, strands-stateful"
+        f"strands, strands-fewshot, strands-stateful, kev"
     )
