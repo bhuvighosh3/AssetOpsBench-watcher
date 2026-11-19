@@ -174,7 +174,6 @@ Uses TypeSafe's [System One](https://typesafe.ai) `state` field to pass structur
 | Provider | Description |
 |----------|-------------|
 | `laya` | Fine-tuned encoder — domain-specific, runs locally |
-| `laya-fewshot` | Fine-tuned encoder with retrieved examples added to the input |
 
 - ModernBERT-large encoder with 3 classification heads (MC, rating, yes/no)
 - Trained on 30,000 synthetic labeled examples generated from 8 real alarms
@@ -200,14 +199,14 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 
 ### How they compare
 
-| | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `laya-fewshot` | `strands` | `strands-stateful` |
-|---|---|---|---|---|---|---|---|
-| Examples | None | Static (training data) | Live (decision history) | Trained into weights | Static + trained | None | Live (decision history) |
-| Learns over time | No | No | Yes (from overrides) | No (retrain needed) | No | No | Yes (from overrides) |
-| Domain knowledge | None | Borrowed | Accumulated | Trained | Trained + borrowed | None | Accumulated |
-| Latency | ~300ms (API) | ~300ms (API) | ~300ms (API) | ~550ms CPU / ~50ms GPU | ~550ms CPU / ~50ms GPU | ~100–150ms (local) | ~100–150ms (local) |
-| Cost per alarm | ~$0.002 | ~$0.002 | ~$0.002 | $0 (local) | $0 (local) | $0 (self-hosted) | $0 (self-hosted) |
-| Open source | No | No | No | Yes | Yes | Yes | Yes |
+| | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `strands` | `strands-stateful` |
+|---|---|---|---|---|---|---|
+| Examples | None | Static (training data) | Live (decision history) | Trained into weights | None | Live (decision history) |
+| Learns over time | No | No | Yes (from overrides) | No (retrain needed) | No | Yes (from overrides) |
+| Domain knowledge | None | Borrowed | Accumulated | Trained | None | Accumulated |
+| Latency | ~300ms (API) | ~300ms (API) | ~300ms (API) | ~550ms CPU / ~50ms GPU | ~100–150ms (local) | ~100–150ms (local) |
+| Cost per alarm | ~$0.002 | ~$0.002 | ~$0.002 | $0 (local) | $0 (self-hosted) | $0 (self-hosted) |
+| Open source | No | No | No | Yes | Yes | Yes |
 
 ---
 
@@ -433,7 +432,6 @@ uv run laya export --checkpoint checkpoints/laya/best
 - [x] Jev-fewshot — static example retrieval from training data
 - [x] Jev-stateful — persistent decision store with Investigator override learning
 - [x] Laya — ModernBERT fine-tuned encoder + training pipeline
-- [x] Laya-fewshot — fine-tuned encoder with retrieved examples
 - [x] Synthetic data generation (8 alarms → 30k examples)
 - [x] Post-training calibration (temperature scaling)
 - [x] ONNX export for production serving
