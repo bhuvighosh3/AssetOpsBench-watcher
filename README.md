@@ -226,83 +226,79 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 
 ## Measured Results
 
-### Strands Decider 2B — All 8 Triage Alarms
+All backends evaluated on the same 8 real triage alarms from 3 equipment types (Chiller 6, Pump 3, Metro Pump 1). Ground truths from `src/couchdb/scenarios_data/scenario_triage_*/groundtruth.txt`. Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%.
 
-*Real inference on NVIDIA L4 GPU, `StrandsAgents/strands-decider-2B-qwen3.5-v1-2610`. Three variants tested with detailed state engineering: zero-shot (rules only), few-shot (rules + equipment-specific examples), and few-shot-only (examples without rules).*
+### Head-to-Head: All Backends
 
-#### Per-Scenario Results
+| Backend | Type | Avg Score | Action Accuracy | Cost | Latency |
+|---------|------|-----------|-----------------|------|---------|
+| `strands-fewshot` | 2B open model + examples | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
+| `strands-fewshot-only` | 2B open model, examples only | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
+| `strands` (zero-shot) | 2B open model + rules | **0.766** | 7/8 (87.5%) | $0 | ~100ms GPU |
+| `laya` | Fine-tuned 421M encoder | **0.505** | 4/8 (50.0%) | $0 | ~550ms CPU |
+| `jev` | Closed API | -- | -- | ~$0.002 | ~300ms |
 
-| Alarm | Equipment | GT Action | Zero-Shot | Few-Shot | Few-Shot Only |
-|-------|-----------|-----------|-----------|----------|---------------|
-| ALR-CH6-001 | Chiller 6 | wake_investigator | wake_investigator | wake_investigator | wake_investigator |
+### Per-Alarm Action Predictions
+
+Which action did each backend predict? Ground truth in the GT column.
+
+| Alarm | Equipment | GT | Strands Zero-Shot | Strands Few-Shot | Laya |
+|-------|-----------|----|--------------------|------------------|------|
+| ALR-CH6-001 | Chiller 6 | wake_investigator | wake_investigator | wake_investigator | keep_watching |
 | ALR-CH6-002 | Chiller 6 | keep_watching | keep_watching | keep_watching | keep_watching |
-| ALR-CH6-003 | Chiller 6 | ignore | ignore | ignore | ignore |
+| ALR-CH6-003 | Chiller 6 | ignore | ignore | ignore | keep_watching |
 | ALR-CH6-004 | Chiller 6 | alert_human | alert_human | alert_human | alert_human |
-| ALR-P3-001 | PUMP3 | keep_watching | wake_investigator | keep_watching | keep_watching |
-| ALR-P3-002 | PUMP3 | keep_watching | keep_watching | keep_watching | keep_watching |
-| ALR-MP1-001 | mp_1 | wake_investigator | wake_investigator | wake_investigator | wake_investigator |
-| ALR-MP1-002 | mp_1 | keep_watching | keep_watching | keep_watching | keep_watching |
+| ALR-P3-001 | Pump 3 | keep_watching | wake_investigator | keep_watching | keep_watching |
+| ALR-P3-002 | Pump 3 | keep_watching | keep_watching | keep_watching | wake_investigator |
+| ALR-MP1-001 | Metro Pump 1 | wake_investigator | wake_investigator | wake_investigator | keep_watching |
+| ALR-MP1-002 | Metro Pump 1 | keep_watching | keep_watching | keep_watching | keep_watching |
 
-#### Aggregate Scores (Weighted Composite)
+### Per-Field Accuracy Breakdown
 
-| Variant | Avg Score | Action Acc | Failure Mode | Failure Code | Urgency | Covered by WO | Same Root Cause |
-|---------|-----------|------------|--------------|--------------|---------|---------------|-----------------|
-| `strands` (zero-shot) | **0.7656** | 87.5% (7/8) | 0.500 | 0.750 | 0.813 | 0.750 | 1.000 |
-| `strands-fewshot` | **0.8578** | 100% (8/8) | 0.625 | 0.875 | 0.844 | 1.000 | 0.750 |
-| `strands-fewshot-only` | **0.8578** | 100% (8/8) | 0.625 | 0.875 | 0.844 | 1.000 | 0.750 |
+How well does each backend do on each of the 6 triage questions?
 
-**Key findings:**
-- **Detailed state engineering transforms performance** — zero-shot went from 0.428 to 0.766 (+79%), few-shot from 0.491 to 0.858 (+75%), by providing equipment profiles, decision rules, and descriptive failure code labels.
-- **Action accuracy jumps from 12.5% to 87.5% (zero-shot) and 100% (few-shot)** — explicit escalation rules ("choose the LOWEST action that safely addresses the alarm") broke the model's default bias toward over-escalation.
-- **Failure code accuracy went from 12.5% to 75–87.5%** — adding semantic descriptions to FC labels (e.g. "FC004 — fluid leak or flow degradation") gave the pointer head the signal it needed.
-- **Same root cause reached 100% zero-shot** — listing related active alarms with their descriptions in the state let the model reason about co-occurrence.
-- **Few-shot examples are nearly redundant** — rules alone achieve 7/8 actions; examples add the last alarm (P3-001 where a work order exists but severity is 3).
-- **The one zero-shot miss** (ALR-P3-001) is a genuine edge case: severity 3 active alarm with an open work order — the model weighs severity over WO coverage.
+| Field (weight) | Strands Zero-Shot | Strands Few-Shot | Laya |
+|----------------|-------------------|------------------|------|
+| Action (25%) | 87.5% | 100% | 50.0% |
+| Failure mode (20%) | 50.0% | 62.5% | 37.5% |
+| Failure code (15%) | 75.0% | 87.5% | 25.0% |
+| Urgency (15%) | 81.3% | 84.4% | 78.1% |
+| Covered by WO (15%) | 75.0% | 100% | 50.0% |
+| Same root cause (10%) | 100% | 75.0% | 75.0% |
 
-### Laya — Fine-Tuned ModernBERT-large (10 Epochs, L4 GPU)
+### What We Learned
 
-*ModernBERT-large (421M params) fine-tuned for 10 epochs on 24k synthetic alarm examples (fp32, NVIDIA L4). Best checkpoint: epoch 8 (val_loss=0.198, weighted_acc=0.948 on synthetic val set). Evaluated on the same 8 real triage alarms. Eval script (`src/evaluation/laya_eval.py`) loads alarms and ground truths from repo scenario data.*
+**Strands (zero-shot prompting with decision rules):**
+- State engineering is the single biggest lever — adding equipment profiles, decision rules, and descriptive failure code labels improved zero-shot from 0.428 to 0.766 (+79%)
+- Explicit escalation rules ("choose the LOWEST action that safely addresses the alarm") broke the model's default over-escalation bias
+- Few-shot examples are nearly redundant — rules alone get 7/8 actions; examples only help one edge case (ALR-P3-001: severity 3 with an open work order)
+- Same root cause reaches 100% zero-shot when related alarms are listed with descriptions
 
-#### Per-Scenario Results
+**Laya (fine-tuned encoder):**
+- 94.8% accuracy on synthetic data, 50.5% on real alarms — classic domain gap
+- Strong `keep_watching` bias — the most common label in training dominates predictions
+- Urgency is the best field (78.1%) — rating heads generalize better because urgency correlates directly with severity, an input feature
+- Failure code is the worst field (25.0%) — the encoder lacks semantic understanding of FC labels that Strands gets from descriptive text
+- Enriching input at inference time (injecting decision rules) made results worse (0.505 to 0.439) — the encoder only understands the format it was trained on
 
-| Alarm | Equipment | GT Action | Laya Predicted | Match | Score |
-|-------|-----------|-----------|----------------|-------|-------|
-| ALR-CH6-001 | Chiller 6 | wake_investigator | keep_watching | N | 0.56 |
-| ALR-CH6-002 | Chiller 6 | keep_watching | keep_watching | Y | 0.70 |
-| ALR-CH6-003 | Chiller 6 | ignore | keep_watching | N | 0.47 |
-| ALR-CH6-004 | Chiller 6 | alert_human | alert_human | Y | 0.62 |
-| ALR-MP1-001 | mp_1 | wake_investigator | keep_watching | N | 0.30 |
-| ALR-MP1-002 | mp_1 | keep_watching | keep_watching | Y | 0.76 |
-| ALR-P3-001 | PUMP3 | keep_watching | keep_watching | Y | 0.50 |
-| ALR-P3-002 | PUMP3 | keep_watching | wake_investigator | N | 0.11 |
+**The core finding:** For small-data industrial domains, zero-shot structured prompting with domain rules outperforms fine-tuning on synthetic data. Strands zero-shot (0.766) beats Laya fine-tuned (0.505) without any training data.
 
-#### Aggregate Scores
+### Laya Training Curve
 
-| Variant | Avg Score | Action Acc | Failure Mode | Failure Code | Urgency | Covered by WO | Same Root Cause |
-|---------|-----------|------------|--------------|--------------|---------|---------------|-----------------|
-| `laya` | **0.5047** | 50.0% (4/8) | 0.375 | 0.250 | 0.781 | 0.500 | 0.750 |
-
-**Key findings:**
-- **Laya achieves 94.8% weighted accuracy on synthetic data but only 50.5% on real alarms** — a significant train/eval domain gap. The synthetic training distribution doesn't fully capture the complexity of real alarm triage.
-- **Strong `keep_watching` bias** — Laya defaults to the most common training label, missing both `wake_investigator` (ALR-CH6-001, ALR-MP1-001) and `ignore` (ALR-CH6-003) calls.
-- **Urgency is the strongest field (0.781)** — rating heads generalize better than classification heads, likely because urgency correlates with severity which is a direct input feature.
-- **Failure code is weakest (0.250)** — the model lacks the semantic understanding that descriptive FC labels give Strands.
-- **Strands zero-shot (0.766) outperforms Laya fine-tuned (0.505)** — state engineering with decision rules beats 10 epochs of synthetic fine-tuning. This validates the typed prompting approach over domain fine-tuning for small-data regimes.
-
-#### Training Curve (10 Epochs)
+10 epochs on NVIDIA L4 GPU, fp32. Best checkpoint at epoch 8.
 
 | Epoch | Val Loss | MC Acc | Rating Acc | YN Acc | Weighted Acc | Notes |
 |-------|----------|--------|------------|--------|--------------|-------|
-| 1 | 2.4954 | 0.384 | 0.248 | 0.704 | 0.443 | Encoder frozen |
-| 2 | 2.3235 | 0.487 | 0.221 | 0.736 | 0.510 | Encoder frozen |
-| 3 | 1.2056 | 0.821 | 0.277 | 0.846 | 0.745 | Encoder unfrozen |
-| 4 | 0.6529 | 0.881 | 0.652 | 0.852 | 0.840 | |
-| 5 | 0.2605 | 0.958 | 0.992 | 0.825 | 0.930 | |
-| 6 | 0.2009 | 0.978 | 0.996 | 0.853 | 0.949 | |
-| 7 | 0.2053 | 0.978 | 0.998 | 0.850 | 0.949 | |
-| **8** | **0.1976** | **0.978** | **1.000** | **0.845** | **0.948** | **Best checkpoint** |
-| 9 | 0.2127 | 0.978 | 1.000 | 0.844 | 0.948 | |
-| 10 | 0.2257 | 0.976 | 1.000 | 0.848 | 0.948 | |
+| 1 | 2.4954 | 38.4% | 24.8% | 70.4% | 44.3% | Encoder frozen |
+| 2 | 2.3235 | 48.7% | 22.1% | 73.6% | 51.0% | Encoder frozen |
+| 3 | 1.2056 | 82.1% | 27.7% | 84.6% | 74.5% | Encoder unfrozen |
+| 4 | 0.6529 | 88.1% | 65.2% | 85.2% | 84.0% | |
+| 5 | 0.2605 | 95.8% | 99.2% | 82.5% | 93.0% | |
+| 6 | 0.2009 | 97.8% | 99.6% | 85.3% | 94.9% | |
+| 7 | 0.2053 | 97.8% | 99.8% | 85.0% | 94.9% | |
+| **8** | **0.1976** | **97.8%** | **100%** | **84.5%** | **94.8%** | **Best** |
+| 9 | 0.2127 | 97.8% | 100% | 84.4% | 94.8% | |
+| 10 | 0.2257 | 97.6% | 100% | 84.8% | 94.8% | |
 
 ---
 
