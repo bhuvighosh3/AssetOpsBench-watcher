@@ -170,7 +170,7 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 
 ### Laya — Fine-Tuned ModernBERT-large (10 Epochs, L4 GPU)
 
-*ModernBERT-large (421M params) fine-tuned for 10 epochs on 24k synthetic alarm examples (fp32, NVIDIA L4). Best checkpoint: epoch 8 (val_loss=0.198, weighted_acc=0.948 on synthetic val set). Evaluated on the same 8 real triage alarms.*
+*ModernBERT-large (421M params) fine-tuned for 10 epochs on 24k synthetic alarm examples (fp32, NVIDIA L4). Best checkpoint: epoch 8 (val_loss=0.198, weighted_acc=0.948 on synthetic val set). Evaluated on the same 8 real triage alarms. Eval script (`src/evaluation/laya_eval.py`) loads alarms and ground truths from repo scenario data.*
 
 #### Per-Scenario Results
 
@@ -179,11 +179,11 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 | ALR-CH6-001 | Chiller 6 | wake_investigator | keep_watching | N | 0.56 |
 | ALR-CH6-002 | Chiller 6 | keep_watching | keep_watching | Y | 0.70 |
 | ALR-CH6-003 | Chiller 6 | ignore | keep_watching | N | 0.47 |
-| ALR-CH6-004 | Chiller 6 | alert_human | alert_human | Y | 0.78 |
+| ALR-CH6-004 | Chiller 6 | alert_human | alert_human | Y | 0.62 |
+| ALR-MP1-001 | mp_1 | wake_investigator | keep_watching | N | 0.30 |
+| ALR-MP1-002 | mp_1 | keep_watching | keep_watching | Y | 0.76 |
 | ALR-P3-001 | PUMP3 | keep_watching | keep_watching | Y | 0.50 |
 | ALR-P3-002 | PUMP3 | keep_watching | wake_investigator | N | 0.11 |
-| ALR-MP1-001 | mp_1 | wake_investigator | keep_watching | N | 0.30 |
-| ALR-MP1-002 | mp_1 | keep_watching | keep_watching | Y | 0.61 |
 
 #### Aggregate Scores
 
