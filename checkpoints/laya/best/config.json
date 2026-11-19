@@ -1,0 +1,6 @@
+{
+  "base_model": "answerdotai/ModernBERT-large",
+  "max_mc_options": 16,
+  "num_rating_levels": 5,
+  "hidden_size": 1024
+}
