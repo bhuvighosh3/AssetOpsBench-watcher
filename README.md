@@ -378,10 +378,18 @@ src/
 │   ├── context.py                # TriageContext from CouchDB
 │   └── cli.py                    # watcher-agent CLI
 │
+├── evaluation/                   # Eval scripts (reproduce results above)
+│   ├── strands_eval.py           # Strands eval — 3 variants on 8 alarms
+│   └── laya_eval.py              # Laya eval — loads from repo scenario data
+│
 ├── servers/alarm/                # Alarm MCP server
-└── couchdb/scenarios_data/
-    └── shared/fmea/
-        └── failure_modes_expanded.json   # 5 equipment classes, ~27 modes
+└── couchdb/scenarios_data/       # Source of truth for eval
+    ├── shared/
+    │   ├── alert/                # Alarm definitions (alarms_chiller6.json, etc.)
+    │   ├── work_order/           # Work orders (workorders.csv)
+    │   ├── failure_code/         # FC001-FC010 descriptions
+    │   └── fmea/                 # Failure modes per equipment class
+    └── scenario_triage_1-8/      # Ground truths (groundtruth.txt per scenario)
 ```
 
 ---
@@ -411,7 +419,6 @@ uv run laya calibrate --checkpoint checkpoints/laya/best
 
 # Run triage — pick a provider
 uv run watcher-agent --provider laya          "Triage alarm ALR-CH6-001"  # fine-tuned local
-uv run watcher-agent --provider laya-fewshot  "Triage alarm ALR-CH6-001"  # fine-tuned + examples
 uv run watcher-agent --provider jev           "Triage alarm ALR-CH6-001"  # zero-shot API
 uv run watcher-agent --provider jev-fewshot   "Triage alarm ALR-CH6-001"  # API + training examples
 uv run watcher-agent --provider jev-stateful  "Triage alarm ALR-CH6-001"  # API + persistent memory
@@ -423,16 +430,85 @@ uv run laya export --checkpoint checkpoints/laya/best
 
 ---
 
-## Evaluation Metrics
+## Reproducing and Extending the Eval
+
+### Running existing evals
+
+```bash
+# Laya eval — runs on CPU, no GPU needed, uses checkpoint in repo
+uv run python src/evaluation/laya_eval.py
+
+# Strands eval — requires strands-decider server running on GPU
+strands-decider serve StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 --port 8000
+uv run python src/evaluation/strands_eval.py
+```
+
+Both scripts output per-alarm results to the terminal and save full results (predictions, probabilities, scoring) to `results/`.
+
+### Writing an eval for a new backend
+
+The eval scripts follow the same pattern. To evaluate a new backend (e.g., `jev`, or your own), use the same data sources and scoring:
+
+**1. Load the 8 test alarms and ground truths from repo files:**
+
+```python
+# Alarms (3 equipment types, 8 alarms total)
+src/couchdb/scenarios_data/shared/alert/alarms_chiller6.json   # ALR-CH6-001 to ALR-CH6-004
+src/couchdb/scenarios_data/shared/alert/alarms_pump3.json      # ALR-P3-001, ALR-P3-002
+src/couchdb/scenarios_data/shared/alert/alarms_metro_pump.json # ALR-MP1-001, ALR-MP1-002
+
+# Ground truths (one per scenario)
+src/couchdb/scenarios_data/scenario_triage_1/groundtruth.txt   # ALR-CH6-001
+src/couchdb/scenarios_data/scenario_triage_2/groundtruth.txt   # ALR-P3-001
+...
+src/couchdb/scenarios_data/scenario_triage_8/groundtruth.txt   # ALR-MP1-002
+
+# Supporting data
+src/couchdb/scenarios_data/shared/work_order/workorders.csv    # Open work orders
+src/couchdb/scenarios_data/shared/failure_code/failure_code_sample.csv  # FC001-FC010
+```
+
+**2. For each alarm, ask your backend the 6 questions:**
+
+| Question | Type | Expected answer format |
+|----------|------|----------------------|
+| What triage action? | multiple_choice | One of: `ignore`, `keep_watching`, `wake_investigator`, `alert_human` |
+| Most likely failure mode? | multiple_choice | Equipment-specific string (e.g., `condenser water-side fouling`) |
+| Best failure code? | multiple_choice | One of: `FC001` through `FC010` |
+| Urgency? | rating 1-5 | Integer |
+| Covered by existing work order? | yes/no | Boolean |
+| Shares root cause with another alarm? | yes/no | Boolean |
+
+**3. Score with the same weights:**
+
+```python
+WEIGHTS = {
+    "action": 0.25,         # most important — determines what happens next
+    "failure_mode": 0.20,   # root cause identification
+    "failure_code": 0.15,   # standardized classification
+    "urgency": 0.15,        # priority ranking
+    "covered_by_wo": 0.15,  # avoids duplicate work
+    "same_root_cause": 0.10 # connects related alarms
+}
+```
+
+Scoring rules: exact match = 1.0 for most fields. Urgency uses graded scoring: `max(0, 1 - abs(predicted - actual) * 0.25)` so being off by 1 still scores 0.75. Failure mode allows partial credit (0.5) for substring matches.
+
+**4. Save results to `results/` and add to the head-to-head table above.**
+
+See `src/evaluation/laya_eval.py` for a complete reference implementation — the `score_result()` function and data loading are reusable.
+
+### Evaluation Metrics
 
 | Metric | What it measures |
 |--------|-----------------|
-| **Accuracy** | % of predictions matching ground truth |
+| **Weighted score** | Composite across all 6 fields using weights above (0–1 scale) |
+| **Action accuracy** | % of alarms where the correct triage action was chosen |
+| **Per-field accuracy** | Breakdown by question — shows where the backend is strong/weak |
 | **ECE** (Expected Calibration Error) | How well confidence matches actual correctness (0 = perfect) |
 | **Brier score** | Combined accuracy + calibration as mean squared probability error |
-| **Weighted accuracy** | 60% MC + 15% rating + 25% yes/no — reflects question importance |
-| **Escalation rate** | % of questions where confidence < threshold → sent to Investigator |
-| **Cost per alarm** | Jev: ~$0.002 (API) vs Laya: $0 (local) + Investigator calls saved |
+| **Escalation rate** | % of questions where confidence < threshold, sent to Investigator |
+| **Cost per alarm** | API cost (Jev: ~$0.002) or $0 for local backends + Investigator calls saved |
 
 ---
 
