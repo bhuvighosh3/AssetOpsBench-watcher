@@ -18,29 +18,50 @@ The core research question: **Does domain-specific fine-tuning meaningfully outp
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    A["Alarm Stream\nhundreds per day"] --> W
+
+    subgraph W["Watcher -- fast triage, under 1s"]
+        direction LR
+        Q["6 Typed Questions\naction, failure mode, failure code\nurgency, covered by WO, same root cause"]
+        Q --> B
+
+        subgraph B["Swappable Backends"]
+            direction TB
+            JEV["Jev\nZero-shot typed API\n~300ms, ~$0.002"]
+            LAYA["Laya\nFine-tuned ModernBERT 421M\n~550ms CPU, $0"]
+            STRANDS["Strands Decider\nOpen-source 2B model\n~100ms GPU, $0"]
+        end
+    end
+
+    W -->|"confidence >= 0.5"| R["Resolve\nno LLM needed"]
+    W -->|"confidence < 0.5"| I["Investigator\nfull LLM agent, $0.10-0.50/alarm"]
+    I -.->|"override feeds back\nto stateful variants"| W
 ```
-                          ┌──────────────────────────────┐
-                          │         Alarm Stream         │
-                          └──────────────┬───────────────┘
-                                         │
-                                         ▼
-                          ┌──────────────────────────────┐
-                          │     Watcher (fast, <1s)      │
-                          │                              │
-                          │   Jev (zero-shot typed API)  │
-                          │        — or —                │
-                          │   Laya (fine-tuned encoder)  │
-                          └──────────┬───────────────────┘
-                                     │
-                          ┌──────────┴──────────┐
-                          │                     │
-                    confidence ≥ 0.5      confidence < 0.5
-                          │                     │
-                          ▼                     ▼
-                   ┌─────────────┐    ┌──────────────────┐
-                   │   Resolve   │    │   Investigator   │
-                   │  (no LLM)  │    │   (LLM agent)    │
-                   └─────────────┘    └──────────────────┘
+
+```mermaid
+flowchart LR
+    subgraph eval["Eval Results -- 8 Real Triage Alarms"]
+        direction TB
+        S["Strands few-shot -- 0.858 -- 8/8 actions"]
+        SZ["Strands zero-shot -- 0.766 -- 7/8 actions"]
+        L["Laya fine-tuned -- 0.505 -- 4/8 actions"]
+    end
+```
+
+```mermaid
+flowchart TD
+    subgraph training["Laya Training Pipeline"]
+        direction TB
+        REAL["8 real alarms\n48 labeled examples"]
+        REAL --> SYN["Tier 1: Synthetic generation\n5,000 alarm-context pairs"]
+        SYN --> LABEL["Tier 2: Rule-based labeling\n30,000 labeled examples"]
+        LABEL --> AUG["Tier 3: Optional LLM augmentation"]
+        AUG --> SPLIT["Train / Val / Test\n80 / 10 / 10"]
+        SPLIT --> MODEL["ModernBERT-large\nfreeze 2 epochs, unfreeze 8"]
+        MODEL --> BEST["Best checkpoint: epoch 8\n94.8% synthetic, 50.5% real"]
+    end
 ```
 
 ---
@@ -217,25 +238,7 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 
 ## Laya Training Pipeline
 
-The challenge: only **8 real alarm instances** exist in-repo (48 labeled examples). The pipeline generates sufficient training data:
-
-```
-8 real alarms
-    │
-    ▼
-Tier 1: Synthetic alarm generation (5,000 alarm-context pairs)
-    │   Varies: equipment class, alarm rule, severity, sensors, WOs, co-alarms
-    │
-    ▼
-Tier 2: Rule-based labeling (30,000 labeled examples)
-    │   Deterministic rules + soft probability distributions (temperature=1.5)
-    │
-    ▼
-Tier 3: Optional LLM augmentation (gated behind --llm-augment)
-    │
-    ▼
-Train/Val/Test split (80/10/10)
-```
+The challenge: only **8 real alarm instances** exist in-repo (48 labeled examples). The training pipeline (shown in the architecture diagram above) generates sufficient training data through three tiers of synthetic generation and labeling.
 
 **Model architecture:**
 - Encoder: ModernBERT-large (1024-dim hidden)
@@ -379,9 +382,9 @@ uv run laya export --checkpoint checkpoints/laya/best
 - [x] ONNX export for production serving
 - [x] Strands Decider — zero-shot, few-shot, and stateful variants (2B model on L4 GPU)
 - [x] Ground truths for all 8 triage alarms + 24 vibration scenarios
-- [x] End-to-end evaluation on all 8 triage scenarios (Strands complete, Laya in progress)
-- [ ] Full GPU training (10 epochs) for Laya production-grade metrics (in progress)
-- [ ] Laya scenario-level evaluation on all 8 triage alarms
+- [x] End-to-end evaluation on all 8 triage scenarios (Strands + Laya)
+- [x] Full GPU training (10 epochs, L4) for Laya — best checkpoint epoch 8
+- [x] Laya scenario-level evaluation on all 8 triage alarms (0.505 avg score)
 - [ ] Kev — Qwen-based small local LLM (third backend)
 - [ ] HPML metrics (throughput, memory footprint, scaling)
 - [ ] Watcher + Investigator integrated pipeline with cost tracking
