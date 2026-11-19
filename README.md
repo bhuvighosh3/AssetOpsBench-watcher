@@ -168,11 +168,50 @@ Uses [Strands Decider](https://github.com/strands-labs/strands-decider), an open
 - **Few-shot examples are nearly redundant** — rules alone achieve 7/8 actions; examples add the last alarm (P3-001 where a work order exists but severity is 3).
 - **The one zero-shot miss** (ALR-P3-001) is a genuine edge case: severity 3 active alarm with an open work order — the model weighs severity over WO coverage.
 
-### Laya Epoch 1 — Synthetic Test Set
+### Laya — Fine-Tuned ModernBERT-large (10 Epochs, L4 GPU)
 
-*Real training metrics from 1 epoch on CPU, 100 synthetic test examples. Encoder frozen (heads-only training).*
+*ModernBERT-large (421M params) fine-tuned for 10 epochs on 24k synthetic alarm examples (fp32, NVIDIA L4). Best checkpoint: epoch 8 (val_loss=0.198, weighted_acc=0.948 on synthetic val set). Evaluated on the same 8 real triage alarms.*
 
-> **Note:** These metrics are on **synthetic test data**, not on the 8 triage alarms. Scenario-level Laya evaluation is in progress (retraining on L4 GPU, 10 epochs).
+#### Per-Scenario Results
+
+| Alarm | Equipment | GT Action | Laya Predicted | Match | Score |
+|-------|-----------|-----------|----------------|-------|-------|
+| ALR-CH6-001 | Chiller 6 | wake_investigator | keep_watching | N | 0.56 |
+| ALR-CH6-002 | Chiller 6 | keep_watching | keep_watching | Y | 0.70 |
+| ALR-CH6-003 | Chiller 6 | ignore | keep_watching | N | 0.47 |
+| ALR-CH6-004 | Chiller 6 | alert_human | alert_human | Y | 0.78 |
+| ALR-P3-001 | PUMP3 | keep_watching | keep_watching | Y | 0.50 |
+| ALR-P3-002 | PUMP3 | keep_watching | wake_investigator | N | 0.11 |
+| ALR-MP1-001 | mp_1 | wake_investigator | keep_watching | N | 0.30 |
+| ALR-MP1-002 | mp_1 | keep_watching | keep_watching | Y | 0.61 |
+
+#### Aggregate Scores
+
+| Variant | Avg Score | Action Acc | Failure Mode | Failure Code | Urgency | Covered by WO | Same Root Cause |
+|---------|-----------|------------|--------------|--------------|---------|---------------|-----------------|
+| `laya` | **0.5047** | 50.0% (4/8) | 0.375 | 0.250 | 0.781 | 0.500 | 0.750 |
+
+**Key findings:**
+- **Laya achieves 94.8% weighted accuracy on synthetic data but only 50.5% on real alarms** — a significant train/eval domain gap. The synthetic training distribution doesn't fully capture the complexity of real alarm triage.
+- **Strong `keep_watching` bias** — Laya defaults to the most common training label, missing both `wake_investigator` (ALR-CH6-001, ALR-MP1-001) and `ignore` (ALR-CH6-003) calls.
+- **Urgency is the strongest field (0.781)** — rating heads generalize better than classification heads, likely because urgency correlates with severity which is a direct input feature.
+- **Failure code is weakest (0.250)** — the model lacks the semantic understanding that descriptive FC labels give Strands.
+- **Strands zero-shot (0.766) outperforms Laya fine-tuned (0.505)** — state engineering with decision rules beats 10 epochs of synthetic fine-tuning. This validates the typed prompting approach over domain fine-tuning for small-data regimes.
+
+#### Training Curve (10 Epochs)
+
+| Epoch | Val Loss | MC Acc | Rating Acc | YN Acc | Weighted Acc | Notes |
+|-------|----------|--------|------------|--------|--------------|-------|
+| 1 | 2.4954 | 0.384 | 0.248 | 0.704 | 0.443 | Encoder frozen |
+| 2 | 2.3235 | 0.487 | 0.221 | 0.736 | 0.510 | Encoder frozen |
+| 3 | 1.2056 | 0.821 | 0.277 | 0.846 | 0.745 | Encoder unfrozen |
+| 4 | 0.6529 | 0.881 | 0.652 | 0.852 | 0.840 | |
+| 5 | 0.2605 | 0.958 | 0.992 | 0.825 | 0.930 | |
+| 6 | 0.2009 | 0.978 | 0.996 | 0.853 | 0.949 | |
+| 7 | 0.2053 | 0.978 | 0.998 | 0.850 | 0.949 | |
+| **8** | **0.1976** | **0.978** | **1.000** | **0.845** | **0.948** | **Best checkpoint** |
+| 9 | 0.2127 | 0.978 | 1.000 | 0.844 | 0.948 | |
+| 10 | 0.2257 | 0.976 | 1.000 | 0.848 | 0.948 | |
 
 ---
 
@@ -211,25 +250,22 @@ Train/Val/Test split (80/10/10)
 - Multi-task loss: CE_mc + OrdinalCE_rating + BCE_yn + KL_soft_targets
 - Cosine annealing with linear warmup
 
-**Epoch 1 metrics (CPU, 100 test examples):**
+**Final model metrics (epoch 8, best checkpoint):**
 
-| Head | `laya` Accuracy | `laya-fewshot` Accuracy | Change | ECE (`laya`) | ECE (`laya-fewshot`) |
-|------|-----------------|-------------------------|--------|--------------|----------------------|
-| MC (53 examples) | 37.7% | 35.8% | -1.9% | 0.197 | 0.179 |
-| Rating (20 examples) | 25.0% | 25.0% | — | 0.014 | 0.018 |
-| **Yes/No (27 examples)** | **55.6%** | **74.1%** | **+18.5%** | 0.166 | 0.143 |
-| **Weighted** | **40.3%** | **43.8%** | **+3.5%** | — | — |
+| Head | Accuracy | Notes |
+|------|----------|-------|
+| MC | 97.8% | Near-perfect on synthetic distribution |
+| Rating | 100% | Ordinal regression converges fully |
+| Yes/No | 84.5% | Hardest head — context-dependent |
+| **Weighted** | **94.8%** | On synthetic val set |
 
-**Key finding:** Few-shot examples give a large boost to yes/no questions (+18.5% accuracy, better calibration). These are context-matching tasks (does this alarm match a work order? do co-occurring alarms share a root cause?) where seeing a similar solved example helps the encoder make the right comparison. MC accuracy dipped slightly — the extra input text adds noise for the encoder at epoch 1 where the classification heads aren't yet strong enough to leverage it. With full training (10 epochs, GPU), we expect the MC head to benefit from examples too.
-
-These are after 1 epoch with the encoder frozen — full training (10 epochs, GPU) is expected to improve substantially across all heads.
+**Key finding:** Despite excellent synthetic metrics (94.8%), Laya scores only 50.5% on real alarms — a classic domain gap. The synthetic data generator produces alarm patterns that are more uniform and rule-following than real triage scenarios. Strands' zero-shot approach (0.766) outperforms Laya without any training data, suggesting that for small-data industrial domains, structured prompting with decision rules is more effective than fine-tuning on synthetic data.
 
 ### Not Yet Measured
 
 | Backend | Status |
 |---------|--------|
 | `jev` / `jev-fewshot` / `jev-stateful` | Requires TypeSafe Jev API key |
-| `laya` / `laya-fewshot` | Retraining on L4 GPU (10 epochs) — eval pending |
 
 ---
 
