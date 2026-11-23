@@ -470,3 +470,73 @@ class QwenDecisionBackend(DecisionBackend):
 
     async def close(self) -> None:
         return None
+
+
+class CouncilBackend(DecisionBackend):
+    """Ensemble of decision backends: averages their probability distributions.
+
+    A "council" of small models (e.g. Qwen 0.5B + 1.5B + 3B) is cheaper than
+    one large model and its averaged probabilities are usually better
+    calibrated, which is exactly what the Watcher's escalation gate needs.
+    """
+
+    def __init__(
+        self,
+        members: list[DecisionBackend],
+        weights: list[float] | None = None,
+        yes_threshold: float = 0.5,
+    ) -> None:
+        if not members:
+            raise ValueError("council needs at least one member")
+        self.members = members
+        self.weights = weights or [1.0] * len(members)
+        self.yes_threshold = yes_threshold
+
+    async def decide(self, request: DecisionRequest) -> DecisionResult:
+        return (await self.decide_batch([request]))[0]
+
+    async def decide_batch(
+        self, requests: list[DecisionRequest]
+    ) -> list[DecisionResult]:
+        all_res = [await m.decide_batch(requests) for m in self.members]
+        return combine_results(requests, all_res, self.weights, self.yes_threshold)
+
+    @property
+    def provider_name(self) -> str:
+        return "council[" + ",".join(m.provider_name for m in self.members) + "]"
+
+    async def close(self) -> None:
+        for m in self.members:
+            await m.close()
+
+
+def combine_results(
+    requests: list[DecisionRequest],
+    member_results: list[list[DecisionResult]],
+    weights: list[float],
+    yes_threshold: float = 0.5,
+) -> list[DecisionResult]:
+    """Weighted average of per-question probability distributions."""
+    wsum = sum(weights)
+    out = []
+    for qi, req in enumerate(requests):
+        agg: dict[str, float] = {}
+        lat = 0.0
+        for w, res in zip(weights, member_results):
+            r = res[qi]
+            lat += r.latency_ms
+            for k, v in r.probabilities.items():
+                agg[k] = agg.get(k, 0.0) + w * v / wsum
+        if req.question_type == "yes_no":
+            chosen = "yes" if agg.get("yes", 0.0) >= yes_threshold else "no"
+        else:
+            chosen = max(agg, key=agg.__getitem__)
+        out.append(
+            DecisionResult(
+                question_id=req.question_id,
+                chosen=chosen,
+                probabilities={k: round(v, 4) for k, v in agg.items()},
+                latency_ms=lat,
+            )
+        )
+    return out
