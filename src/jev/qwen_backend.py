@@ -138,6 +138,7 @@ class HFScorer:
         ).to(device)
         self.model.eval()
         self.chunk_size = chunk_size
+        self.kv_budget_gb = float(os.environ.get("QWEN_KV_BUDGET_GB", "1.0"))
         self.enable_thinking = enable_thinking
         self._cand_cache: dict[str, list[int]] = {}
         self.n_params = sum(p.numel() for p in self.model.parameters())
@@ -158,6 +159,23 @@ class HFScorer:
             return self.tok.apply_chat_template(
                 msgs, tokenize=False, add_generation_prompt=True
             )
+
+    def _chunk_for(self, seq_len: int) -> int:
+        """Batch size whose expanded KV cache fits in ``kv_budget_gb``.
+
+        Each batched suffix needs its own copy of the prefix cache, so the
+        chunk size is bounded by memory, not compute (matters on 16GB
+        unified-memory Macs and for GQA models with many KV heads).
+        """
+        cfg = getattr(self.model.config, "text_config", self.model.config)
+        layers = getattr(cfg, "num_hidden_layers", 24)
+        heads = getattr(cfg, "num_attention_heads", 16)
+        kv_heads = getattr(cfg, "num_key_value_heads", None) or heads
+        head_dim = getattr(cfg, "head_dim", None) or cfg.hidden_size // heads
+        elt = 4 if self.model.dtype == self.torch.float32 else 2
+        per_seq = 2 * layers * kv_heads * head_dim * elt * seq_len
+        fit = int(self.kv_budget_gb * 1e9 // max(per_seq, 1))
+        return max(1, min(self.chunk_size, fit))
 
     def _candidate_ids(self, cand: str) -> list[int]:
         """First-token ids for the surface variants of a candidate answer."""
@@ -203,8 +221,9 @@ class HFScorer:
             if pad_id is None:
                 pad_id = self.tok.eos_token_id or 0
 
-            for start in range(0, len(suffixes), self.chunk_size):
-                chunk = suf_ids_all[start : start + self.chunk_size]
+            chunk_size = self._chunk_for(p_len + max(len(x) for x in suf_ids_all))
+            for start in range(0, len(suffixes), chunk_size):
+                chunk = suf_ids_all[start : start + chunk_size]
                 b = len(chunk)
                 max_len = max(len(s) for s in chunk)
                 ids = torch.full((b, max_len), pad_id, device=self.device)

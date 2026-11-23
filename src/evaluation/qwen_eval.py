@@ -42,7 +42,7 @@ from jev.models import ChoiceOption, DecisionRequest  # noqa: E402
 from jev.nli_backend import NLIDecisionBackend  # noqa: E402
 from jev.qwen_backend import QwenDecisionBackend, RerankerDecisionBackend  # noqa: E402
 
-VARIANTS = ["v2-zeroshot", "v2-fewshot", "v2-fewshot-only"]
+VARIANTS = ["v2-fewshot-only", "v2-zeroshot", "v2-fewshot"]
 OUT_PATH = ROOT / "results/qwen_eval_results.json"
 
 
