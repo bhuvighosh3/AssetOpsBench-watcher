@@ -1,7 +1,7 @@
 {
   "Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4",
+      "config": "Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -1175,7 +1175,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-fewshot|debias4": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-fewshot|debias4",
+      "config": "Qwen2.5-0.5B-Instruct|v2-fewshot|debias4",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -2349,7 +2349,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4",
+      "config": "Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -3523,7 +3523,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-zeroshot|nodebias": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-zeroshot|nodebias",
+      "config": "Qwen2.5-0.5B-Instruct|v2-zeroshot|nodebias",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -4697,7 +4697,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-fewshot|nodebias": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-fewshot|nodebias",
+      "config": "Qwen2.5-0.5B-Instruct|v2-fewshot|nodebias",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -5871,7 +5871,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-fewshot-only|nodebias": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-fewshot-only|nodebias",
+      "config": "Qwen2.5-0.5B-Instruct|v2-fewshot-only|nodebias",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -7045,7 +7045,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4-calib": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4-calib",
+      "config": "Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4-calib",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -8219,7 +8219,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-fewshot|debias4-calib": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-fewshot|debias4-calib",
+      "config": "Qwen2.5-0.5B-Instruct|v2-fewshot|debias4-calib",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -9393,7 +9393,7 @@
   },
   "Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4-calib": {
     "summary": {
-      "key": "Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4-calib",
+      "config": "Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4-calib",
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "params_b": 0.494,
       "device": "mps",
@@ -10567,7 +10567,7 @@
   },
   "Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4": {
     "summary": {
-      "key": "Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4",
+      "config": "Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4",
       "model": "Qwen/Qwen2.5-1.5B-Instruct",
       "params_b": 1.544,
       "device": "mps",
@@ -11741,7 +11741,7 @@
   },
   "Qwen2.5-1.5B-Instruct|v2-fewshot|debias4": {
     "summary": {
-      "key": "Qwen2.5-1.5B-Instruct|v2-fewshot|debias4",
+      "config": "Qwen2.5-1.5B-Instruct|v2-fewshot|debias4",
       "model": "Qwen/Qwen2.5-1.5B-Instruct",
       "params_b": 1.544,
       "device": "mps",
@@ -12915,7 +12915,7 @@
   },
   "Qwen2.5-1.5B-Instruct|v2-fewshot-only|debias4": {
     "summary": {
-      "key": "Qwen2.5-1.5B-Instruct|v2-fewshot-only|debias4",
+      "config": "Qwen2.5-1.5B-Instruct|v2-fewshot-only|debias4",
       "model": "Qwen/Qwen2.5-1.5B-Instruct",
       "params_b": 1.544,
       "device": "mps",
@@ -14089,7 +14089,7 @@
   },
   "Qwen2.5-1.5B-Instruct|v2-zeroshot|nodebias": {
     "summary": {
-      "key": "Qwen2.5-1.5B-Instruct|v2-zeroshot|nodebias",
+      "config": "Qwen2.5-1.5B-Instruct|v2-zeroshot|nodebias",
       "model": "Qwen/Qwen2.5-1.5B-Instruct",
       "params_b": 1.544,
       "device": "mps",
@@ -15263,7 +15263,7 @@
   },
   "Qwen2.5-1.5B-Instruct|v2-fewshot|nodebias": {
     "summary": {
-      "key": "Qwen2.5-1.5B-Instruct|v2-fewshot|nodebias",
+      "config": "Qwen2.5-1.5B-Instruct|v2-fewshot|nodebias",
       "model": "Qwen/Qwen2.5-1.5B-Instruct",
       "params_b": 1.544,
       "device": "mps",
@@ -16437,7 +16437,7 @@
   },
   "Qwen2.5-1.5B-Instruct|v2-fewshot-only|nodebias": {
     "summary": {
-      "key": "Qwen2.5-1.5B-Instruct|v2-fewshot-only|nodebias",
+      "config": "Qwen2.5-1.5B-Instruct|v2-fewshot-only|nodebias",
       "model": "Qwen/Qwen2.5-1.5B-Instruct",
       "params_b": 1.544,
       "device": "mps",
@@ -17611,7 +17611,7 @@
   },
   "Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4-calib": {
     "summary": {
-      "key": "Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4-calib",
+      "config": "Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4-calib",
       "model": "Qwen/Qwen2.5-1.5B-Instruct",
       "params_b": 1.544,
       "device": "mps",
@@ -18785,7 +18785,7 @@
   },
   "ModernBERT-large-zeroshot-v2.0|v2-zeroshot|nli": {
     "summary": {
-      "key": "ModernBERT-large-zeroshot-v2.0|v2-zeroshot|nli",
+      "config": "ModernBERT-large-zeroshot-v2.0|v2-zeroshot|nli",
       "model": "MoritzLaurer/ModernBERT-large-zeroshot-v2.0",
       "params_b": 0.396,
       "device": "cpu",
@@ -19959,7 +19959,7 @@
   },
   "Qwen2.5-3B-Instruct|v2-zeroshot|debias4": {
     "summary": {
-      "key": "Qwen2.5-3B-Instruct|v2-zeroshot|debias4",
+      "config": "Qwen2.5-3B-Instruct|v2-zeroshot|debias4",
       "model": "Qwen/Qwen2.5-3B-Instruct",
       "params_b": 3.086,
       "device": "mps",
@@ -21133,7 +21133,7 @@
   },
   "Qwen2.5-3B-Instruct|v2-fewshot|debias4": {
     "summary": {
-      "key": "Qwen2.5-3B-Instruct|v2-fewshot|debias4",
+      "config": "Qwen2.5-3B-Instruct|v2-fewshot|debias4",
       "model": "Qwen/Qwen2.5-3B-Instruct",
       "params_b": 3.086,
       "device": "mps",
@@ -22307,7 +22307,7 @@
   },
   "Qwen3-Reranker-0.6B|v2-fewshot-only|debias4": {
     "summary": {
-      "key": "Qwen3-Reranker-0.6B|v2-fewshot-only|debias4",
+      "config": "Qwen3-Reranker-0.6B|v2-fewshot-only|debias4",
       "model": "Qwen/Qwen3-Reranker-0.6B",
       "params_b": 0.596,
       "device": "mps",
@@ -23481,7 +23481,7 @@
   },
   "Qwen3-Reranker-0.6B|v2-zeroshot|debias4": {
     "summary": {
-      "key": "Qwen3-Reranker-0.6B|v2-zeroshot|debias4",
+      "config": "Qwen3-Reranker-0.6B|v2-zeroshot|debias4",
       "model": "Qwen/Qwen3-Reranker-0.6B",
       "params_b": 0.596,
       "device": "mps",

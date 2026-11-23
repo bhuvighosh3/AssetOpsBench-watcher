@@ -84,7 +84,7 @@ def summarize(rows: dict, key: str, model_meta: dict) -> dict:
     n = len(rows)
     vals = list(rows.values())
     return {
-        "key": key,
+        "config": key,
         **model_meta,
         "n_alarms": n,
         "avg_weighted_score": round(sum(r["scoring"]["weighted_score"] for r in vals) / n, 4),
