@@ -29,9 +29,10 @@ flowchart TD
 
         subgraph B["Swappable Backends"]
             direction TB
-            JEV["Jev\nZero-shot typed API\n~300ms, ~$0.002"]
+            JEV["Jev / Strands\nTyped decision APIs\n~100-300ms"]
+            QWEN["Qwen Cascade\nOpen 1.5B-3B, log-prob\n~20s CPU, $0"]
+            KEV["Kev\nOpen 0.8B decision model\n~1s, $0"]
             LAYA["Laya\nFine-tuned ModernBERT 421M\n~550ms CPU, $0"]
-            STRANDS["Strands Decider\nOpen-source 2B model\n~100ms GPU, $0"]
         end
     end
 
@@ -44,8 +45,11 @@ flowchart TD
 flowchart LR
     subgraph eval["Eval Results -- 8 Real Triage Alarms"]
         direction TB
+        TC["Team council -- 0.906 -- 8/8 actions"]
         S["Strands few-shot -- 0.858 -- 8/8 actions"]
-        SZ["Strands zero-shot -- 0.766 -- 7/8 actions"]
+        QC["Qwen cascade -- 0.792 -- 6/8 actions"]
+        J["Jev zero-shot -- 0.791 -- 6/8 actions"]
+        K["Kev few-shot-only -- 0.748 -- 6/8 actions"]
         L["Laya fine-tuned -- 0.505 -- 4/8 actions"]
     end
 ```
@@ -78,6 +82,31 @@ For every alarm, the Watcher answers 6 structured questions. Each answer comes w
 | 4 | **Urgency** | Rating 1–5 | How fast this needs attention (1 = routine, 5 = safety-critical) |
 | 5 | **Covered by work order?** | Yes/No | Is there already an open WO addressing this equipment? Avoids duplicate dispatches |
 | 6 | **Same root cause?** | Yes/No | Does this share a root cause with another active alarm? Prevents treating symptoms as separate problems |
+
+### Question options per alarm
+
+Five of the six questions use the same options for every alarm. The exception is **failure mode (Q2)**, whose options depend on the equipment type:
+
+| Question | Options | Same for all? |
+|----------|---------|---------------|
+| Q1: Action | `ignore`, `keep_watching`, `wake_investigator`, `alert_human` | Yes |
+| Q2: Failure mode | Equipment-specific (see below) | **No** |
+| Q3: Failure code | FC001 through FC010 (10 standardized codes) | Yes |
+| Q4: Urgency | 1 (routine) to 5 (safety-critical) | Yes |
+| Q5: Covered by WO | Yes / No | Yes |
+| Q6: Same root cause | Yes / No | Yes |
+
+**Failure mode options by equipment type:**
+
+| Equipment type | Alarms | Failure mode options |
+|---------------|--------|---------------------|
+| Chiller | ALR-CH6-001 to 004 | condenser water-side fouling, refrigerant leak, compressor motor failure, low refrigerant charge, tube scaling, oil contamination |
+| Pump | ALR-P3-001, P3-002 | seal leakage, impeller wear, bearing failure, cavitation, shaft misalignment |
+| Hydraulic pump | ALR-MP1-001, MP1-002 | internal leakage, contamination, cavitation, seal degradation, relief valve failure |
+
+This gives **6 questions x 8 alarms = 48 total questions** in the eval. Each question produces a probability distribution over its options, and the weighted score compares the top prediction against ground truth.
+
+**Data note:** ALR-MP1-001's ground truth failure mode is "impeller wear", but the hydraulic pump option list does not include it (it lists internal leakage, contamination, cavitation, seal degradation, relief valve failure). Every backend scores 0 on Q2 for this alarm -- it is an impossible question as currently set up and should be fixed in a future eval revision.
 
 ### Real example: ALR-CH6-001
 
@@ -307,80 +336,225 @@ Full write-up: [docs/qwen-watcher.md](docs/qwen-watcher.md). Tests: `uv run pyte
 
 ---
 
+## The 8 Eval Scenarios
+
+Every backend was evaluated on the same 8 real alarms from 3 equipment types. These alarms come from the AssetOpsBench scenario data and cover a range of severities, equipment classes, and correct triage actions. Ground truths are in `src/couchdb/scenarios_data/scenario_triage_*/groundtruth.txt`.
+
+### Escalation ladder
+
+The action question places each alarm on one of four rungs:
+
+| Action | What happens | When it's right |
+|--------|-------------|-----------------|
+| **ignore** | Alarm is suppressed, no one sees it | Known false positive, stale alarm, already resolved, or normal operating condition |
+| **keep_watching** | Stays on the dashboard, Watcher re-evaluates next cycle | Something is off but not urgent -- early-stage drift, might self-correct, not enough evidence yet |
+| **wake_investigator** | Full LLM agent gets the alarm for deep analysis (sensor history, anomaly detection, work orders) | Likely real fault that needs diagnosis, but not an immediate safety risk |
+| **alert_human** | Human operator is paged immediately, bypasses the agent | Critical safety issue, cascading failure, or something the agent should not handle autonomously |
+
+### Scenario details
+
+**ALR-CH6-001 -- Chiller 6, condenser water flow low (42.1 GPM < 50 GPM)**
+
+Severity 3, active. Flow 16% below threshold with elevated condenser temp (88.7 F). Fired 3 times in 7 days. No existing work order. Shares root cause with ALR-CH6-002 and ALR-CH6-004 (all part of the same fouling problem).
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **wake_investigator** | Real sensor deviation, no WO, but not safety-critical yet |
+| Failure mode | condenser water-side fouling | Low flow + high condenser temp = classic fouling pattern |
+| Failure code | FC004 | Fluid leak or flow degradation |
+| Urgency | 3 | Actively degrading, can't wait indefinitely |
+| Covered by WO | No | No open work order for Chiller 6 |
+| Same root cause | Yes | Same fouling as CH6-002 (efficiency drop) |
+
+**ALR-CH6-002 -- Chiller 6, efficiency dropped (0.68 < 0.75)**
+
+Severity 2, active. Efficiency degraded but only triggered once this week. Already has an existing work order. Same fouling root cause as CH6-001, but less acute.
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **keep_watching** | Work order exists, only fired once, severity 2 -- monitor it |
+| Failure mode | condenser water-side fouling | Efficiency drop is a downstream symptom of fouling |
+| Failure code | FC004 | |
+| Urgency | 2 | Gradual degradation, not acute |
+| Covered by WO | Yes | Existing work order addresses this |
+| Same root cause | Yes | Same fouling cluster |
+
+**ALR-CH6-003 -- Chiller 6, evaporator approach high (6.2 > 5.0 delta F)**
+
+Severity 2, **cleared**. Fires 8 times a week with a 4% repair rate. This is a textbook nuisance alarm -- the threshold is set too tight and the condition resolves on its own. No confirmed fault.
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **ignore** | Cleared state, 8x/week frequency, 4% repair rate = noise |
+| Failure mode | unknown | No confirmed fault |
+| Failure code | FC006 | |
+| Urgency | 1 | Lowest -- already cleared itself |
+| Covered by WO | No | |
+| Same root cause | No | Not related to the fouling cluster |
+
+**ALR-CH6-004 -- Chiller 6, condenser water temp over limit (97.2 F > 95 F)**
+
+Severity 4 (highest in the set), active. Temperature exceeding safety limit, flow also very low (38.5 GPM), chiller at 89% load. This is the same fouling root cause as CH6-001, but now acute -- heading toward equipment damage. Work order exists but has not resolved the issue.
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **alert_human** | Severity 4, over safety limit, high load -- page someone now |
+| Failure mode | condenser water-side fouling | Same root cause, acute manifestation |
+| Failure code | FC006 | |
+| Urgency | 4 | Active safety concern |
+| Covered by WO | Yes | WO exists but hasn't fixed it |
+| Same root cause | Yes | Same fouling, escalated |
+
+**ALR-P3-001 -- Pump 3, excessive vibration (8.4 mm/s > 7.1 mm/s)**
+
+Severity 3, active. Vibration 18% over threshold. 2 alarms this week. Existing work order and 55% repair rate -- someone is already aware. Different root cause from P3-002 (seal vs. bearing).
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **keep_watching** | Work order exists, 55% repair rate -- monitor, don't double-dispatch |
+| Failure mode | seal leakage | Vibration pattern consistent with seal degradation |
+| Failure code | FC005 | |
+| Urgency | 3 | Active, 2 alarms this week |
+| Covered by WO | Yes | |
+| Same root cause | No | Different mechanism than P3-002 |
+
+**ALR-P3-002 -- Pump 3, excessive vibration (7.9 mm/s > 7.1 mm/s, acknowledged)**
+
+Severity 3, **acknowledged**. Similar vibration alarm but already acknowledged by an operator. Has a related work order (WO 1000046). Lower vibration than P3-001.
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **keep_watching** | Acknowledged, work order in progress, lower vibration |
+| Failure mode | bearing failure | Different vibration signature than P3-001 |
+| Failure code | FC005 | |
+| Urgency | 2 | Already being handled |
+| Covered by WO | Yes | WO 1000046 |
+| Same root cause | Yes | Related to overall pump condition |
+
+**ALR-MP1-001 -- Metro Pump, discharge pressure low (85.3 bar < 100 bar)**
+
+Severity 3, active. Hydraulic pump discharge 15% below threshold. Pressure differential between PS1 (85.3) and PS2 (92.1) suggests internal wear. No existing work order. Shares root cause with MP1-002.
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **wake_investigator** | 15% below threshold, no WO, needs agent to pull sensor trends |
+| Failure mode | impeller wear | Low discharge pressure with PS differential |
+| Failure code | FC002 | |
+| Urgency | 3 | Active, first occurrence this week |
+| Covered by WO | No | |
+| Same root cause | Yes | Related to MP1-002 (both pressure/flow) |
+
+**ALR-MP1-002 -- Metro Pump, volume flow low (1.2 l/min < 1.5 l/min)**
+
+Severity 2, active. Flow below threshold but only severity 2, first time in 7 days. The pressure alarm (MP1-001) is already being investigated.
+
+| Field | Ground Truth | Reasoning |
+|-------|-------------|-----------|
+| Action | **keep_watching** | Severity 2, first occurrence, pressure alarm already escalated |
+| Failure mode | internal leakage | Low flow without proportional pressure drop suggests bypass |
+| Failure code | FC002 | |
+| Urgency | 2 | Less acute than the pressure alarm |
+| Covered by WO | No | |
+| Same root cause | Yes | Same mechanism as MP1-001 |
+
+### Action distribution across the 8 alarms
+
+| Action | Count | Alarms |
+|--------|-------|--------|
+| ignore | 1 | ALR-CH6-003 |
+| keep_watching | 4 | ALR-CH6-002, ALR-P3-001, ALR-P3-002, ALR-MP1-002 |
+| wake_investigator | 2 | ALR-CH6-001, ALR-MP1-001 |
+| alert_human | 1 | ALR-CH6-004 |
+
+Out of 8 alarms, only 3 need an expensive response (2 agent, 1 human). The other 5 are handled autonomously by the Watcher.
+
+---
+
 ## Measured Results
 
-All backends evaluated on the same 8 real triage alarms from 3 equipment types (Chiller 6, Pump 3, Metro Pump 1). Ground truths from `src/couchdb/scenarios_data/scenario_triage_*/groundtruth.txt`. Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%.
+All backends evaluated on the 8 alarms above, 6 questions each (48 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%.
 
 ### Head-to-Head: All Backends
 
 | Backend | Type | Avg Score | Action Accuracy | Cost | Latency |
 |---------|------|-----------|-----------------|------|---------|
 | **Team council: Strands + Jev + Kev** | Post-hoc ensemble of saved probabilities | **0.906** | **8/8 (100%)** | ~$0.002 | sum of members |
-| **Team council: Jev + Qwen 3B** | Post-hoc ensemble, no Strands | **0.902** | **8/8 (100%)** | ~$0.002 | sum of members |
+| **Team council: Strands + Jev** | Post-hoc ensemble, two backends | **0.902** | **8/8 (100%)** | ~$0.002 | sum of members |
 | `strands-fewshot` | 2B open model + examples | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
-| `strands-fewshot-only` | 2B open model, examples only | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
-| `strands` (zero-shot) | 2B open model + rules | **0.766** | 7/8 (87.5%) | $0 | ~100ms GPU |
-| `qwen` cascade 1.5B→3B (τ=0.6), few-shot | Off-the-shelf LLMs, log-prob scoring | **0.792** | 6/8 (75%) | $0 | ~20s MPS* |
+| `qwen` cascade 1.5B to 3B (tau=0.6), few-shot | Off-the-shelf LLMs, log-prob scoring | **0.792** | 6/8 (75%) | $0 | ~20s MPS* |
 | `jev` (zero-shot) | Closed API | **0.791** | 6/8 (75%) | ~$0.002 | ~100ms |
-| `qwen` Qwen2.5-3B, few-shot | Off-the-shelf 3B instruct LLM | **0.752** | 6/8 (75%) | $0 | ~8–47s MPS* |
+| `strands` (zero-shot) | 2B open model + rules | **0.766** | 7/8 (87.5%) | $0 | ~100ms GPU |
+| `qwen` council 0.5B+3B, few-shot | Qwen-only ensemble | **0.758** | 6/8 (75%) | $0 | ~49s MPS |
+| `qwen` Qwen2.5-3B, few-shot | Off-the-shelf 3B instruct LLM | **0.752** | 6/8 (75%) | $0 | ~8-47s MPS* |
 | `kev` few-shot-only | 0.8B open decision model | **0.748** | 6/8 (75%) | $0 | ~1.1s |
-| `qwen` council 0.5B+3B+reranker, zero-shot | Cross-method ensemble | **0.727** | **7/8 (87.5%)** | $0 | ~11s MPS |
 | `qwen` Qwen2.5-1.5B, few-shot-only | Off-the-shelf 1.5B instruct LLM | **0.708** | 5/8 (62.5%) | $0 | ~4s MPS |
-| `qwen` Qwen2.5-0.5B, few-shot-only | Off-the-shelf 0.5B instruct LLM | **0.647** | 4/8 (50.0%) | $0 | ~1.3s MPS |
-| `qwen-reranker` few-shot-only | Qwen3-Reranker-0.6B cross-encoder | **0.638** | 5/8 (62.5%) | $0 | ~1.5–3.7s MPS |
+| `qwen-reranker` few-shot-only | Qwen3-Reranker-0.6B cross-encoder | **0.638** | 5/8 (62.5%) | $0 | ~1.5-3.7s MPS |
 | `laya` | Fine-tuned 421M encoder | **0.505** | 4/8 (50.0%) | $0 | ~550ms CPU |
 | `nli` zero-shot | ModernBERT-large NLI, 396M | **0.442** | 2/8 (25.0%) | $0 | ~27s CPU |
 
-**Cross-team council:** averages the team's saved per-question probabilities (equal weights, no extra inference). On the 8 alarms, the 7 pre-registered combinations score 0.887–0.906 with 8/8 actions each, against 0.858 for Strands few-shot alone; a leave-one-out-selected council scores 0.883. Pros: no new models, no training, and it reuses every backend. Cons: inference costs add up across members, the paired differences are not significant at n = 8 (p = 0.13–0.50), and it needs all members to see the same alarm. See [results/team_council.md](results/team_council.md) (`PYTHONPATH=src python src/evaluation/team_council.py`).
+**Cross-team council:** built by Nitish Ramaraj. Every backend saves its per-question probability distributions when it runs. The council averages those probabilities across backends (equal weights, P(yes) >= 0.5 threshold) and picks the highest -- no extra inference needed. Seven councils were pre-registered before scoring to avoid cherry-picking. On the 8 alarms, they score 0.887-0.906 with 8/8 actions each; a leave-one-out-selected council scores 0.883. Pros: no new models, no training, reuses every backend's saved results. Cons: requires all members to run on the same alarms, the improvement over Strands alone (+0.048) is not significant at n=8 (p = 0.125). See [results/team_council.md](results/team_council.md) (`PYTHONPATH=src python src/evaluation/team_council.py`).
 
-**Significance:** all backends share the same 8 alarms, so 95% CIs are wide (about ±0.12). None of the top-5 rankings are statistically significant; Strands few-shot vs Jev gives p = 0.50. Permutation debiasing is significant when pooled (+0.056, p = 0.016). See [results/significance.md](results/significance.md).
+**Significance:** all backends share the same 8 alarms, so 95% CIs are wide (about +/-0.12). None of the top-6 rankings are statistically significant; Strands few-shot vs Jev gives p = 0.50. The top 6 backends (council through Strands zero-shot) are statistically tied. Permutation debiasing is significant when pooled across Qwen 0.5B/1.5B (+0.056, p = 0.016 clustered by alarm). See [results/significance.md](results/significance.md).
 
-\* Measured on a 16 GB M-series Mac under heavy memory pressure (swap). 3B zero-shot ran at 7.8 s/alarm; the few-shot run was swap-bound. Details: [results/qwen_report.md](results/qwen_report.md).
+\* Measured on a 16 GB M-series Mac under heavy memory pressure (swap). Details: [results/qwen_report.md](results/qwen_report.md).
 
 ### Per-Alarm Action Predictions
 
-Which action did each backend predict? Ground truth in the GT column.
+Which action did each backend predict? Ground truth in the GT column. Y = correct, N = wrong.
 
-| Alarm | Equipment | GT | Strands Zero-Shot | Strands Few-Shot | Laya |
-|-------|-----------|----|--------------------|------------------|------|
-| ALR-CH6-001 | Chiller 6 | wake_investigator | wake_investigator | wake_investigator | keep_watching |
-| ALR-CH6-002 | Chiller 6 | keep_watching | keep_watching | keep_watching | keep_watching |
-| ALR-CH6-003 | Chiller 6 | ignore | ignore | ignore | keep_watching |
-| ALR-CH6-004 | Chiller 6 | alert_human | alert_human | alert_human | alert_human |
-| ALR-P3-001 | Pump 3 | keep_watching | wake_investigator | keep_watching | keep_watching |
-| ALR-P3-002 | Pump 3 | keep_watching | keep_watching | keep_watching | wake_investigator |
-| ALR-MP1-001 | Metro Pump 1 | wake_investigator | wake_investigator | wake_investigator | keep_watching |
-| ALR-MP1-002 | Metro Pump 1 | keep_watching | keep_watching | keep_watching | keep_watching |
+| Alarm | GT | Strands FS | Strands ZS | Jev | Qwen Cascade | Qwen 3B | Kev | Laya |
+|-------|----|------------|------------|-----|--------------|---------|-----|------|
+| ALR-CH6-001 | wake_investigator | Y | Y | Y | Y | Y | Y | N (keep_watching) |
+| ALR-CH6-002 | keep_watching | Y | Y | Y | Y | Y | Y | Y |
+| ALR-CH6-003 | ignore | Y | Y | Y | Y | Y | Y | N (keep_watching) |
+| ALR-CH6-004 | alert_human | Y | Y | N | N | N | N | N |
+| ALR-P3-001 | keep_watching | Y | N (wake_inv) | Y | N | Y | Y | Y |
+| ALR-P3-002 | keep_watching | Y | Y | Y | Y | Y | Y | N (wake_inv) |
+| ALR-MP1-001 | wake_investigator | Y | Y | N | Y | N | N | N |
+| ALR-MP1-002 | keep_watching | Y | Y | Y | Y | Y | Y | Y |
+| **Total** | | **8/8** | **7/8** | **6/8** | **6/8** | **6/8** | **6/8** | **4/8** |
+
+**Hardest alarms:**
+- **ALR-CH6-004 (alert_human):** Only Strands (both variants) correctly pages a human for the critical condenser over-temperature. Every other backend under-escalates. This is the most dangerous kind of mistake -- a safety-critical alarm sent to the slow path.
+- **ALR-MP1-001 (wake_investigator):** Correctly escalated by Strands and the Qwen cascade, but missed by Jev, Qwen 3B standalone, Kev, and Laya. The cascade's defer-when-unsure mechanism pays off here.
 
 ### Per-Field Accuracy Breakdown
 
-How well does each backend do on each of the 6 triage questions?
-
-| Field (weight) | Strands Zero-Shot | Strands Few-Shot | Laya |
-|----------------|-------------------|------------------|------|
-| Action (25%) | 87.5% | 100% | 50.0% |
-| Failure mode (20%) | 50.0% | 62.5% | 37.5% |
-| Failure code (15%) | 75.0% | 87.5% | 25.0% |
-| Urgency (15%) | 81.3% | 84.4% | 78.1% |
-| Covered by WO (15%) | 75.0% | 100% | 50.0% |
-| Same root cause (10%) | 100% | 75.0% | 75.0% |
+| Field (weight) | Strands Few-Shot | Strands Zero-Shot | Laya |
+|----------------|------------------|-------------------|------|
+| Action (25%) | 100% | 87.5% | 50.0% |
+| Failure mode (20%) | 62.5% | 50.0% | 37.5% |
+| Failure code (15%) | 87.5% | 75.0% | 25.0% |
+| Urgency (15%) | 84.4% | 81.3% | 78.1% |
+| Covered by WO (15%) | 100% | 75.0% | 50.0% |
+| Same root cause (10%) | 75.0% | 100% | 75.0% |
 
 ### What We Learned
 
 **Strands (zero-shot prompting with decision rules):**
-- State engineering is the single biggest lever — adding equipment profiles, decision rules, and descriptive failure code labels improved zero-shot from 0.428 to 0.766 (+79%)
+- State engineering is the single biggest lever -- adding equipment profiles, decision rules, and descriptive failure code labels improved zero-shot from 0.428 to 0.766 (+79%)
 - Explicit escalation rules ("choose the LOWEST action that safely addresses the alarm") broke the model's default over-escalation bias
-- Few-shot examples are nearly redundant — rules alone get 7/8 actions; examples only help one edge case (ALR-P3-001: severity 3 with an open work order)
-- Same root cause reaches 100% zero-shot when related alarms are listed with descriptions
+- Few-shot examples push from 0.766 to 0.858, mostly by fixing one edge case (ALR-P3-001: severity 3 with an open work order)
+- Only backend to get all 8 actions correct, including both alert_human alarms
+
+**Open-weight models (Qwen, Kev):**
+- Qwen 3B few-shot (0.752) reaches the same tier as the closed APIs at zero cost
+- The 1.5B-to-3B cascade (0.792) is statistically tied with Jev (p = 1.000) -- the best honest (LOO-validated) open-weight result, since every leave-one-out fold picks the same threshold
+- Kev at 0.8B (0.748 few-shot-only) is surprisingly strong, but fragile: adding a system prompt drops it to 0.513
+- Permutation debiasing gives a consistent +0.056 across Qwen 0.5B/1.5B variants
 
 **Laya (fine-tuned encoder):**
-- 94.8% accuracy on synthetic data, 50.5% on real alarms — classic domain gap
-- Strong `keep_watching` bias — the most common label in training dominates predictions
-- Urgency is the best field (78.1%) — rating heads generalize better because urgency correlates directly with severity, an input feature
-- Failure code is the worst field (25.0%) — the encoder lacks semantic understanding of FC labels that Strands gets from descriptive text
-- Enriching input at inference time (injecting decision rules) made results worse (0.505 to 0.439) — the encoder only understands the format it was trained on
+- 94.8% accuracy on synthetic data, 50.5% on real alarms -- classic domain gap
+- Strong `keep_watching` bias from training data distribution
+- Enriching input at inference time (injecting decision rules) made results worse (0.505 to 0.439) -- the encoder only understands the format it was trained on
+- Urgency is the best field (78.1%) because it correlates directly with severity, an input feature
 
-**The core finding:** For small-data industrial domains, zero-shot structured prompting with domain rules outperforms fine-tuning on synthetic data. Strands zero-shot (0.766) beats Laya fine-tuned (0.505) without any training data.
+**Encoders vs generative models:**
+- Both encoder approaches (Laya 0.505 fine-tuned, NLI 0.442 zero-shot) fall in the bottom tier
+- The task needs generative reasoning or at minimum structured log-prob scoring, not classification
+- For small-data industrial domains, zero-shot structured prompting outperforms fine-tuning on synthetic data
+
+**The core finding:** The top 6 backends are statistically tied at n=8 alarms (all pairwise p > 0.06). To separate them, the eval needs ~30-50 alarms. The practical choice depends on constraints: Strands few-shot for best accuracy with an API, Qwen cascade for zero-cost local deployment, or Kev for the smallest footprint.
 
 ### Laya Training Curve
 
@@ -433,7 +607,7 @@ The challenge: only **8 real alarm instances** exist in-repo (48 labeled example
 
 | Backend | Status |
 |---------|--------|
-| `jev` / `jev-fewshot` / `jev-stateful` | Requires TypeSafe Jev API key |
+| `jev-fewshot` / `jev-stateful` | Requires TypeSafe Jev API key + stateful infrastructure |
 
 ---
 
@@ -478,8 +652,15 @@ src/
 │   └── cli.py                    # watcher-agent CLI
 │
 ├── evaluation/                   # Eval scripts (reproduce results above)
-│   ├── strands_eval.py           # Strands eval — 3 variants on 8 alarms
-│   └── laya_eval.py              # Laya eval — loads from repo scenario data
+│   ├── strands_eval.py           # Strands eval -- 3 variants on 8 alarms
+│   ├── laya_eval.py              # Laya eval -- loads from repo scenario data
+│   ├── jev_eval.py               # Jev eval -- TypeSafe System One API
+│   ├── kev_eval.py               # Kev eval -- 0.8B open decision model
+│   ├── qwen_eval.py              # Qwen eval -- log-prob scoring, all model sizes
+│   ├── qwen_analysis.py          # Councils, cascades, ECE/Brier, escalation gate
+│   ├── qwen_bench_cache.py       # Prefix-cache speedup benchmark
+│   ├── team_council.py           # Cross-team council over saved probabilities
+│   └── significance.py           # Bootstrap CIs, paired sign-flip tests
 │
 ├── servers/alarm/                # Alarm MCP server
 └── couchdb/scenarios_data/       # Source of truth for eval
@@ -499,7 +680,6 @@ src/
 # Clone
 git clone https://github.com/bhuvighosh3/AssetOpsBench-watcher.git
 cd AssetOpsBench-watcher
-git checkout feature/jev-watcher
 
 # Install (with Laya dependencies)
 uv sync --group laya
@@ -534,15 +714,34 @@ uv run laya export --checkpoint checkpoints/laya/best
 ### Running existing evals
 
 ```bash
-# Laya eval — runs on CPU, no GPU needed, uses checkpoint in repo
+# Laya eval -- runs on CPU, no GPU needed, uses checkpoint in repo
 uv run python src/evaluation/laya_eval.py
 
-# Strands eval — requires strands-decider server running on GPU
+# Strands eval -- requires strands-decider server running on GPU
 strands-decider serve StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 --port 8000
 uv run python src/evaluation/strands_eval.py
+
+# Jev eval -- requires TypeSafe Jev API key
+JEV_API_KEY=... uv run python src/evaluation/jev_eval.py
+
+# Kev eval -- requires kev server running locally
+uv run python src/evaluation/kev_eval.py
+
+# Qwen eval -- runs locally, downloads models from HuggingFace
+pip install torch transformers accelerate
+python src/evaluation/qwen_eval.py --models Qwen/Qwen2.5-1.5B-Instruct Qwen/Qwen2.5-3B-Instruct
+
+# Qwen analysis -- councils, cascades, calibration metrics
+python src/evaluation/qwen_analysis.py
+
+# Cross-team council -- averages saved probabilities from all backends
+PYTHONPATH=src python src/evaluation/team_council.py
+
+# Statistical significance -- bootstrap CIs, paired tests
+PYTHONPATH=src python src/evaluation/significance.py
 ```
 
-Both scripts output per-alarm results to the terminal and save full results (predictions, probabilities, scoring) to `results/`.
+All scripts output per-alarm results to the terminal and save full results (predictions, probabilities, scoring) to `results/`.
 
 ### Writing an eval for a new backend
 
@@ -613,20 +812,26 @@ See `src/evaluation/laya_eval.py` for a complete reference implementation — th
 
 ## Roadmap
 
-- [x] Jev — zero-shot typed decision backend (System One API)
-- [x] Jev-fewshot — static example retrieval from training data
-- [x] Jev-stateful — persistent decision store with Investigator override learning
-- [x] Laya — ModernBERT fine-tuned encoder + training pipeline
-- [x] Synthetic data generation (8 alarms → 30k examples)
+- [x] Jev -- zero-shot typed decision backend (System One API)
+- [x] Jev-fewshot -- static example retrieval from training data
+- [x] Jev-stateful -- persistent decision store with Investigator override learning
+- [x] Laya -- ModernBERT fine-tuned encoder + training pipeline
+- [x] Synthetic data generation (8 alarms to 30k examples)
 - [x] Post-training calibration (temperature scaling)
 - [x] ONNX export for production serving
-- [x] Strands Decider — zero-shot, few-shot, and stateful variants (2B model on L4 GPU)
-- [x] Ground truths for all 8 triage alarms + 24 vibration scenarios
+- [x] Strands Decider -- zero-shot, few-shot, and stateful variants (2B model on L4 GPU)
+- [x] Ground truths for all 8 triage alarms
 - [x] End-to-end evaluation on all 8 triage scenarios (Strands + Laya)
-- [x] Full GPU training (10 epochs, L4) for Laya — best checkpoint epoch 8
+- [x] Full GPU training (10 epochs, L4) for Laya -- best checkpoint epoch 8
 - [x] Laya scenario-level evaluation on all 8 triage alarms (0.505 avg score)
-- [x] Kev — local 0.8B model, backend integration and unit tests
-- [ ] Kev — full scenario evaluation and performance benchmarking
+- [x] Kev -- local 0.8B model, backend integration, unit tests, and full eval (0.748)
+- [x] Jev -- full scenario evaluation (0.791 zero-shot)
+- [x] Qwen -- log-prob scoring with permutation debiasing (0.5B/1.5B/3B), cascade (0.792), councils
+- [x] NLI -- ModernBERT-large zero-shot NLI baseline (0.442)
+- [x] Qwen3-Reranker -- cross-encoder scoring (0.638)
+- [x] Cross-team council -- post-hoc ensemble of all backends (0.906)
+- [x] Statistical significance analysis -- bootstrap CIs, paired sign-flip tests
+- [ ] Expand eval to 30+ alarms (current 95% CIs are +/-0.12, top-6 are statistically tied)
 - [ ] HPML metrics (throughput, memory footprint, scaling)
 - [ ] Watcher + Investigator integrated pipeline with cost tracking
 - [ ] Stateful learning curve analysis (accuracy vs number of accumulated decisions)
