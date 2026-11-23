@@ -7,6 +7,7 @@
 | `qwen` | Any HF instruct LLM (default `Qwen/Qwen2.5-1.5B-Instruct`) scored via option-letter log-probs, 4-way permutation debiasing |
 | `qwen-fewshot` | `qwen` with retrieved training examples added to the state (same `FewShotBackend` wrapper as `strands-fewshot`) |
 | `qwen-calibrated` | `qwen` with contextual calibration against a content-free alarm state |
+| `qwen-cascade` | `CascadeBackend`: Qwen2.5-1.5B answers first; if its action confidence is below τ = 0.6, the alarm is re-scored by Qwen2.5-3B. The big model is loaded only when needed. Env: `QWEN_CASCADE_SMALL`, `QWEN_CASCADE_BIG`, `QWEN_CASCADE_TAU` |
 | `qwen-council` | Ensemble of Qwen2.5 0.5B / 1.5B / 3B, averaging their probability distributions |
 | `qwen-reranker` | `Qwen/Qwen3-Reranker-0.6B`, pointwise option scoring (no position bias) |
 | `nli` | `MoritzLaurer/ModernBERT-large-zeroshot-v2.0` zero-shot NLI: each option becomes a hypothesis scored by entailment against the alarm state (396M, CPU-friendly, 8k context) |
@@ -77,7 +78,7 @@ flowchart LR
 ## Council & Cascade
 
 - **Council** (`CouncilBackend`, `qwen-council`): a weighted average of the members' per-question distributions. Yes/No still uses the 0.5 threshold. `qwen_analysis.py` also builds every council of two or more models **post hoc** from the saved probabilities in `results/qwen_eval_results.json`, so it needs no extra inference.
-- **Cascade** (analysis only): a small model answers first. If its action confidence is below τ ∈ {0.4, 0.5, 0.6}, the alarm is re-scored by a bigger model, and latency is counted as small + big on the deferred alarms. The report records how many alarms were deferred.
+- **Cascade** (`CascadeBackend`, `qwen-cascade`, plus post hoc in the analysis): a small model answers first. If its action confidence is below τ ∈ {0.4, 0.5, 0.6}, the alarm is re-scored by a bigger model, and latency is counted as small + big on the deferred alarms. The report records how many alarms were deferred.
 
 ---
 

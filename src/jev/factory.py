@@ -28,6 +28,7 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"qwen"``             — any HF instruct LLM (default Qwen2.5-1.5B) scored via option log-probs
         ``"qwen-fewshot"``     — qwen with retrieved examples
         ``"qwen-calibrated"``  — qwen with contextual calibration
+        ``"qwen-cascade"``     — Qwen2.5-1.5B, deferring low-confidence alarms to 3B
         ``"qwen-council"``     — ensemble of Qwen2.5 0.5B/1.5B/3B
         ``"qwen-reranker"``    — Qwen3-Reranker-0.6B pointwise option scoring
         ``"nli"``              — ModernBERT-large zero-shot NLI classifier
@@ -78,6 +79,16 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
 
         be = QwenDecisionBackend(calibrate=provider == "qwen-calibrated")
         return _wrap_fewshot(be) if provider == "qwen-fewshot" else be
+    if provider == "qwen-cascade":
+        import os
+
+        from .qwen_backend import CascadeBackend, QwenDecisionBackend
+
+        return CascadeBackend(
+            QwenDecisionBackend(model=os.environ.get("QWEN_CASCADE_SMALL", "Qwen/Qwen2.5-1.5B-Instruct")),
+            QwenDecisionBackend(model=os.environ.get("QWEN_CASCADE_BIG", "Qwen/Qwen2.5-3B-Instruct")),
+            tau=float(os.environ.get("QWEN_CASCADE_TAU", "0.6")),
+        )
     if provider == "qwen-council":
         from .qwen_backend import CouncilBackend, QwenDecisionBackend
 
@@ -105,5 +116,5 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         f"unknown decision provider {provider!r}; "
         f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
         f"strands, strands-fewshot, strands-stateful, kev, qwen, qwen-fewshot, "
-        f"qwen-calibrated, qwen-council, qwen-reranker, nli, hf:<model-id>"
+        f"qwen-calibrated, qwen-cascade, qwen-council, qwen-reranker, nli, hf:<model-id>"
     )

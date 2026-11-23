@@ -224,3 +224,51 @@ async def test_mixed_alarm_batch_rejected():
     other = other.model_copy(update={"context": {"benchmark_state": "different"}})
     with pytest.raises(ValueError):
         await QwenDecisionBackend(scorer=StubScorer()).decide_batch([_mc(), other])
+
+
+class CountingBackend(QwenDecisionBackend):
+    """Wraps a stub scorer and counts batches (to check lazy big-model use)."""
+
+    def __init__(self, prefs):
+        super().__init__(scorer=StubScorer(prefs=prefs), n_permutations=4)
+        self.batches = 0
+
+    async def decide_batch(self, requests):
+        self.batches += 1
+        return await super().decide_batch(requests)
+
+
+@pytest.mark.anyio
+async def test_cascade_keeps_confident_small_answer():
+    from jev.qwen_backend import CascadeBackend
+
+    small = CountingBackend({"keep_watching": 5.0})
+    big = CountingBackend({"alert_human": 5.0})
+    cas = CascadeBackend(small, big, tau=0.6)
+    res = await cas.decide_batch([_mc(), _yn()])
+    assert res[0].chosen == "keep_watching"
+    assert big.batches == 0 and cas.last_deferred is False
+
+
+@pytest.mark.anyio
+async def test_cascade_defers_unsure_alarm_to_big_model():
+    from jev.qwen_backend import CascadeBackend
+
+    small = CountingBackend({})  # uniform -> action confidence 0.25
+    big = CountingBackend({"alert_human": 5.0, "yes": 3.0})
+    cas = CascadeBackend(small, big, tau=0.6)
+    res = await cas.decide_batch([_mc(), _yn()])
+    assert [r.chosen for r in res] == ["alert_human", "yes"]
+    assert big.batches == 1 and cas.last_deferred is True
+    assert "cascade[" in cas.provider_name
+
+
+def test_factory_registers_qwen_cascade(monkeypatch):
+    from jev.qwen_backend import CascadeBackend
+
+    monkeypatch.setenv("QWEN_CASCADE_TAU", "0.5")
+    cas = make_decision_backend("qwen-cascade")
+    assert isinstance(cas, CascadeBackend)
+    assert cas.tau == 0.5
+    assert cas.small.model_name == "Qwen/Qwen2.5-1.5B-Instruct"
+    assert cas.big.model_name == "Qwen/Qwen2.5-3B-Instruct"
