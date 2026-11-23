@@ -83,6 +83,31 @@ For every alarm, the Watcher answers 6 structured questions. Each answer comes w
 | 5 | **Covered by work order?** | Yes/No | Is there already an open WO addressing this equipment? Avoids duplicate dispatches |
 | 6 | **Same root cause?** | Yes/No | Does this share a root cause with another active alarm? Prevents treating symptoms as separate problems |
 
+### Question options per alarm
+
+Five of the six questions use the same options for every alarm. The exception is **failure mode (Q2)**, whose options depend on the equipment type:
+
+| Question | Options | Same for all? |
+|----------|---------|---------------|
+| Q1: Action | `ignore`, `keep_watching`, `wake_investigator`, `alert_human` | Yes |
+| Q2: Failure mode | Equipment-specific (see below) | **No** |
+| Q3: Failure code | FC001 through FC010 (10 standardized codes) | Yes |
+| Q4: Urgency | 1 (routine) to 5 (safety-critical) | Yes |
+| Q5: Covered by WO | Yes / No | Yes |
+| Q6: Same root cause | Yes / No | Yes |
+
+**Failure mode options by equipment type:**
+
+| Equipment type | Alarms | Failure mode options |
+|---------------|--------|---------------------|
+| Chiller | ALR-CH6-001 to 004 | condenser water-side fouling, refrigerant leak, compressor motor failure, low refrigerant charge, tube scaling, oil contamination |
+| Pump | ALR-P3-001, P3-002 | seal leakage, impeller wear, bearing failure, cavitation, shaft misalignment |
+| Hydraulic pump | ALR-MP1-001, MP1-002 | internal leakage, contamination, cavitation, seal degradation, relief valve failure |
+
+This gives **6 questions x 8 alarms = 48 total questions** in the eval. Each question produces a probability distribution over its options, and the weighted score compares the top prediction against ground truth.
+
+**Data note:** ALR-MP1-001's ground truth failure mode is "impeller wear", but the hydraulic pump option list does not include it (it lists internal leakage, contamination, cavitation, seal degradation, relief valve failure). Every backend scores 0 on Q2 for this alarm -- it is an impossible question as currently set up and should be fixed in a future eval revision.
+
 ### Real example: ALR-CH6-001
 
 A real alarm from the eval set — condenser water flow on Chiller 6 drops below threshold:
