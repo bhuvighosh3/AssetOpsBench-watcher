@@ -29,6 +29,8 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"qwen-fewshot"``     — qwen with retrieved examples
         ``"qwen-calibrated"``  — qwen with contextual calibration
         ``"qwen-council"``     — ensemble of Qwen2.5 0.5B/1.5B/3B
+        ``"qwen-reranker"``    — Qwen3-Reranker-0.6B pointwise option scoring
+        ``"nli"``              — ModernBERT-large zero-shot NLI classifier
         ``"hf:<model-id>"``    — same backend, arbitrary HF model
     """
     if provider == "jev":
@@ -87,6 +89,14 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
                 "Qwen/Qwen2.5-3B-Instruct",
             )
         ])
+    if provider == "qwen-reranker":
+        from .qwen_backend import RerankerDecisionBackend
+
+        return RerankerDecisionBackend()
+    if provider == "nli":
+        from .nli_backend import NLIDecisionBackend
+
+        return NLIDecisionBackend()
     if provider.startswith("hf:"):
         from .qwen_backend import QwenDecisionBackend
 
@@ -95,5 +105,5 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         f"unknown decision provider {provider!r}; "
         f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
         f"strands, strands-fewshot, strands-stateful, kev, qwen, qwen-fewshot, "
-        f"qwen-calibrated, qwen-council, hf:<model-id>"
+        f"qwen-calibrated, qwen-council, qwen-reranker, nli, hf:<model-id>"
     )
