@@ -314,6 +314,8 @@ All backends evaluated on the same 8 real triage alarms from 3 equipment types (
 
 | Backend | Type | Avg Score | Action Accuracy | Cost | Latency |
 |---------|------|-----------|-----------------|------|---------|
+| **Team council: Strands + Jev + Kev** | Post-hoc ensemble of saved probabilities | **0.906** | **8/8 (100%)** | ~$0.002 | sum of members |
+| **Team council: Jev + Qwen 3B** | Post-hoc ensemble, no Strands | **0.902** | **8/8 (100%)** | ~$0.002 | sum of members |
 | `strands-fewshot` | 2B open model + examples | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
 | `strands-fewshot-only` | 2B open model, examples only | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
 | `strands` (zero-shot) | 2B open model + rules | **0.766** | 7/8 (87.5%) | $0 | ~100ms GPU |
@@ -327,6 +329,8 @@ All backends evaluated on the same 8 real triage alarms from 3 equipment types (
 | `qwen-reranker` few-shot-only | Qwen3-Reranker-0.6B cross-encoder | **0.638** | 5/8 (62.5%) | $0 | ~1.5–3.7s MPS |
 | `laya` | Fine-tuned 421M encoder | **0.505** | 4/8 (50.0%) | $0 | ~550ms CPU |
 | `nli` zero-shot | ModernBERT-large NLI, 396M | **0.442** | 2/8 (25.0%) | $0 | ~27s CPU |
+
+**Cross-team council:** averages the team's saved per-question probabilities (equal weights, no extra inference). On the 8 alarms, the 7 pre-registered combinations score 0.887–0.906 with 8/8 actions each, against 0.858 for Strands few-shot alone; a leave-one-out-selected council scores 0.883. Pros: no new models, no training, and it reuses every backend. Cons: inference costs add up across members, the paired differences are not significant at n = 8 (p = 0.13–0.50), and it needs all members to see the same alarm. See [results/team_council.md](results/team_council.md) (`PYTHONPATH=src python src/evaluation/team_council.py`).
 
 **Significance:** all backends share the same 8 alarms, so 95% CIs are wide (about ±0.12). None of the top-5 rankings are statistically significant; Strands few-shot vs Jev gives p = 0.50. Permutation debiasing is significant when pooled (+0.056, p = 0.016). See [results/significance.md](results/significance.md).
 
