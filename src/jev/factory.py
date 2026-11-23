@@ -25,6 +25,11 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"strands-fewshot"``  — Strands Decider with retrieved examples
         ``"strands-stateful"`` — Strands Decider with persistent decision memory
         ``"kev"``              — Kev (self-hosted, open source)
+        ``"qwen"``             — any HF instruct LLM (default Qwen2.5-1.5B) scored via option log-probs
+        ``"qwen-fewshot"``     — qwen with retrieved examples
+        ``"qwen-calibrated"``  — qwen with contextual calibration
+        ``"qwen-council"``     — ensemble of Qwen2.5 0.5B/1.5B/3B
+        ``"hf:<model-id>"``    — same backend, arbitrary HF model
     """
     if provider == "jev":
         from .client import JevClient
@@ -66,8 +71,29 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from .kev_backend import KevDecisionBackend
 
         return KevDecisionBackend()
+    if provider in ("qwen", "qwen-fewshot", "qwen-calibrated"):
+        from .qwen_backend import QwenDecisionBackend
+
+        be = QwenDecisionBackend(calibrate=provider == "qwen-calibrated")
+        return _wrap_fewshot(be) if provider == "qwen-fewshot" else be
+    if provider == "qwen-council":
+        from .qwen_backend import CouncilBackend, QwenDecisionBackend
+
+        return CouncilBackend([
+            QwenDecisionBackend(model=m)
+            for m in (
+                "Qwen/Qwen2.5-0.5B-Instruct",
+                "Qwen/Qwen2.5-1.5B-Instruct",
+                "Qwen/Qwen2.5-3B-Instruct",
+            )
+        ])
+    if provider.startswith("hf:"):
+        from .qwen_backend import QwenDecisionBackend
+
+        return QwenDecisionBackend(model=provider[3:])
     raise ValueError(
         f"unknown decision provider {provider!r}; "
         f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
-        f"strands, strands-fewshot, strands-stateful, kev"
+        f"strands, strands-fewshot, strands-stateful, kev, qwen, qwen-fewshot, "
+        f"qwen-calibrated, qwen-council, hf:<model-id>"
     )
