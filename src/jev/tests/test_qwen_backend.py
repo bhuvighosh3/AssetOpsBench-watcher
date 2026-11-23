@@ -176,6 +176,37 @@ def test_factory_registers_qwen_providers(monkeypatch):
     assert isinstance(council, CouncilBackend) and len(council.members) == 3
 
 
+class RerankStub:
+    """Scores each (query, document) pair by the label inside <Document>."""
+
+    def __init__(self, prefs):
+        self.prefs = prefs
+        self.calls = 0
+
+    def render(self, system, user):  # pragma: no cover - unused
+        return user
+
+    def score(self, prefix, suffixes, candidates):
+        self.calls += 1
+        out = []
+        for s in suffixes:
+            doc = re.search(r"<Document>: ([^:<]+)", s).group(1).strip().lower().replace(" ", "_")
+            out.append([self.prefs.get(doc, 0.0), 0.0])
+        return out
+
+
+@pytest.mark.anyio
+async def test_reranker_scores_each_option_independently():
+    from jev.qwen_backend import RerankerDecisionBackend
+
+    stub = RerankStub({"alert_human": 2.0, "yes": 1.0, "4": 1.5})
+    be = RerankerDecisionBackend(scorer=stub)
+    res = await be.decide_batch([_mc(), _yn(), _rating()])
+    assert [r.chosen for r in res] == ["alert_human", "yes", "4"]
+    assert stub.calls == 1
+    assert be.provider_name == "reranker[Qwen3-Reranker-0.6B]"
+
+
 def test_null_state_keeps_rules_and_examples():
     from jev.qwen_backend import NULL_STATE, null_state
 

@@ -540,3 +540,78 @@ def combine_results(
             )
         )
     return out
+
+
+# ---------------------------------------------------------------------------
+# Pointwise cross-encoder variant (Qwen3-Reranker): no option-position bias.
+# ---------------------------------------------------------------------------
+
+_RERANK_SYSTEM = (
+    "<|im_start|>system\nJudge whether the Document meets the requirements based on "
+    "the Query and the Instruct provided. Note that the answer can only be \"yes\" or "
+    "\"no\".<|im_end|>\n<|im_start|>user\n"
+)
+_RERANK_TAIL = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+_RERANK_INSTRUCT = (
+    "Given an industrial alarm and a triage question, judge whether the Document is "
+    "the correct answer to the question for this alarm"
+)
+
+
+class RerankerDecisionBackend(QwenDecisionBackend):
+    """Typed decisions from a cross-encoder reranker (default Qwen3-Reranker-0.6B).
+
+    Every option is scored *independently* as a (query, document) pair:
+    ``score = log P(yes) - log P(no)``; a softmax across options gives the
+    distribution.  Because options never appear side by side there is no
+    letter / position bias to correct.  The alarm state is the shared
+    prefix, so all 6 questions x all options run in one cached batch.
+    """
+
+    def __init__(self, model: str | None = None, **kw: Any) -> None:
+        # Pointwise scoring has no option order to permute; calibration is
+        # not implemented for the reranker, so both are pinned off.
+        kw["n_permutations"] = 1
+        kw["calibrate"] = False
+        super().__init__(model=model or "Qwen/Qwen3-Reranker-0.6B", **kw)
+
+    async def decide_batch(
+        self, requests: list[DecisionRequest]
+    ) -> list[DecisionResult]:
+        if not requests:
+            return []
+        scorer = self.scorer
+        state = self._build_state(requests[0])
+        prefix = _RERANK_SYSTEM + f"<Instruct>: {_RERANK_INSTRUCT}\n<Query>: ALARM STATE:\n{state}\n"
+        suffixes, owners = [], []
+        for ri, req in enumerate(requests):
+            for label, desc in self._options(req):
+                doc = label.replace("_", " ")
+                if req.question_type == "yes_no":
+                    doc = "Yes" if label == "yes" else "No"
+                elif desc and desc.lower() != label.lower():
+                    doc = f"{label}: {desc}"
+                suffixes.append(f"QUESTION: {req.question_text}\n<Document>: {doc}{_RERANK_TAIL}")
+                owners.append(ri)
+        t0 = time.perf_counter()
+        lps = scorer.score(prefix, suffixes, [["yes", "no"]] * len(suffixes))
+        latency_ms = (time.perf_counter() - t0) * 1000
+        per_req: list[list[float]] = [[] for _ in requests]
+        for ri, (lp_yes, lp_no) in zip(owners, lps):
+            per_req[ri].append(lp_yes - lp_no)
+        results = []
+        for ri, req in enumerate(requests):
+            labels = [lab for lab, _ in self._options(req)]
+            probs = _normalise(per_req[ri])
+            dist = {lab: round(p, 4) for lab, p in zip(labels, probs)}
+            if req.question_type == "yes_no":
+                chosen = "yes" if probs[0] >= self.yes_threshold else "no"
+            else:
+                chosen = labels[max(range(len(probs)), key=probs.__getitem__)]
+            results.append(DecisionResult(question_id=req.question_id, chosen=chosen,
+                                          probabilities=dist, latency_ms=latency_ms / len(requests)))
+        return results
+
+    @property
+    def provider_name(self) -> str:
+        return f"reranker[{self.model_name.split('/')[-1]}]"
