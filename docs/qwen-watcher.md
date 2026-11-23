@@ -182,7 +182,7 @@ Latencies were measured on a 16 GB M-series Mac with ~19 GB of swap in use by ot
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.5)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.6)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 
-The **1.5B→3B cascade at τ=0.6 is the best open-LLM configuration (0.792)**, and it keeps that score under leave-one-out threshold selection (see *Statistical significance*). It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right.
+The **1.5B→3B cascade at τ=0.6 scores 0.792**, the highest of the Qwen configurations here, and keeps that score under leave-one-out threshold selection (see *Statistical significance*). Pros: the 3B model runs only on uncertain alarms. Cons: deferred alarms pay for both models, and the gain over 3B alone (0.752) is within the noise at n = 8. It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right.
 
 ### Ablations: permutation debiasing and contextual calibration
 
@@ -228,7 +228,7 @@ The **1.5B→3B cascade at τ=0.6 is the best open-LLM configuration (0.792)**, 
 
 - **No ranking among the top backends is significant.** Strands few-shot vs Jev: +0.067, p = 0.50. Cascade vs Jev: +0.002, p = 1.0. Jev vs Qwen 3B: +0.039, p = 0.72. None of the strands-vs-others comparisons survive Holm correction.
 - **Debiasing is the one effect that holds up.** No single debias-vs-no-debias pair is significant on its own. Pooled over all 6 ablation pairs, though, it adds **+0.056 (95% CI [0.028, 0.090], p = 0.016**, grouped by alarm).
-- **The headline cascade survives honest selection.** LOO selection of τ (and even of pair + variant + τ together) still gives 0.792. Every fold picks the same τ.
+- **The 1.5B→3B cascade score holds under leave-one-out selection.** LOO selection of τ (and even of pair + variant + τ together) still gives 0.792. Every fold picks the same τ.
 - **Council selection does not survive.** The best council (0.758) drops to **0.667** under LOO, so it should be treated as in-sample.
 - **Resolution limit:** with 8 alarms the smallest attainable p is 0.0078, and gaps of about 0.15 are the threshold zone. Even 8/8 actions has an exact 95% CI of [0.63, 1.00]. A larger alarm set is the most valuable next step.
 

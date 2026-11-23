@@ -270,7 +270,7 @@ of 0.5. Per-question latency represents amortized batch latency.
 |---|---|
 | `qwen` | Any HF instruct LLM (default Qwen2.5-1.5B) scored via option-letter log-probs + permutation debiasing |
 | `qwen-fewshot` / `qwen-calibrated` | Retrieved examples / contextual calibration (Zhao et al., 2021) |
-| `qwen-cascade` | Qwen2.5-1.5B answers; alarms with action confidence < 0.6 are re-scored by Qwen2.5-3B (best open-LLM config, 0.792). Override with `QWEN_CASCADE_SMALL` / `QWEN_CASCADE_BIG` / `QWEN_CASCADE_TAU` |
+| `qwen-cascade` | Qwen2.5-1.5B answers; alarms with action confidence < 0.6 are re-scored by Qwen2.5-3B (0.792 on the 8 alarms). Override with `QWEN_CASCADE_SMALL` / `QWEN_CASCADE_BIG` / `QWEN_CASCADE_TAU` |
 | `qwen-council` | Ensemble of Qwen2.5 0.5B + 1.5B + 3B (averaged distributions) |
 | `qwen-reranker` | Qwen3-Reranker-0.6B cross-encoder, pointwise option scoring (no position bias) |
 | `nli` | ModernBERT-large-zeroshot-v2.0 entailment classifier (396M, CPU) |
