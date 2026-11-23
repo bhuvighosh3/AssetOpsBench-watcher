@@ -27,6 +27,25 @@ The Strands and Kev backends show that a small open model can triage alarms well
 
 ---
 
+## Open-source models and licenses
+
+Every model is open-weight and ungated on Hugging Face: no API key, no vendor lock-in, $0 per alarm, and it runs locally on CUDA, MPS or CPU. Licenses were checked on Hugging Face on 2026-11-22.
+
+| Model | Params | License | Role |
+|---|---|---|---|
+| Qwen/Qwen2.5-0.5B-Instruct | 0.5B | Apache-2.0 | `qwen`, council |
+| Qwen/Qwen2.5-1.5B-Instruct | 1.5B | Apache-2.0 | `qwen` default, cascade |
+| Qwen/Qwen2.5-3B-Instruct | 3.1B | Qwen Research (non-commercial) | `qwen`, cascade |
+| Qwen/Qwen3-Reranker-0.6B | 0.6B | Apache-2.0 | `qwen-reranker` |
+| MoritzLaurer/ModernBERT-large-zeroshot-v2.0 | 0.4B | Apache-2.0 | `nli` |
+| Qwen/Qwen3-4B-Instruct-2507 | 4.0B | Apache-2.0 | `hf:` (not yet evaluated) |
+| ibm-granite/granite-4.0-micro | 3.4B | Apache-2.0 | `hf:` (not yet evaluated) |
+| microsoft/Phi-4-mini-instruct | 3.8B | MIT | `hf:` (not yet evaluated) |
+
+The best cascade uses Qwen2.5-3B, which is research-only. For a fully permissive stack, swap it for Qwen3-4B-Instruct-2507 or Granite-4.0-micro with `hf:<model-id>`; no code changes are needed.
+
+---
+
 ## How It Works
 
 ```mermaid
