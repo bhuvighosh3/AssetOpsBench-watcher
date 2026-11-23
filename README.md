@@ -320,8 +320,10 @@ All backends evaluated on the same 8 real triage alarms from 3 equipment types (
 | `qwen` cascade 1.5B→3B (τ=0.6), few-shot | Off-the-shelf LLMs, log-prob scoring | **0.792** | 6/8 (75%) | $0 | ~20s MPS* |
 | `qwen` Qwen2.5-3B, few-shot | Off-the-shelf 3B instruct LLM | **0.752** | 6/8 (75%) | $0 | ~8–47s MPS* |
 | `kev` few-shot-only | 0.8B open decision model | **0.748** | 6/8 (75%) | $0 | ~1.1s |
+| `qwen` council 0.5B+3B+reranker, zero-shot | Cross-method ensemble | **0.727** | **7/8 (87.5%)** | $0 | ~11s MPS |
 | `qwen` Qwen2.5-1.5B, few-shot-only | Off-the-shelf 1.5B instruct LLM | **0.708** | 5/8 (62.5%) | $0 | ~4s MPS |
 | `qwen` Qwen2.5-0.5B, few-shot-only | Off-the-shelf 0.5B instruct LLM | **0.647** | 4/8 (50.0%) | $0 | ~1.3s MPS |
+| `qwen-reranker` few-shot-only | Qwen3-Reranker-0.6B cross-encoder | **0.638** | 5/8 (62.5%) | $0 | ~1.5–3.7s MPS |
 | `laya` | Fine-tuned 421M encoder | **0.505** | 4/8 (50.0%) | $0 | ~550ms CPU |
 | `nli` zero-shot | ModernBERT-large NLI, 396M | **0.442** | 2/8 (25.0%) | $0 | ~27s CPU |
 | `jev` | Closed API | -- | -- | ~$0.002 | ~300ms |

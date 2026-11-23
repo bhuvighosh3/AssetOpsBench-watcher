@@ -135,10 +135,18 @@ Same 8 real triage alarms, ground truths, prompts and scoring weights as the Str
 | `council(Qwen2.5-0.5B+Qwen2.5-3B)` | v2-fewshot | **0.758** | 6/8 | 0.179 | 48.96s |
 | `council(Qwen2.5-1.5B+Qwen2.5-3B)` | v2-fewshot | **0.753** | 6/8 | 0.091 | 52.21s |
 | `Qwen2.5-3B-Instruct` (3.086B) | v2-fewshot | **0.752** | 6/8 | 0.106 | 47.31s |
+| `council(Qwen2.5-0.5B+Qwen2.5-3B+Qwen3-Reranker-0.6B)` | v2-zeroshot | **0.727** | 7/8 | 0.142 | 11.10s |
 | `council(Qwen2.5-0.5B+Qwen2.5-1.5B+Qwen2.5-3B)` | v2-fewshot | **0.725** | 6/8 | 0.184 | 53.85s |
 | `Qwen2.5-1.5B-Instruct` (1.544B) | v2-fewshot-only | **0.708** | 5/8 | 0.250 | 3.95s |
 | `council(Qwen2.5-0.5B+Qwen2.5-1.5B)` | v2-fewshot-only | **0.681** | 4/8 | 0.147 | 5.27s |
+| `council(Qwen2.5-0.5B+Qwen2.5-1.5B+Qwen2.5-3B+Qwen3-Reranker-0.6B)` | v2-zeroshot | **0.652** | 5/8 | 0.107 | 15.42s |
+| `council(Qwen2.5-1.5B+Qwen3-Reranker-0.6B)` | v2-fewshot-only | **0.650** | 6/8 | 0.205 | 7.65s |
 | `Qwen2.5-0.5B-Instruct` (0.494B) | v2-fewshot-only | **0.647** | 4/8 | 0.177 | 1.31s |
+| `council(Qwen2.5-0.5B+Qwen3-Reranker-0.6B)` | v2-fewshot-only | **0.647** | 5/8 | 0.060 | 5.00s |
+| `council(Qwen2.5-1.5B+Qwen2.5-3B+Qwen3-Reranker-0.6B)` | v2-zeroshot | **0.639** | 4/8 | 0.065 | 13.90s |
+| `Qwen3-Reranker-0.6B` (0.596B) | v2-fewshot-only | **0.637** | 5/8 | 0.272 | 3.69s |
+| `council(Qwen2.5-3B+Qwen3-Reranker-0.6B)` | v2-zeroshot | **0.628** | 4/8 | 0.088 | 9.58s |
+| `council(Qwen2.5-0.5B+Qwen2.5-1.5B+Qwen3-Reranker-0.6B)` | v2-fewshot-only | **0.623** | 5/8 | 0.116 | 8.96s |
 | `ModernBERT-large-zeroshot-v2.0` (0.396B) | v2-zeroshot | **0.442** | 2/8 | 0.125 | 26.55s |
 
 Latencies were measured on a 16 GB M-series Mac with ~19 GB of swap in use by other workloads, so the 3B few-shot runs are swap-bound (3B zero-shot: 7.8 s/alarm). Treat them as upper bounds.
