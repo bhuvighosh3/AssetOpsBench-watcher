@@ -264,6 +264,35 @@ the response legend. Yes/no decisions use a probability threshold
 of 0.5. Per-question latency represents amortized batch latency.
 
 
+### Qwen / Open-LLM Decision Backend: any instruct LLM as a typed decision model
+
+| Provider | Description |
+|---|---|
+| `qwen` | Any HF instruct LLM (default Qwen2.5-1.5B) scored via option-letter log-probs + permutation debiasing |
+| `qwen-fewshot` / `qwen-calibrated` | Retrieved examples / contextual calibration (Zhao et al., 2021) |
+| `qwen-council` | Ensemble of Qwen2.5 0.5B + 1.5B + 3B (averaged distributions) |
+| `qwen-reranker` | Qwen3-Reranker-0.6B cross-encoder, pointwise option scoring (no position bias) |
+| `nli` | ModernBERT-large-zeroshot-v2.0 entailment classifier (396M, CPU) |
+| `hf:<model-id>` | Same backend, any HF causal LM (Qwen3-4B-Instruct-2507, Granite-4.0-micro, Phi-4-mini, ...) |
+
+No checkpoint training and no text generation are needed. The backend reads the next-token log-probabilities of the option letters, rating digits or Yes/No and normalises them over the valid options. Every question gets a full probability distribution, there are zero parse failures, and the escalation gate gets the confidence it needs.
+
+- **Shared-prefix KV cache:** the alarm state (about 1.7k tokens) is encoded once, and all 6 questions × K permutations run as one batch over the cached prefix. Measured **6.3× faster** than naive per-question scoring (11.5 s → 1.8 s per alarm, Qwen2.5-0.5B on Apple MPS), with identical decisions. The batch size adapts to a KV-memory budget, which matters on 16 GB unified-memory Macs.
+- **Permutation debiasing:** small LLMs pick "A" far too often. Options are shown in 4 cyclic orders and averaged back in label space. On 1.5B this lifts zero-shot from 0.584 to **0.653** and few-shot-only from 0.652 to **0.708**. On 0.5B few-shot-only it goes from 0.497 to **0.647**, and calibration error (ECE) drops from 0.29 to 0.18.
+- **Council and cascade:** probabilities from several models are averaged, or a small model answers first and defers low-confidence alarms to a bigger one.
+
+```bash
+pip install torch transformers accelerate
+python src/evaluation/qwen_eval.py --models Qwen/Qwen2.5-1.5B-Instruct Qwen/Qwen2.5-3B-Instruct
+python src/evaluation/qwen_analysis.py        # councils, cascades, ECE/Brier, escalation gate -> results/qwen_report.md
+python src/evaluation/qwen_bench_cache.py     # prefix-cache speedup benchmark
+uv run watcher-agent --provider qwen "Triage alarm ALR-CH6-001"
+QWEN_MODEL=Qwen/Qwen3-4B-Instruct-2507 uv run watcher-agent --provider qwen "Triage alarm ALR-CH6-001"
+```
+
+Full write-up: [docs/qwen-watcher.md](docs/qwen-watcher.md). Tests: `uv run pytest src/jev/tests/test_qwen_backend.py src/jev/tests/test_nli_backend.py` (they use stub scorers, so no torch is needed).
+
+
 ### How they compare
 
 | | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `strands` | `strands-stateful` |
@@ -288,8 +317,20 @@ All backends evaluated on the same 8 real triage alarms from 3 equipment types (
 | `strands-fewshot` | 2B open model + examples | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
 | `strands-fewshot-only` | 2B open model, examples only | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
 | `strands` (zero-shot) | 2B open model + rules | **0.766** | 7/8 (87.5%) | $0 | ~100ms GPU |
+| `qwen` cascade 1.5B→3B (τ=0.6), few-shot | Off-the-shelf LLMs, log-prob scoring | **0.792** | 6/8 (75%) | $0 | ~20s MPS* |
+| `jev` (zero-shot) | Closed API | **0.791** | 6/8 (75%) | ~$0.002 | ~100ms |
+| `qwen` Qwen2.5-3B, few-shot | Off-the-shelf 3B instruct LLM | **0.752** | 6/8 (75%) | $0 | ~8–47s MPS* |
+| `kev` few-shot-only | 0.8B open decision model | **0.748** | 6/8 (75%) | $0 | ~1.1s |
+| `qwen` council 0.5B+3B+reranker, zero-shot | Cross-method ensemble | **0.727** | **7/8 (87.5%)** | $0 | ~11s MPS |
+| `qwen` Qwen2.5-1.5B, few-shot-only | Off-the-shelf 1.5B instruct LLM | **0.708** | 5/8 (62.5%) | $0 | ~4s MPS |
+| `qwen` Qwen2.5-0.5B, few-shot-only | Off-the-shelf 0.5B instruct LLM | **0.647** | 4/8 (50.0%) | $0 | ~1.3s MPS |
+| `qwen-reranker` few-shot-only | Qwen3-Reranker-0.6B cross-encoder | **0.638** | 5/8 (62.5%) | $0 | ~1.5–3.7s MPS |
 | `laya` | Fine-tuned 421M encoder | **0.505** | 4/8 (50.0%) | $0 | ~550ms CPU |
-| `jev` | Closed API | -- | -- | ~$0.002 | ~300ms |
+| `nli` zero-shot | ModernBERT-large NLI, 396M | **0.442** | 2/8 (25.0%) | $0 | ~27s CPU |
+
+**Significance:** all backends share the same 8 alarms, so 95% CIs are wide (about ±0.12). None of the top-5 rankings are statistically significant; Strands few-shot vs Jev gives p = 0.50. Permutation debiasing is significant when pooled (+0.056, p = 0.016). See [results/significance.md](results/significance.md).
+
+\* Measured on a 16 GB M-series Mac under heavy memory pressure (swap). 3B zero-shot ran at 7.8 s/alarm; the few-shot run was swap-bound. Details: [results/qwen_report.md](results/qwen_report.md).
 
 ### Per-Alarm Action Predictions
 
