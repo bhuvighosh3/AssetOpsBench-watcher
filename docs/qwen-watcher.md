@@ -162,7 +162,7 @@ Latencies were measured on a 16 GB M-series Mac with ~19 GB of swap in use by ot
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.5)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.6)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 
-The **1.5B→3B cascade at τ=0.6 is the best open-LLM configuration (0.792)**. It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right.
+The **1.5B→3B cascade at τ=0.6 is the best open-LLM configuration (0.792)**, and it keeps that score under leave-one-out threshold selection (see *Statistical significance*). It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right.
 
 ### Ablations: permutation debiasing and contextual calibration
 
@@ -193,6 +193,24 @@ The **1.5B→3B cascade at τ=0.6 is the best open-LLM configuration (0.792)**. 
 | Model | Device | Variants/alarm | Prefix tokens | Naive | Prefix cache + batch | Speedup | Argmax agreement |
 |---|---|---|---|---|---|---|---|
 | `Qwen2.5-0.5B-Instruct` | mps | 17 | 1669 | 11.516s | 1.818s | **6.33×** | 100% |
+
+## Statistical significance (n = 8)
+
+`src/evaluation/significance.py` (stdlib only, under 1 s) puts every backend's numbers in context. It reports 95% bootstrap CIs over the 8 alarms and exact paired sign-flip tests. It also re-selects the cascade threshold and council with leave-one-alarm-out (LOO), so they are no longer tuned on the test alarms. Full tables are in [`results/significance.md`](../results/significance.md).
+
+| Backend | Mean score | 95% CI |
+|---|---|---|
+| strands few-shot | 0.858 | [0.761, 0.947] |
+| qwen cascade 1.5B→3B (τ=0.6), few-shot | 0.792 | [0.666, 0.911] |
+| jev zero-shot | 0.791 | [0.645, 0.930] |
+| qwen Qwen2.5-3B, few-shot | 0.752 | [0.631, 0.870] |
+| kev few-shot-only | 0.748 | [0.528, 0.906] |
+
+- **No ranking among the top backends is significant.** Strands few-shot vs Jev: +0.067, p = 0.50. Cascade vs Jev: +0.002, p = 1.0. Jev vs Qwen 3B: +0.039, p = 0.72. None of the strands-vs-others comparisons survive Holm correction.
+- **Debiasing is the one effect that holds up.** No single debias-vs-no-debias pair is significant on its own. Pooled over all 6 ablation pairs, though, it adds **+0.056 (95% CI [0.028, 0.090], p = 0.016**, grouped by alarm).
+- **The headline cascade survives honest selection.** LOO selection of τ (and even of pair + variant + τ together) still gives 0.792. Every fold picks the same τ.
+- **Council selection does not survive.** The best council (0.758) drops to **0.667** under LOO, so it should be treated as in-sample.
+- **Resolution limit:** with 8 alarms the smallest attainable p is 0.0078, and gaps of about 0.15 are the threshold zone. Even 8/8 actions has an exact 95% CI of [0.63, 1.00]. A larger alarm set is the most valuable next step.
 
 ## Limitations
 

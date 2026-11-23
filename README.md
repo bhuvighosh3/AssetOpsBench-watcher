@@ -328,6 +328,8 @@ All backends evaluated on the same 8 real triage alarms from 3 equipment types (
 | `laya` | Fine-tuned 421M encoder | **0.505** | 4/8 (50.0%) | $0 | ~550ms CPU |
 | `nli` zero-shot | ModernBERT-large NLI, 396M | **0.442** | 2/8 (25.0%) | $0 | ~27s CPU |
 
+**Significance:** all backends share the same 8 alarms, so 95% CIs are wide (about ±0.12). None of the top-5 rankings are statistically significant; Strands few-shot vs Jev gives p = 0.50. Permutation debiasing is significant when pooled (+0.056, p = 0.016). See [results/significance.md](results/significance.md).
+
 \* Measured on a 16 GB M-series Mac under heavy memory pressure (swap). 3B zero-shot ran at 7.8 s/alarm; the few-shot run was swap-bound. Details: [results/qwen_report.md](results/qwen_report.md).
 
 ### Per-Alarm Action Predictions
