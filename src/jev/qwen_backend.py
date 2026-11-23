@@ -510,6 +510,73 @@ class CouncilBackend(DecisionBackend):
             await m.close()
 
 
+class CascadeBackend(DecisionBackend):
+    """Small model first; defer the whole alarm to a bigger model when unsure.
+
+    The small backend answers every question.  If its confidence on the
+    *action* question (max probability) is below ``tau``, the alarm is
+    re-scored by the big backend and its answers are returned instead.  The
+    big model is only loaded and run for alarms that need it.
+
+    On the 8-alarm benchmark, Qwen2.5-1.5B -> Qwen2.5-3B at tau=0.6
+    (few-shot) scores 0.792 vs 0.752 for 3B alone, and keeps that score when
+    tau is chosen by leave-one-alarm-out (see results/significance.md).
+    """
+
+    def __init__(
+        self,
+        small: DecisionBackend,
+        big: DecisionBackend,
+        tau: float = 0.6,
+        action_question: str = "action",
+    ) -> None:
+        self.small = small
+        self.big = big
+        self.tau = tau
+        self.action_question = action_question
+        self.last_deferred = False
+
+    def _action_confidence(
+        self, requests: list[DecisionRequest], results: list[DecisionResult]
+    ) -> float | None:
+        for req, res in zip(requests, results):
+            qid = req.question_id
+            if qid == self.action_question or qid.endswith("_" + self.action_question):
+                return max(res.probabilities.values()) if res.probabilities else 0.0
+        return None
+
+    async def decide(self, request: DecisionRequest) -> DecisionResult:
+        return (await self.decide_batch([request]))[0]
+
+    async def decide_batch(
+        self, requests: list[DecisionRequest]
+    ) -> list[DecisionResult]:
+        small_res = await self.small.decide_batch(requests)
+        conf = self._action_confidence(requests, small_res)
+        # No action question in the batch: fall back to the least confident answer.
+        if conf is None:
+            conf = min(
+                (max(r.probabilities.values()) for r in small_res if r.probabilities),
+                default=1.0,
+            )
+        self.last_deferred = conf < self.tau
+        if not self.last_deferred:
+            return small_res
+        big_res = await self.big.decide_batch(requests)
+        small_ms = sum(r.latency_ms for r in small_res) / max(len(small_res), 1)
+        return [
+            r.model_copy(update={"latency_ms": r.latency_ms + small_ms}) for r in big_res
+        ]
+
+    @property
+    def provider_name(self) -> str:
+        return f"cascade[{self.small.provider_name}->{self.big.provider_name},tau={self.tau}]"
+
+    async def close(self) -> None:
+        await self.small.close()
+        await self.big.close()
+
+
 def combine_results(
     requests: list[DecisionRequest],
     member_results: list[list[DecisionResult]],

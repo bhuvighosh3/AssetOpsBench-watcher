@@ -7,6 +7,7 @@
 | `qwen` | Any HF instruct LLM (default `Qwen/Qwen2.5-1.5B-Instruct`) scored via option-letter log-probs, 4-way permutation debiasing |
 | `qwen-fewshot` | `qwen` with retrieved training examples added to the state (same `FewShotBackend` wrapper as `strands-fewshot`) |
 | `qwen-calibrated` | `qwen` with contextual calibration against a content-free alarm state |
+| `qwen-cascade` | `CascadeBackend`: Qwen2.5-1.5B answers first; if its action confidence is below τ = 0.6, the alarm is re-scored by Qwen2.5-3B. The big model is loaded only when needed. Env: `QWEN_CASCADE_SMALL`, `QWEN_CASCADE_BIG`, `QWEN_CASCADE_TAU` |
 | `qwen-council` | Ensemble of Qwen2.5 0.5B / 1.5B / 3B, averaging their probability distributions |
 | `qwen-reranker` | `Qwen/Qwen3-Reranker-0.6B`, pointwise option scoring (no position bias) |
 | `nli` | `MoritzLaurer/ModernBERT-large-zeroshot-v2.0` zero-shot NLI: each option becomes a hypothesis scored by entailment against the alarm state (396M, CPU-friendly, 8k context) |
@@ -77,7 +78,7 @@ flowchart LR
 ## Council & Cascade
 
 - **Council** (`CouncilBackend`, `qwen-council`): a weighted average of the members' per-question distributions. Yes/No still uses the 0.5 threshold. `qwen_analysis.py` also builds every council of two or more models **post hoc** from the saved probabilities in `results/qwen_eval_results.json`, so it needs no extra inference.
-- **Cascade** (analysis only): a small model answers first. If its action confidence is below τ ∈ {0.4, 0.5, 0.6}, the alarm is re-scored by a bigger model, and latency is counted as small + big on the deferred alarms. The report records how many alarms were deferred.
+- **Cascade** (`CascadeBackend`, `qwen-cascade`, plus post hoc in the analysis): a small model answers first. If its action confidence is below τ ∈ {0.4, 0.5, 0.6}, the alarm is re-scored by a bigger model, and latency is counted as small + big on the deferred alarms. The report records how many alarms were deferred.
 
 ---
 
@@ -181,7 +182,7 @@ Latencies were measured on a 16 GB M-series Mac with ~19 GB of swap in use by ot
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.5)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.6)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 
-The **1.5B→3B cascade at τ=0.6 is the best open-LLM configuration (0.792)**, and it keeps that score under leave-one-out threshold selection (see *Statistical significance*). It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right.
+The **1.5B→3B cascade at τ=0.6 scores 0.792**, the highest of the Qwen configurations here, and keeps that score under leave-one-out threshold selection (see *Statistical significance*). Pros: the 3B model runs only on uncertain alarms. Cons: deferred alarms pay for both models, and the gain over 3B alone (0.752) is within the noise at n = 8. It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right.
 
 ### Ablations: permutation debiasing and contextual calibration
 
@@ -227,7 +228,7 @@ The **1.5B→3B cascade at τ=0.6 is the best open-LLM configuration (0.792)**, 
 
 - **No ranking among the top backends is significant.** Strands few-shot vs Jev: +0.067, p = 0.50. Cascade vs Jev: +0.002, p = 1.0. Jev vs Qwen 3B: +0.039, p = 0.72. None of the strands-vs-others comparisons survive Holm correction.
 - **Debiasing is the one effect that holds up.** No single debias-vs-no-debias pair is significant on its own. Pooled over all 6 ablation pairs, though, it adds **+0.056 (95% CI [0.028, 0.090], p = 0.016**, grouped by alarm).
-- **The headline cascade survives honest selection.** LOO selection of τ (and even of pair + variant + τ together) still gives 0.792. Every fold picks the same τ.
+- **The 1.5B→3B cascade score holds under leave-one-out selection.** LOO selection of τ (and even of pair + variant + τ together) still gives 0.792. Every fold picks the same τ.
 - **Council selection does not survive.** The best council (0.758) drops to **0.667** under LOO, so it should be treated as in-sample.
 - **Resolution limit:** with 8 alarms the smallest attainable p is 0.0078, and gaps of about 0.15 are the threshold zone. Even 8/8 actions has an exact 95% CI of [0.63, 1.00]. A larger alarm set is the most valuable next step.
 
