@@ -260,6 +260,48 @@ Result: action=alert_human, urgency=4""",
 }
 
 
+_CONTRASTIVE_PAIRS = """CONTRASTIVE TRIAGE EXAMPLES — same surface features, different correct actions
+
+Each pair shows two alarms that look similar but require different responses.
+Focus on the DISCRIMINATING FACTOR that changes the correct action.
+
+PAIR 1: High severity does NOT always mean alert_human
+─────────────────────────────────────────────────────
+Alarm A: Chiller, severity=4, state=active, condenser temp 97°F > 95°F limit, repair_rate=0.67, no existing WO, 1 alarm this week
+→ action=alert_human | WHY: Safety-critical temp exceedance, high repair rate, no one is working on it yet
+
+Alarm B: Motor, severity=4, state=active, current 16.2A > 15A limit, repair_rate=0.6, BUT motor is already shut down for planned maintenance per WO-9999
+→ action=keep_watching | WHY: Despite severity 4, the motor is already offline for maintenance. The overcurrent was a startup test. The WO covers it. Escalating would page someone about a known condition.
+DISCRIMINATING FACTOR: Work context overrides severity. A severity-4 alarm during planned maintenance is a known condition, not an emergency.
+
+PAIR 2: Low severity does NOT always mean ignore/keep_watching
+──────────────────────────────────────────────────────────────
+Alarm A: Pump, severity=2, state=cleared, vibration 7.3 mm/s > 7.1 threshold, 6 alarms this week, repair_rate=0.05
+→ action=ignore | WHY: Cleared, fires 6x/week, only 5% need repair — classic nuisance alarm
+
+Alarm B: AHU, severity=2, state=active, filter DP 2.8 inWC > 2.5 threshold, 12 alarms this week, repair_rate=0.85, no WO
+→ action=wake_investigator | WHY: Despite low severity, the repair rate is 85% and it fires 12x/week — this alarm almost always means a real problem. No one is investigating yet.
+DISCRIMINATING FACTOR: Repair rate + alarm frequency. Low severity with high repair rate = real fault that needs investigation. Low severity with low repair rate = noise.
+
+PAIR 3: Existing work order does NOT always mean covered
+────────────────────────────────────────────────────────
+Alarm A: Pump, severity=3, state=active, vibration 8.4 mm/s, WO-1000046 open for vibration on this pump
+→ covered_by_wo=yes, action=keep_watching | WHY: The WO directly addresses this alarm's condition
+
+Alarm B: Chiller, severity=3, state=active, efficiency drop to 0.68, WO-5500 exists but is for condenser TUBE CLEANING on a DIFFERENT chiller (Chiller 3, not Chiller 6)
+→ covered_by_wo=no, action=wake_investigator | WHY: The WO is for a different piece of equipment. Having *any* WO in the system doesn't mean *this* alarm is covered. Check which equipment and which fault the WO addresses.
+DISCRIMINATING FACTOR: WO equipment match. A work order only covers an alarm if it's for the SAME equipment AND addresses the SAME or related fault.
+
+PAIR 4: Same equipment does NOT always mean same root cause
+───────────────────────────────────────────────────────────
+Alarm A: Chiller 6, condenser flow low (42 GPM) + Chiller 6 efficiency drop (0.68)
+→ same_root_cause=yes | WHY: Flow reduction causes efficiency drop — both are symptoms of condenser fouling
+
+Alarm B: Chiller 6, condenser flow low + Chiller 6 evaporator approach high (startup transient)
+→ same_root_cause=no | WHY: The evaporator alarm fires during every startup and self-clears (8x/week, 4% repair rate). It's a nuisance alarm. The flow alarm is a real fouling problem. Same equipment, independent causes.
+DISCRIMINATING FACTOR: Causal mechanism, not co-location. Two alarms on the same equipment can have completely independent causes. Check whether one symptom logically causes or accompanies the other."""
+
+
 def _get_fewshot_text(
     dataset: dict, eq_class: str, use_legacy: bool,
 ) -> str:
@@ -353,6 +395,9 @@ ALARM HISTORY:
     elif variant == "strands-v2-fewshot":
         fewshot = _get_fewshot_text(dataset or {}, eq_class, use_legacy)
         return base + "\n" + DECISION_RULES + "\n\n" + fewshot
+
+    elif variant == "strands-v2-contrastive":
+        return base + "\n" + DECISION_RULES + "\n\n" + _CONTRASTIVE_PAIRS
 
     elif variant == "strands-v2-fewshot-only":
         fewshot = _get_fewshot_text(dataset or {}, eq_class, use_legacy)

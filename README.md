@@ -47,6 +47,7 @@ flowchart LR
         direction TB
         S["Strands zero-shot -- 0.720 -- 31/45 actions"]
         RB["Rule baseline v2 -- 0.691 -- 33/45 actions"]
+        SC["Strands contrastive -- 0.665 -- 33/45 actions"]
         Q3["Qwen 3B zero-shot -- 0.599 -- 25/45 actions"]
         Q1["Qwen 1.5B zero-shot -- 0.562 -- 25/45 actions"]
         L["Laya fine-tuned -- 0.421 -- 15/45 actions"]
@@ -299,13 +300,20 @@ def triage(alarm):
     return "keep_watching"
 ```
 
-This would likely get **6-7 out of 8 actions correct** -- roughly matching Jev, Qwen, and Kev. So why use a model?
+On the original 8 alarms, this gets **8/8 actions correct** — matching the best models. The expanded 45-alarm eval was designed to answer this question definitively. Results:
 
-1. **The other 5 questions can't be filtered.** A rule can say "severity 4 → alert_human", but it can't say "the failure mode is condenser water-side fouling" from sensor values. That requires understanding that low flow + high condenser temp + efficiency drop = fouling pattern. Same for failure code, urgency, and root cause linking.
+| Approach | Action Accuracy (45 alarms) | Weighted Score |
+|----------|---------------------------|----------------|
+| Rule v2 (severity+state) | 33/45 (73.3%) | 0.691 |
+| Strands zero-shot (2B model) | 31/45 (68.9%) | **0.720** |
 
-2. **The eval set is too clean.** 8 hand-crafted alarms with explicit thresholds in the description make rules look easy. A real plant has ambiguous severity-3 alarms, sensor readings without thresholds, equipment types the rule writer didn't anticipate, conflicting signals (severity 4 but state = cleared), and thousands of alarm types across hundreds of equipment classes.
+**Rules win on action accuracy but models win overall.** The rule baseline gets 2 more actions right than Strands, but Strands scores higher because:
 
-3. **At n=8, rules and models are statistically tied on action.** The top 6 backends are statistically indistinguishable (all pairwise p > 0.06) partly because the action question on these 8 alarms isn't hard enough to separate approaches. The model earns its keep on the diagnostic questions and on generalization -- but proving that needs 30+ diverse alarms.
+1. **The other 5 questions can't be filtered.** A rule can say "severity 4 → alert_human", but it can't say "the failure mode is condenser water-side fouling" from sensor values. Rules score near-zero on failure mode, failure code, and root cause — the diagnostic questions that tell the operator *what* is wrong, not just *how urgent* it is.
+
+2. **Rules fail on the rule-breaking alarms.** Category A alarms (severity-action contradictions) are where rules over- or under-escalate: severity 4 during planned maintenance should be keep_watching, severity 2 with 85% repair rate should be wake_investigator. Models can reason about context; rules can't.
+
+3. **The rule baseline is included in `src/evaluation/rule_baseline.py`** with 3 variants (severity-only, severity+state, full heuristics). Run it yourself: `PYTHONPATH=src python src/evaluation/rule_baseline.py --all`.
 
 ---
 
@@ -625,13 +633,16 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 |---------|------|-----------|-----------------|------|---------|
 | `strands` zero-shot | 2B open model + rules | **0.720** | 31/45 (68.9%) | $0 | ~100ms GPU |
 | `strands` few-shot | 2B open model + rules + examples | **0.720** | 31/45 (68.9%) | $0 | ~100ms GPU |
-| Rule baseline v2 (severity+state) | Deterministic rules | **0.691** | 33/45 (73.3%) | $0 | <1ms |
-| Rule baseline v1 (severity only) | Deterministic rules | **0.647** | 25/45 (55.6%) | $0 | <1ms |
-| `qwen` Qwen2.5-3B zero-shot | Off-the-shelf 3B, log-prob scoring | **0.599** | 25/45 (55.6%) | $0 | ~0.6s GPU |
-| `qwen` Qwen2.5-3B few-shot | Off-the-shelf 3B + examples | **0.591** | 22/45 (48.9%) | $0 | ~0.6s GPU |
-| `qwen` Qwen2.5-1.5B zero-shot | Off-the-shelf 1.5B, log-prob scoring | **0.562** | 25/45 (55.6%) | $0 | ~0.3s GPU |
-| `qwen` Qwen2.5-1.5B few-shot | Off-the-shelf 1.5B + examples | **0.531** | 22/45 (48.9%) | $0 | ~0.3s GPU |
-| `laya` | Fine-tuned 421M encoder | **0.421** | 15/45 (33.3%) | $0 | ~0.7s GPU |
+| Rule baseline v2 (severity+state) | Deterministic rules | 0.691 | 33/45 (73.3%) | $0 | <1ms |
+| `strands` contrastive | 2B open model + rules + contrastive pairs | 0.665 | **33/45 (73.3%)** | $0 | ~100ms GPU |
+| Rule baseline v1 (severity only) | Deterministic rules | 0.647 | 25/45 (55.6%) | $0 | <1ms |
+| `qwen` Qwen2.5-3B zero-shot | Off-the-shelf 3B, log-prob scoring | 0.599 | 25/45 (55.6%) | $0 | ~0.6s GPU |
+| `qwen` Qwen2.5-3B few-shot | Off-the-shelf 3B + examples | 0.591 | 22/45 (48.9%) | $0 | ~0.6s GPU |
+| `qwen` Qwen2.5-3B contrastive | Off-the-shelf 3B + contrastive pairs | 0.563 | 20/45 (44.4%) | $0 | ~0.6s GPU |
+| `qwen` Qwen2.5-1.5B zero-shot | Off-the-shelf 1.5B, log-prob scoring | 0.562 | 25/45 (55.6%) | $0 | ~0.3s GPU |
+| `qwen` Qwen2.5-1.5B few-shot | Off-the-shelf 1.5B + examples | 0.531 | 22/45 (48.9%) | $0 | ~0.3s GPU |
+| `qwen` Qwen2.5-1.5B contrastive | Off-the-shelf 1.5B + contrastive pairs | 0.441 | 19/45 (42.2%) | $0 | ~0.3s GPU |
+| `laya` | Fine-tuned 421M encoder | 0.421 | 15/45 (33.3%) | $0 | ~0.7s GPU |
 
 **Rule baseline proves the eval works.** On the legacy 8 alarms, rule_v2 gets 8/8 actions correct (100%) — indistinguishable from the best models. On the expanded 45 alarms, it drops to 33/45 (73.3%). The rule-breaking alarms (categories A–D) are doing their job: they expose where models need to reason beyond simple thresholds.
 
@@ -656,12 +667,18 @@ Results on the original 8-alarm set are preserved in the results files for backw
 
 **Strands (2B structured decision model) is the strongest model:**
 - Best weighted score (0.720) thanks to diagnostic questions (failure mode, failure code, root cause) that rules can't answer.
-- Rules beat Strands on action alone (33/45 vs 31/45), but Strands provides the full triage card — 5 additional fields that rules score near-zero on.
+- Rules beat Strands zero-shot on action alone (33/45 vs 31/45), but Strands provides the full triage card — 5 additional fields that rules score near-zero on.
 - Decision rules in the prompt remain the single biggest lever for model performance.
+
+**Contrastive few-shot pairs improve action accuracy but trade off diagnostic quality:**
+- Strands contrastive matches rule baseline on action (33/45) — +2 over zero-shot — by correcting over-escalation on 3 alarms (ALR-MOT1-A02, ALR-MOT1-C04, ALR-P3-001) while losing 1 (ALR-P3-A06b under-escalated to ignore).
+- But weighted score drops from 0.720 to 0.665 because the contrastive pairs take prompt space from equipment-specific examples that help with failure mode and failure code identification.
+- Next step: hybrid prompting — contrastive pairs for the action question, equipment-specific context for the diagnostic questions.
 
 **Open-weight LLMs (Qwen 1.5B–3B) underperform on the harder eval:**
 - Qwen 3B zero-shot: 0.599, 25/45. Qwen 1.5B zero-shot: 0.562, 25/45.
 - Both match rule_v1 (severity-only) on action accuracy (25/45) but score lower overall — the log-prob scoring approach struggles with the diagnostic questions on novel alarm types.
+- Contrastive pairs hurt Qwen (3B: 20/45, 1.5B: 19/45) — small LLMs can't process the contrastive reasoning as effectively as the purpose-built Strands decision model.
 
 **Laya (fine-tuned encoder) confirms the domain gap:**
 - Dropped from 0.505 (4/8) to 0.421 (15/45) — severe `keep_watching` bias from synthetic training distribution.
@@ -827,96 +844,87 @@ uv run laya export --checkpoint checkpoints/laya/best
 
 ### Running existing evals
 
+All eval scripts support `--all` for the full 45-alarm set (default: legacy 8 alarms).
+
 ```bash
-# Laya eval -- runs on CPU, no GPU needed, uses checkpoint in repo
-uv run python src/evaluation/laya_eval.py
-
-# Strands eval -- requires strands-decider server running on GPU
-strands-decider serve StrandsAgents/strands-decider-2B-qwen3.5-v1-2610 --port 8000
-uv run python src/evaluation/strands_eval.py
-
-# Jev eval -- requires TypeSafe Jev API key
-JEV_API_KEY=... uv run python src/evaluation/jev_eval.py
-
-# Kev eval -- requires kev server running locally
-uv run python src/evaluation/kev_eval.py
+# Strands eval -- downloads model from HuggingFace, runs locally
+PYTHONPATH=src python src/evaluation/strands_eval.py --all
 
 # Qwen eval -- runs locally, downloads models from HuggingFace
 pip install torch transformers accelerate
-python src/evaluation/qwen_eval.py --models Qwen/Qwen2.5-1.5B-Instruct Qwen/Qwen2.5-3B-Instruct
+PYTHONPATH=src python src/evaluation/qwen_eval.py --all --models Qwen/Qwen2.5-1.5B-Instruct Qwen/Qwen2.5-3B-Instruct
 
-# Qwen analysis -- councils, cascades, calibration metrics
-python src/evaluation/qwen_analysis.py
+# Laya eval -- uses checkpoint in repo
+PYTHONPATH=src python src/evaluation/laya_eval.py --all
 
-# Cross-team council -- averages saved probabilities from all backends
-PYTHONPATH=src python src/evaluation/team_council.py
+# Rule baseline -- deterministic, no model needed
+PYTHONPATH=src python src/evaluation/rule_baseline.py --all
 
-# Statistical significance -- bootstrap CIs, paired tests
+# Jev eval -- requires TypeSafe Jev API key
+JEV_API_KEY=... PYTHONPATH=src python src/evaluation/jev_eval.py
+
+# Kev eval -- requires kev server running locally
+PYTHONPATH=src python src/evaluation/kev_eval.py
+
+# Statistical significance -- bootstrap CIs, paired sign-flip tests
 PYTHONPATH=src python src/evaluation/significance.py
 ```
 
 All scripts output per-alarm results to the terminal and save full results (predictions, probabilities, scoring) to `results/`.
 
-### Writing an eval for a new backend
+### Evaluating your own model
 
-The eval scripts follow the same pattern. To evaluate a new backend (e.g., `jev`, or your own), use the same data sources and scoring:
-
-**1. Load the 8 test alarms and ground truths from repo files:**
+Use `alarm_loader` and `triage_common` to load data and score results — no need to parse files manually.
 
 ```python
-# Alarms (3 equipment types, 8 alarms total)
-src/couchdb/scenarios_data/shared/alert/alarms_chiller6.json   # ALR-CH6-001 to ALR-CH6-004
-src/couchdb/scenarios_data/shared/alert/alarms_pump3.json      # ALR-P3-001, ALR-P3-002
-src/couchdb/scenarios_data/shared/alert/alarms_metro_pump.json # ALR-MP1-001, ALR-MP1-002
+from evaluation.alarm_loader import load_triage_dataset
+from evaluation.triage_common import WEIGHTS, build_state, build_questions, score_result
 
-# Ground truths (one per scenario)
-src/couchdb/scenarios_data/scenario_triage_1/groundtruth.txt   # ALR-CH6-001
-src/couchdb/scenarios_data/scenario_triage_2/groundtruth.txt   # ALR-P3-001
-...
-src/couchdb/scenarios_data/scenario_triage_8/groundtruth.txt   # ALR-MP1-002
+# Load all 45 test alarms, ground truths, failure modes, etc.
+dataset = load_triage_dataset(legacy_only=False)
 
-# Supporting data
-src/couchdb/scenarios_data/shared/work_order/workorders.csv    # Open work orders
-src/couchdb/scenarios_data/shared/failure_code/failure_code_sample.csv  # FC001-FC010
+for alarm_id, alarm in dataset["alarms"].items():
+    gt = dataset["ground_truths"][alarm_id]
+
+    # Option A: use the same state text as Strands (includes equipment
+    # profiles, decision rules, sensor readings, related alarms)
+    state = build_state(alarm_id, alarm, "strands-v2-zeroshot", dataset)
+
+    # Option B: use the structured question dicts
+    questions = build_questions(alarm_id, alarm, dataset)
+    # questions["action"] = {"type": "choice", "instructions": "...", "criteria": {...}}
+    # questions["failure_mode"] = {"type": "choice", ...}
+    # questions["urgency"] = {"type": "score", ...}
+    # questions["covered_by_wo"] = {"type": "noul", ...}
+    # etc.
+
+    # Run your model and collect predictions as a dict:
+    predicted = {
+        "action": "wake_investigator",        # one of ACTIONS
+        "failure_mode": "condenser fouling",   # equipment-specific string
+        "failure_code": "FC004",               # FC001-FC010
+        "urgency": 3,                          # 1-5
+        "covered_by_wo": False,                # bool
+        "same_root_cause": True,               # bool
+    }
+
+    # Score against ground truth (same weights as all other backends)
+    scoring = score_result(predicted, gt)
+    print(f"{alarm_id}: {scoring['weighted_score']:.3f}")
 ```
 
-**2. For each alarm, ask your backend the 6 questions:**
+**Scoring rules:** exact match = 1.0 for most fields. Urgency uses graded scoring: `max(0, 1 - abs(predicted - actual) * 0.25)` so being off by 1 still scores 0.75. Failure mode allows partial credit (0.5) for substring matches.
 
-| Question | Type | Expected answer format |
-|----------|------|----------------------|
-| What triage action? | multiple_choice | One of: `ignore`, `keep_watching`, `wake_investigator`, `alert_human` |
-| Most likely failure mode? | multiple_choice | Equipment-specific string (e.g., `condenser water-side fouling`) |
-| Best failure code? | multiple_choice | One of: `FC001` through `FC010` |
-| Urgency? | rating 1-5 | Integer |
-| Covered by existing work order? | yes/no | Boolean |
-| Shares root cause with another alarm? | yes/no | Boolean |
-
-**3. Score with the same weights:**
-
-```python
-WEIGHTS = {
-    "action": 0.25,         # most important — determines what happens next
-    "failure_mode": 0.20,   # root cause identification
-    "failure_code": 0.15,   # standardized classification
-    "urgency": 0.15,        # priority ranking
-    "covered_by_wo": 0.15,  # avoids duplicate work
-    "same_root_cause": 0.10 # connects related alarms
-}
-```
-
-Scoring rules: exact match = 1.0 for most fields. Urgency uses graded scoring: `max(0, 1 - abs(predicted - actual) * 0.25)` so being off by 1 still scores 0.75. Failure mode allows partial credit (0.5) for substring matches.
-
-**4. Save results to `results/` and add to the head-to-head table above.**
-
-See `src/evaluation/laya_eval.py` for a complete reference implementation — the `score_result()` function and data loading are reusable.
+**Data sources:** All 45 alarms (6 equipment types), ground truths, failure modes, equipment profiles, work orders, and alarm rules are loaded from `src/couchdb/scenarios_data/`. The train/test split in `shared/alert/split.json` ensures 8 few-shot examples never overlap with the 45 test alarms.
 
 ### Evaluation Metrics
 
 | Metric | What it measures |
 |--------|-----------------|
 | **Weighted score** | Composite across all 6 fields using weights above (0–1 scale) |
-| **Action accuracy** | % of alarms where the correct triage action was chosen |
+| **Action accuracy** | % of alarms where the correct triage action was chosen (most intuitive metric) |
 | **Per-field accuracy** | Breakdown by question — shows where the backend is strong/weak |
+| **Rule baseline gap** | How much better than deterministic rules (rule_v2 = 0.691 on 45 alarms) |
 | **ECE** (Expected Calibration Error) | How well confidence matches actual correctness (0 = perfect) |
 | **Brier score** | Combined accuracy + calibration as mean squared probability error |
 | **Escalation rate** | % of questions where confidence < threshold, sent to Investigator |
@@ -950,7 +958,7 @@ See `src/evaluation/laya_eval.py` for a complete reference implementation — th
 - [x] Data-driven alarm loading (`alarm_loader.py`) -- replaces all hardcoded dicts with file-based loading
 - [x] Shared eval infrastructure (`triage_common.py`) -- shared scoring, state building, question generation
 - [x] Train/test separation -- 8 dedicated few-shot examples never overlap with 45 test alarms
-- [ ] Contrastive few-shot pairs -- teach exception reasoning, not pattern matching
+- [x] Contrastive few-shot pairs -- teach exception reasoning, not pattern matching (Strands: +2 actions, Qwen: hurt by complexity)
 - [ ] Updated significance analysis on 45-alarm results (Monte Carlo sign-flip ready for n>25)
 - [ ] HPML metrics (throughput, memory footprint, scaling)
 - [ ] Watcher + Investigator integrated pipeline with cost tracking

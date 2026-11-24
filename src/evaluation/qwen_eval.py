@@ -45,7 +45,7 @@ _DATASET = load_triage_dataset(legacy_only=True)
 ALARMS = _DATASET["alarms"]
 GROUND_TRUTHS = _DATASET["ground_truths"]
 
-VARIANTS = ["v2-zeroshot", "v2-fewshot"]
+VARIANTS = ["v2-zeroshot", "v2-fewshot", "v2-contrastive"]
 OUT_PATH = ROOT / "results/qwen_eval_results.json"
 
 

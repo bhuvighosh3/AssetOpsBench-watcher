@@ -111,7 +111,7 @@ def parse_response(resp, questions_dict):
     return predicted
 
 
-VARIANTS = ["strands-v2-zeroshot", "strands-v2-fewshot"]
+VARIANTS = ["strands-v2-zeroshot", "strands-v2-fewshot", "strands-v2-contrastive"]
 
 
 def main():
