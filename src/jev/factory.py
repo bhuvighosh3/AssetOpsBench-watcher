@@ -25,6 +25,12 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"strands-fewshot"``  — Strands Decider with retrieved examples
         ``"strands-stateful"`` — Strands Decider with persistent decision memory
         ``"kev"``              — Kev (self-hosted, open source)
+        ``"openai"``           — OpenAI LLM, option probabilities from logprobs
+        ``"openai-verbal"``    — OpenAI LLM, JSON answers + stated confidence
+        ``"openai-direct"``    — OpenAI LLM, JSON answers, no confidence
+        ``"openai-decisions"`` — OpenAI Decisions API (gpt-6-luna), Jev-style input
+        ``"openai-decisions-rules"`` — same, with the Strands state + decision rules
+        ``"bert"``             — plain fine-tuned ModernBERT (fixed-label heads)
     """
     if provider == "jev":
         from .client import JevClient
@@ -66,8 +72,23 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from .kev_backend import KevDecisionBackend
 
         return KevDecisionBackend()
+    if provider in ("openai", "openai-verbal", "openai-direct"):
+        from .openai_backend import OpenAIDecisionBackend
+
+        mode = {"openai": "logprobs", "openai-verbal": "verbal", "openai-direct": "direct"}[provider]
+        return OpenAIDecisionBackend(mode=mode)
+    if provider in ("openai-decisions", "openai-decisions-rules"):
+        from .openai_decisions_backend import OpenAIDecisionsBackend
+
+        style = "rules" if provider.endswith("-rules") else "jev"
+        return OpenAIDecisionsBackend(input_style=style)
+    if provider == "bert":
+        from bert_baseline.backend import PlainBertDecisionBackend
+
+        return PlainBertDecisionBackend()
     raise ValueError(
         f"unknown decision provider {provider!r}; "
         f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
-        f"strands, strands-fewshot, strands-stateful, kev"
+        f"strands, strands-fewshot, strands-stateful, kev, "
+        f"openai, openai-verbal, openai-direct, openai-decisions, openai-decisions-rules, bert"
     )
