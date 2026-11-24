@@ -181,6 +181,135 @@ ALR-CH6-003  -->  Watcher (0.8s, $0)  -->  "ignore" (confidence: 0.38)
 
 The Watcher resolves 60–90% of alarms without touching the LLM. The Investigator only sees alarms the Watcher is uncertain about — the hard cases where full reasoning actually helps. Same 200 alarms/day costs $2–10 instead of $20–100.
 
+### Anatomy of a query
+
+All 6 questions are computed **independently and in parallel**. The action decision does not see the other 5 answers. Each question receives the same shared state string. Here is the exact input for **ALR-CH6-004** (the hardest alarm -- severity 4, alert_human) using the Strands few-shot variant:
+
+```
+CURRENT ALARM UNDER TRIAGE
+========================
+Alarm ID: ALR-CH6-004
+Equipment: Chiller 6 (Centrifugal Water-Cooled Chiller)
+Equipment class: chiller
+Severity: 4/5
+Alarm state: active
+Description: Condenser water temperature exceeds limit (97.2 F > 95.0 F)
+
+SENSOR READINGS:
+  "Chiller 6 Condenser Water Temperature": 97.2
+  "Chiller 6 Condenser Water Flow": 38.5
+  "Chiller 6 Percent Loaded": 89.1
+
+EQUIPMENT PROFILE:
+- Type: Centrifugal Water-Cooled Chiller
+- Critical parameters: Condenser water flow, condenser water temp, efficiency, percent loaded
+- Normal operating ranges: Flow: 50-80 GPM, Condenser temp: 75-95°F, Efficiency: >0.75
+- Common failure modes: Condenser water-side fouling (most common), refrigerant leak,
+  compressor motor failure
+- Typical failure cascade: Fouling → reduced flow → increased condenser temp →
+  decreased efficiency → potential overheating if unchecked
+
+ALARM HISTORY:
+- Alarms on this equipment in last 7 days: 1
+- Historical repair rate: 0.67 (67% of times this alarm fires, it needs repair)
+
+WORK ORDERS:
+- pending from ALR-CH6-001
+
+RELATED ACTIVE ALARMS ON SAME EQUIPMENT:
+- ALR-CH6-001: Condenser water flow below threshold (42.1 GPM < 50 GPM)
+  (severity=3, state=active)
+- ALR-CH6-002: Chiller efficiency dropped to 0.68 (threshold 0.75)
+  (severity=2, state=active)
+
+[DECISION RULES — action definitions, escalation priority, failure code guide,
+ work order logic, root cause logic]
+
+[FEW-SHOT EXAMPLES — 4 worked chiller triage examples with reasoning and answers]
+```
+
+**What each parameter tells the model:**
+
+| Parameter | What it is | What it signals for triage | Source |
+|-----------|-----------|---------------------------|--------|
+| Severity | Alarm system priority (1-5) | High → more likely to escalate. Rules say "severity >= 4" → consider alert_human | Alarm JSON |
+| State | active / cleared / acknowledged | cleared = resolved itself → likely ignore. acknowledged = operator saw it | Alarm JSON |
+| Description | Alarm text with threshold | "97.2 F > 95.0 F" -- model sees both the reading and the limit | Alarm JSON |
+| Sensor snapshot | Raw readings at alarm time | Compare against normal ranges in profile. Here: temp 97.2 > 95 limit, flow 38.5 < 50 normal | Alarm JSON |
+| Equipment profile | Normal ranges, common failures, cascade | "Condenser temp: 75-95°F" → 97.2 is above normal. "Fouling → reduced flow → increased temp" connects the dots | Hardcoded in strands_eval.py |
+| Alarm count (7d) | Frequency this week | High count + low repair rate = nuisance (CH6-003: 8/week). Low count = new | Alarm JSON |
+| Repair rate | Historical % that needed repair | 0.67 = usually real. Rules say ">0.5 means this usually needs fixing" | Alarm JSON |
+| Work orders | Whether someone is already on it | "pending from ALR-CH6-001" = exists but hasn't fixed it. Informs Q5 and Q1 | Alarm JSON (free text) |
+| Related alarms | Other active alarms on same equipment | Two other CH6 alarms = cascading failure. Informs Q6 and Q1 | Alarm JSON + lookup |
+| Decision rules | Explicit triage logic | "Choose the LOWEST action that safely addresses the alarm." Breaks over-escalation bias | Hardcoded in strands_eval.py |
+| Few-shot examples | Worked examples for this equipment type | Includes a scenario nearly identical to CH6-004 → alert_human | Hardcoded in strands_eval.py |
+
+**Data lineage:** all alarm parameters (severity, state, sensors, alarm count, repair rate, work orders) are hand-crafted scenario data in the repo's JSON files. Equipment profiles, decision rules, and few-shot examples are hardcoded in `strands_eval.py`. No backend queries an external BMS or SCADA system.
+
+**Simpler backends see less:** Strands gets the full state above (profile, rules, examples). Laya, Qwen, and Kev get a shorter version -- just the alarm fields in one sentence, no equipment profile, no decision rules, no few-shot. This is a major reason Strands scores higher on the action question.
+
+### Why domain context matters (not just filtering)
+
+The equipment profile and failure cascade are what turn a model from a threshold filter into something that can reason about *what is happening to the machine*. Without them, the model sees:
+
+```
+Severity: 4. Condenser water temperature exceeds limit (97.2 F > 95.0 F). Flow: 38.5.
+```
+
+It can filter on severity (4 → alert_human) but it has no idea:
+- **Is 38.5 GPM low?** Without "Normal: 50-80 GPM", the number is meaningless
+- **Are these symptoms connected?** Without "Fouling → reduced flow → increased condenser temp", the model can't link the temperature alarm to the flow problem
+- **What breaks next?** Without the failure cascade, it can't judge urgency beyond the severity number
+- **What kind of failure is this?** Without "Common failure modes: condenser water-side fouling (most common, causes flow reduction + temp increase + efficiency drop)", it can't answer Q2 (failure mode)
+
+This is why Strands zero-shot (0.766, with profiles and rules) beats Laya fine-tuned (0.505, without them) despite Laya being trained on 30k examples. Laya saw plenty of alarms in training, but its input format has no equipment context -- it can only pattern-match on severity and alarm text, not reason about the machine.
+
+The profiles are essentially an equipment manual compressed into 5 lines. In a real deployment, these would come from the asset management system (Maximo) or a knowledge base, not be hardcoded per equipment class.
+
+### The output: what the human or agent gets
+
+All 6 answers are packaged into one JSON triage card, regardless of the action:
+
+```json
+{
+  "alarm_id": "ALR-CH6-004",
+  "action": "alert_human",
+  "failure_mode": "condenser water-side fouling",
+  "failure_code": "FC006",
+  "urgency": 4,
+  "covered_by_wo": true,
+  "same_root_cause": { "yes": true, "related_alarm": null },
+  "confidence": { "action": 0.92, "failure_mode": 0.78, "failure_code": 0.65, "urgency": 0.85 }
+}
+```
+
+When the action is `alert_human`, the human gets the full card: what the Watcher thinks is wrong, how urgent, whether someone is already on it, and which other alarms are related. When it's `wake_investigator`, the investigator agent gets the same card as starting context. No notification pipeline (Slack/PagerDuty) exists yet -- that is in the roadmap.
+
+### Why not just use rule-based filtering?
+
+The alarm state is highly structured. A simple rule set could handle the action question:
+
+```python
+def triage(alarm):
+    if alarm["state"] == "cleared" and alarm["previous_repair_rate"] < 0.1:
+        return "ignore"
+    if alarm.get("related_wo"):
+        return "keep_watching"
+    if alarm["severity"] >= 4:
+        return "alert_human"
+    if alarm["severity"] >= 3:
+        return "wake_investigator"
+    return "keep_watching"
+```
+
+This would likely get **6-7 out of 8 actions correct** -- roughly matching Jev, Qwen, and Kev. So why use a model?
+
+1. **The other 5 questions can't be filtered.** A rule can say "severity 4 → alert_human", but it can't say "the failure mode is condenser water-side fouling" from sensor values. That requires understanding that low flow + high condenser temp + efficiency drop = fouling pattern. Same for failure code, urgency, and root cause linking.
+
+2. **The eval set is too clean.** 8 hand-crafted alarms with explicit thresholds in the description make rules look easy. A real plant has ambiguous severity-3 alarms, sensor readings without thresholds, equipment types the rule writer didn't anticipate, conflicting signals (severity 4 but state = cleared), and thousands of alarm types across hundreds of equipment classes.
+
+3. **At n=8, rules and models are statistically tied on action.** The top 6 backends are statistically indistinguishable (all pairwise p > 0.06) partly because the action question on these 8 alarms isn't hard enough to separate approaches. The model earns its keep on the diagnostic questions and on generalization -- but proving that needs 30+ diverse alarms.
+
 ---
 
 ## Decision Backends
