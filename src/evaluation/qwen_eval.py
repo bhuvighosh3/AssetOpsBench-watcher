@@ -45,7 +45,7 @@ _DATASET = load_triage_dataset(legacy_only=True)
 ALARMS = _DATASET["alarms"]
 GROUND_TRUTHS = _DATASET["ground_truths"]
 
-VARIANTS = ["v2-fewshot-only", "v2-zeroshot", "v2-fewshot"]
+VARIANTS = ["v2-zeroshot", "v2-fewshot"]
 OUT_PATH = ROOT / "results/qwen_eval_results.json"
 
 
@@ -140,7 +140,14 @@ async def main() -> None:
     ap.add_argument("--calibrate", action="store_true", help="contextual calibration")
     ap.add_argument("--tag", default="debias4")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--all", action="store_true", help="Use full 45-alarm set instead of legacy 8")
     args = ap.parse_args()
+
+    if args.all:
+        global _DATASET, ALARMS, GROUND_TRUTHS
+        _DATASET = load_triage_dataset(legacy_only=False)
+        ALARMS = _DATASET["alarms"]
+        GROUND_TRUTHS = _DATASET["ground_truths"]
 
     OUT_PATH.parent.mkdir(exist_ok=True)
     output = json.loads(OUT_PATH.read_text()) if OUT_PATH.exists() else {}

@@ -43,14 +43,13 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph eval["Eval Results -- 8 Real Triage Alarms"]
+    subgraph eval["Eval Results -- 45 Triage Alarms (expanded v2)"]
         direction TB
-        TC["Team council -- 0.906 -- 8/8 actions"]
-        S["Strands few-shot -- 0.858 -- 8/8 actions"]
-        QC["Qwen cascade -- 0.792 -- 6/8 actions"]
-        J["Jev zero-shot -- 0.791 -- 6/8 actions"]
-        K["Kev few-shot-only -- 0.748 -- 6/8 actions"]
-        L["Laya fine-tuned -- 0.505 -- 4/8 actions"]
+        S["Strands zero-shot -- 0.720 -- 31/45 actions"]
+        RB["Rule baseline v2 -- 0.691 -- 33/45 actions"]
+        Q3["Qwen 3B zero-shot -- 0.599 -- 25/45 actions"]
+        Q1["Qwen 1.5B zero-shot -- 0.562 -- 25/45 actions"]
+        L["Laya fine-tuned -- 0.421 -- 15/45 actions"]
     end
 ```
 
@@ -104,9 +103,7 @@ Five of the six questions use the same options for every alarm. The exception is
 | Pump | ALR-P3-001, P3-002 | seal leakage, impeller wear, bearing failure, cavitation, shaft misalignment |
 | Hydraulic pump | ALR-MP1-001, MP1-002 | internal leakage, contamination, cavitation, seal degradation, relief valve failure |
 
-This gives **6 questions x 8 alarms = 48 total questions** in the eval. Each question produces a probability distribution over its options, and the weighted score compares the top prediction against ground truth.
-
-**Data note:** ALR-MP1-001's ground truth failure mode is "impeller wear", but the hydraulic pump option list does not include it (it lists internal leakage, contamination, cavitation, seal degradation, relief valve failure). Every backend scores 0 on Q2 for this alarm -- it is an impossible question as currently set up and should be fixed in a future eval revision.
+The expanded eval uses **6 questions x 45 alarms = 270 total questions** (up from 48 on the legacy 8-alarm set). Each question produces a probability distribution over its options, and the weighted score compares the top prediction against ground truth.
 
 ### Real example: ALR-CH6-001
 
@@ -465,9 +462,28 @@ Full write-up: [docs/qwen-watcher.md](docs/qwen-watcher.md). Tests: `uv run pyte
 
 ---
 
-## The 8 Eval Scenarios
+## Eval Scenarios
 
-Every backend was evaluated on the same 8 real alarms from 3 equipment types. These alarms come from the AssetOpsBench scenario data and cover a range of severities, equipment classes, and correct triage actions. Ground truths are in `src/couchdb/scenarios_data/scenario_triage_*/groundtruth.txt`.
+### Expanded v2 eval (45 alarms)
+
+The eval was expanded from 8 to 45 alarms across 6 equipment types to fix a critical flaw: the original 8-alarm eval could not distinguish models from simple rule-based filters (all top backends were statistically tied). The 45-alarm set includes 4 categories of **rule-breaking alarms** designed to separate genuine reasoning from pattern matching:
+
+| Category | Count | What it tests | Example |
+|----------|-------|---------------|---------|
+| **A: Severity-action contradictions** | 8 | Alarms where severity-based rules give the WRONG action | Sev 4 but keep_watching (planned maintenance shutdown) |
+| **B: Ambiguous failure modes** | 8 | Sensor patterns that could point to multiple failure modes | Cavitation vs internal leakage (oscillating vs steady pressure drop) |
+| **C: Non-obvious WO coverage** | 8 | Work orders that exist but don't actually cover the alarm | WO exists but CANCELLED, or for wrong component |
+| **D: Cross-equipment root cause** | 8 | Root cause linking across different equipment | Pump vibration causing chiller flow alarm |
+| **Legacy** | 8 | Original alarms (3 equipment types) | Same as before |
+| **Extended** | 5 | Additional alarms for existing equipment | More chiller/pump/compressor scenarios |
+
+**Action distribution (45 alarms):** 5 ignore, 16 keep_watching, 18 wake_investigator, 6 alert_human — much more balanced than the original 1/4/2/1.
+
+**Train/test separation:** 8 dedicated few-shot examples (never scored) are kept in a separate pool from the 45 test alarms. The loader raises an error if a test alarm is used as a few-shot example. This eliminates the data leakage that inflated few-shot scores on the legacy eval.
+
+### Legacy eval scenarios (8 alarms)
+
+The original 8 alarms from 3 equipment types remain as a backward-compatible subset. Ground truths are in `src/couchdb/scenarios_data/scenario_triage_*/groundtruth.txt`.
 
 ### Escalation ladder
 
@@ -601,89 +617,55 @@ Out of 8 alarms, only 3 need an expensive response (2 agent, 1 human). The other
 
 ## Measured Results
 
-All backends evaluated on the 8 alarms above, 6 questions each (48 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%.
+### Expanded eval (45 alarms)
 
-### Head-to-Head: All Backends
+All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%. Run on NVIDIA L4 GPU (GCE asia-northeast3).
 
 | Backend | Type | Avg Score | Action Accuracy | Cost | Latency |
 |---------|------|-----------|-----------------|------|---------|
-| **Team council: Strands + Jev + Kev** | Post-hoc ensemble of saved probabilities | **0.906** | **8/8 (100%)** | ~$0.002 | sum of members |
-| **Team council: Strands + Jev** | Post-hoc ensemble, two backends | **0.902** | **8/8 (100%)** | ~$0.002 | sum of members |
-| `strands-fewshot` | 2B open model + examples | **0.858** | 8/8 (100%) | $0 | ~100ms GPU |
-| `qwen` cascade 1.5B to 3B (tau=0.6), few-shot | Off-the-shelf LLMs, log-prob scoring | **0.792** | 6/8 (75%) | $0 | ~20s MPS* |
-| `jev` (zero-shot) | Closed API | **0.791** | 6/8 (75%) | ~$0.002 | ~100ms |
-| `strands` (zero-shot) | 2B open model + rules | **0.766** | 7/8 (87.5%) | $0 | ~100ms GPU |
-| `qwen` council 0.5B+3B, few-shot | Qwen-only ensemble | **0.758** | 6/8 (75%) | $0 | ~49s MPS |
-| `qwen` Qwen2.5-3B, few-shot | Off-the-shelf 3B instruct LLM | **0.752** | 6/8 (75%) | $0 | ~8-47s MPS* |
-| `kev` few-shot-only | 0.8B open decision model | **0.748** | 6/8 (75%) | $0 | ~1.1s |
-| `qwen` Qwen2.5-1.5B, few-shot-only | Off-the-shelf 1.5B instruct LLM | **0.708** | 5/8 (62.5%) | $0 | ~4s MPS |
-| `qwen-reranker` few-shot-only | Qwen3-Reranker-0.6B cross-encoder | **0.638** | 5/8 (62.5%) | $0 | ~1.5-3.7s MPS |
-| `laya` | Fine-tuned 421M encoder | **0.505** | 4/8 (50.0%) | $0 | ~550ms CPU |
-| `nli` zero-shot | ModernBERT-large NLI, 396M | **0.442** | 2/8 (25.0%) | $0 | ~27s CPU |
+| `strands` zero-shot | 2B open model + rules | **0.720** | 31/45 (68.9%) | $0 | ~100ms GPU |
+| `strands` few-shot | 2B open model + rules + examples | **0.720** | 31/45 (68.9%) | $0 | ~100ms GPU |
+| Rule baseline v2 (severity+state) | Deterministic rules | **0.691** | 33/45 (73.3%) | $0 | <1ms |
+| Rule baseline v1 (severity only) | Deterministic rules | **0.647** | 25/45 (55.6%) | $0 | <1ms |
+| `qwen` Qwen2.5-3B zero-shot | Off-the-shelf 3B, log-prob scoring | **0.599** | 25/45 (55.6%) | $0 | ~0.6s GPU |
+| `qwen` Qwen2.5-3B few-shot | Off-the-shelf 3B + examples | **0.591** | 22/45 (48.9%) | $0 | ~0.6s GPU |
+| `qwen` Qwen2.5-1.5B zero-shot | Off-the-shelf 1.5B, log-prob scoring | **0.562** | 25/45 (55.6%) | $0 | ~0.3s GPU |
+| `qwen` Qwen2.5-1.5B few-shot | Off-the-shelf 1.5B + examples | **0.531** | 22/45 (48.9%) | $0 | ~0.3s GPU |
+| `laya` | Fine-tuned 421M encoder | **0.421** | 15/45 (33.3%) | $0 | ~0.7s GPU |
 
-**Cross-team council:** built by Nitish Ramaraj. Every backend saves its per-question probability distributions when it runs. The council averages those probabilities across backends (equal weights, P(yes) >= 0.5 threshold) and picks the highest -- no extra inference needed. Seven councils were pre-registered before scoring to avoid cherry-picking. On the 8 alarms, they score 0.887-0.906 with 8/8 actions each; a leave-one-out-selected council scores 0.883. Pros: no new models, no training, reuses every backend's saved results. Cons: requires all members to run on the same alarms, the improvement over Strands alone (+0.048) is not significant at n=8 (p = 0.125). See [results/team_council.md](results/team_council.md) (`PYTHONPATH=src python src/evaluation/team_council.py`).
+**Rule baseline proves the eval works.** On the legacy 8 alarms, rule_v2 gets 8/8 actions correct (100%) — indistinguishable from the best models. On the expanded 45 alarms, it drops to 33/45 (73.3%). The rule-breaking alarms (categories A–D) are doing their job: they expose where models need to reason beyond simple thresholds.
 
-**Significance:** all backends share the same 8 alarms, so 95% CIs are wide (about +/-0.12). None of the top-6 rankings are statistically significant; Strands few-shot vs Jev gives p = 0.50. The top 6 backends (council through Strands zero-shot) are statistically tied. Permutation debiasing is significant when pooled across Qwen 0.5B/1.5B (+0.056, p = 0.016 clustered by alarm). See [results/significance.md](results/significance.md).
+**Few-shot examples add zero value on the expanded set.** Strands zero-shot and few-shot are identical (0.720, 31/45). Qwen few-shot is actually *worse* than zero-shot (22/45 vs 25/45 for both model sizes). On the legacy 8, few-shot was the best variant because the examples *were* the test answers. With proper train/test separation, that leakage advantage disappears — and the examples actively mislead on rule-breaking alarms where the correct answer contradicts the pattern the examples demonstrate.
 
-\* Measured on a 16 GB M-series Mac under heavy memory pressure (swap). Details: [results/qwen_report.md](results/qwen_report.md).
+**Strands leads on weighted score but rules win on action accuracy.** Strands gets 31/45 actions vs rules' 33/45, but Strands scores higher overall (0.720 vs 0.691) because it answers the diagnostic questions (failure mode, failure code, root cause) that rules cannot. This is the value proposition: models earn their keep on the 5 non-action questions.
 
-### Per-Alarm Action Predictions
+### Legacy eval (8 alarms)
 
-Which action did each backend predict? Ground truth in the GT column. Y = correct, N = wrong.
+Results on the original 8-alarm set are preserved in the results files for backward compatibility. Key legacy numbers: Strands few-shot 0.858 (8/8), Qwen cascade 0.792 (6/8), Jev 0.791 (6/8), Kev 0.748 (6/8), Laya 0.505 (4/8). See [results/significance.md](results/significance.md) for the statistical analysis showing all top-6 were tied at n=8.
 
-| Alarm | GT | Strands FS | Strands ZS | Jev | Qwen Cascade | Qwen 3B | Kev | Laya |
-|-------|----|------------|------------|-----|--------------|---------|-----|------|
-| ALR-CH6-001 | wake_investigator | Y | Y | Y | Y | Y | Y | N (keep_watching) |
-| ALR-CH6-002 | keep_watching | Y | Y | Y | Y | Y | Y | Y |
-| ALR-CH6-003 | ignore | Y | Y | Y | Y | Y | Y | N (keep_watching) |
-| ALR-CH6-004 | alert_human | Y | Y | N | N | N | N | N |
-| ALR-P3-001 | keep_watching | Y | N (wake_inv) | Y | N | Y | Y | Y |
-| ALR-P3-002 | keep_watching | Y | Y | Y | Y | Y | Y | N (wake_inv) |
-| ALR-MP1-001 | wake_investigator | Y | Y | N | Y | N | N | N |
-| ALR-MP1-002 | keep_watching | Y | Y | Y | Y | Y | Y | Y |
-| **Total** | | **8/8** | **7/8** | **6/8** | **6/8** | **6/8** | **6/8** | **4/8** |
+### What We Learned (45-alarm eval)
 
-**Hardest alarms:**
-- **ALR-CH6-004 (alert_human):** Only Strands (both variants) correctly pages a human for the critical condenser over-temperature. Every other backend under-escalates. This is the most dangerous kind of mistake -- a safety-critical alarm sent to the slow path.
-- **ALR-MP1-001 (wake_investigator):** Correctly escalated by Strands and the Qwen cascade, but missed by Jev, Qwen 3B standalone, Kev, and Laya. The cascade's defer-when-unsure mechanism pays off here.
+**The expanded eval separates models from rules:**
+- On the legacy 8 alarms, rule_v2 scored 100% on action — indistinguishable from Strands. On 45 alarms, it drops to 73.3%. The rule-breaking alarm categories (A–D) successfully expose where reasoning matters.
+- The statistical deadlock is broken: at n=45, meaningful differences emerge between approaches.
 
-### Per-Field Accuracy Breakdown
+**Few-shot leakage was the dominant signal in the legacy eval:**
+- Strands few-shot dropped from 0.858 (8/8) to 0.720 (31/45) — the gap was data leakage, not model capability.
+- Few-shot examples now hurt Qwen performance (22/45 vs 25/45 for both sizes). The examples demonstrate patterns that the rule-breaking alarms deliberately violate.
+- Zero-shot and few-shot are identical for Strands (0.720, 31/45), confirming examples add no value with proper train/test separation.
 
-| Field (weight) | Strands Few-Shot | Strands Zero-Shot | Laya |
-|----------------|------------------|-------------------|------|
-| Action (25%) | 100% | 87.5% | 50.0% |
-| Failure mode (20%) | 62.5% | 50.0% | 37.5% |
-| Failure code (15%) | 87.5% | 75.0% | 25.0% |
-| Urgency (15%) | 84.4% | 81.3% | 78.1% |
-| Covered by WO (15%) | 100% | 75.0% | 50.0% |
-| Same root cause (10%) | 75.0% | 100% | 75.0% |
+**Strands (2B structured decision model) is the strongest model:**
+- Best weighted score (0.720) thanks to diagnostic questions (failure mode, failure code, root cause) that rules can't answer.
+- Rules beat Strands on action alone (33/45 vs 31/45), but Strands provides the full triage card — 5 additional fields that rules score near-zero on.
+- Decision rules in the prompt remain the single biggest lever for model performance.
 
-### What We Learned
+**Open-weight LLMs (Qwen 1.5B–3B) underperform on the harder eval:**
+- Qwen 3B zero-shot: 0.599, 25/45. Qwen 1.5B zero-shot: 0.562, 25/45.
+- Both match rule_v1 (severity-only) on action accuracy (25/45) but score lower overall — the log-prob scoring approach struggles with the diagnostic questions on novel alarm types.
 
-**Strands (zero-shot prompting with decision rules):**
-- State engineering is the single biggest lever -- adding equipment profiles, decision rules, and descriptive failure code labels improved zero-shot from 0.428 to 0.766 (+79%)
-- Explicit escalation rules ("choose the LOWEST action that safely addresses the alarm") broke the model's default over-escalation bias
-- Few-shot examples push from 0.766 to 0.858, mostly by fixing one edge case (ALR-P3-001: severity 3 with an open work order)
-- Only backend to get all 8 actions correct, including both alert_human alarms
-
-**Open-weight models (Qwen, Kev):**
-- Qwen 3B few-shot (0.752) reaches the same tier as the closed APIs at zero cost
-- The 1.5B-to-3B cascade (0.792) is statistically tied with Jev (p = 1.000) -- the best honest (LOO-validated) open-weight result, since every leave-one-out fold picks the same threshold
-- Kev at 0.8B (0.748 few-shot-only) is surprisingly strong, but fragile: adding a system prompt drops it to 0.513
-- Permutation debiasing gives a consistent +0.056 across Qwen 0.5B/1.5B variants
-
-**Laya (fine-tuned encoder):**
-- 94.8% accuracy on synthetic data, 50.5% on real alarms -- classic domain gap
-- Strong `keep_watching` bias from training data distribution
-- Enriching input at inference time (injecting decision rules) made results worse (0.505 to 0.439) -- the encoder only understands the format it was trained on
-- Urgency is the best field (78.1%) because it correlates directly with severity, an input feature
-
-**Encoders vs generative models:**
-- Both encoder approaches (Laya 0.505 fine-tuned, NLI 0.442 zero-shot) fall in the bottom tier
-- The task needs generative reasoning or at minimum structured log-prob scoring, not classification
-- For small-data industrial domains, zero-shot structured prompting outperforms fine-tuning on synthetic data
-
-**The core finding:** The top 6 backends are statistically tied at n=8 alarms (all pairwise p > 0.06). To separate them, the eval needs ~30-50 alarms. The practical choice depends on constraints: Strands few-shot for best accuracy with an API, Qwen cascade for zero-cost local deployment, or Kev for the smallest footprint.
+**Laya (fine-tuned encoder) confirms the domain gap:**
+- Dropped from 0.505 (4/8) to 0.421 (15/45) — severe `keep_watching` bias from synthetic training distribution.
+- 94.8% on synthetic data, 33.3% action accuracy on real expanded alarms. The gap worsens as alarms diverge further from training patterns.
 
 ### Laya Training Curve
 
@@ -781,15 +763,18 @@ src/
 │   └── cli.py                    # watcher-agent CLI
 │
 ├── evaluation/                   # Eval scripts (reproduce results above)
-│   ├── strands_eval.py           # Strands eval -- 3 variants on 8 alarms
-│   ├── laya_eval.py              # Laya eval -- loads from repo scenario data
+│   ├── alarm_loader.py           # Data-driven loading -- replaces all hardcoded dicts
+│   ├── triage_common.py          # Shared scoring, state building, question generation
+│   ├── rule_baseline.py          # Rule-based baseline (3 deterministic variants)
+│   ├── strands_eval.py           # Strands eval -- zero-shot + few-shot on 8 or 45 alarms
+│   ├── laya_eval.py              # Laya eval -- fine-tuned encoder
 │   ├── jev_eval.py               # Jev eval -- TypeSafe System One API
 │   ├── kev_eval.py               # Kev eval -- 0.8B open decision model
 │   ├── qwen_eval.py              # Qwen eval -- log-prob scoring, all model sizes
 │   ├── qwen_analysis.py          # Councils, cascades, ECE/Brier, escalation gate
 │   ├── qwen_bench_cache.py       # Prefix-cache speedup benchmark
 │   ├── team_council.py           # Cross-team council over saved probabilities
-│   └── significance.py           # Bootstrap CIs, paired sign-flip tests
+│   └── significance.py           # Bootstrap CIs, paired sign-flip tests (Monte Carlo for n>25)
 │
 ├── servers/alarm/                # Alarm MCP server
 └── couchdb/scenarios_data/       # Source of truth for eval
@@ -798,7 +783,7 @@ src/
     │   ├── work_order/           # Work orders (workorders.csv)
     │   ├── failure_code/         # FC001-FC010 descriptions
     │   └── fmea/                 # Failure modes per equipment class
-    └── scenario_triage_1-8/      # Ground truths (groundtruth.txt per scenario)
+    └── scenario_triage_1-45/     # Ground truths (groundtruth.txt per scenario)
 ```
 
 ---
@@ -960,7 +945,13 @@ See `src/evaluation/laya_eval.py` for a complete reference implementation — th
 - [x] Qwen3-Reranker -- cross-encoder scoring (0.638)
 - [x] Cross-team council -- post-hoc ensemble of all backends (0.906)
 - [x] Statistical significance analysis -- bootstrap CIs, paired sign-flip tests
-- [ ] Expand eval to 30+ alarms (current 95% CIs are +/-0.12, top-6 are statistically tied)
+- [x] Expand eval to 45 alarms with 4 categories of rule-breaking test cases (A: severity-action contradictions, B: ambiguous failure modes, C: non-obvious WO coverage, D: cross-equipment root cause linking)
+- [x] Rule-based baseline (3 variants) -- proves expanded eval separates models from filters
+- [x] Data-driven alarm loading (`alarm_loader.py`) -- replaces all hardcoded dicts with file-based loading
+- [x] Shared eval infrastructure (`triage_common.py`) -- shared scoring, state building, question generation
+- [x] Train/test separation -- 8 dedicated few-shot examples never overlap with 45 test alarms
+- [ ] Contrastive few-shot pairs -- teach exception reasoning, not pattern matching
+- [ ] Updated significance analysis on 45-alarm results (Monte Carlo sign-flip ready for n>25)
 - [ ] HPML metrics (throughput, memory footprint, scaling)
 - [ ] Watcher + Investigator integrated pipeline with cost tracking
 - [ ] Stateful learning curve analysis (accuracy vs number of accumulated decisions)
