@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-MP1-D04", "action": "alert_human", "failure_mode": "valve plate failure", "failure_code": "FC002", "urgency": 5, "covered_by_wo": false, "same_root_cause": {"yes": true, "related_alarm": "ALR-MP1-001"}}

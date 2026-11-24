@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-CH6-A03b", "action": "ignore", "failure_mode": "unknown", "failure_code": "FC004", "urgency": 1, "covered_by_wo": false, "same_root_cause": {"yes": false, "related_alarm": null}}

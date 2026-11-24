@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-P3-D07", "action": "wake_investigator", "failure_mode": "seal leakage", "failure_code": "FC005", "urgency": 3, "covered_by_wo": true, "same_root_cause": {"yes": false, "related_alarm": null}}

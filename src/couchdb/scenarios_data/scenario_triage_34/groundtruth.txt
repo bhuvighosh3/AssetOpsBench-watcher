@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-MP1-A05", "action": "ignore", "failure_mode": "unknown", "failure_code": "FC002", "urgency": 1, "covered_by_wo": false, "same_root_cause": {"yes": false, "related_alarm": null}}

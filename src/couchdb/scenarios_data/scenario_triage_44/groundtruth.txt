@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-P3-C07", "action": "keep_watching", "failure_mode": "cavitation", "failure_code": "FC005", "urgency": 2, "covered_by_wo": true, "same_root_cause": {"yes": true, "related_alarm": "ALR-P3-001"}}

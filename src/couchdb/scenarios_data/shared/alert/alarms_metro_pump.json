@@ -15,7 +15,10 @@
       "FS1": 1.8
     },
     "alarm_count_7d": 1,
-    "previous_repair_rate": 0.42
+    "previous_repair_rate": 0.42,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": ["ALR-MP1-002"],
+    "related_wo": null
   },
   {
     "alert_id": "ALR-MP1-002",
@@ -33,6 +36,9 @@
       "FS2": 4.1
     },
     "alarm_count_7d": 1,
-    "previous_repair_rate": 0.38
+    "previous_repair_rate": 0.38,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": ["ALR-MP1-001"],
+    "related_wo": null
   }
 ]

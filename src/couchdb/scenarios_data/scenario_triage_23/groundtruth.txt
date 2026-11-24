@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-HYD1-A08", "action": "wake_investigator", "failure_mode": "contamination", "failure_code": "FC006", "urgency": 3, "covered_by_wo": false, "same_root_cause": {"yes": false, "related_alarm": null}}

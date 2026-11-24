@@ -1,0 +1,171 @@
+[
+  {
+    "alert_id": "ALR-CH6-D01",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_FLOW_LOW",
+    "start_time": "2020-06-01T10:00:00+00:00",
+    "end_time": null,
+    "severity": 4,
+    "state": "active",
+    "description": "Condenser water flow critically low (35.2 GPM < 50 GPM) with co-occurring pump vibration on PUMP3",
+    "sensor_snapshot": {
+      "Condenser Water Flow": 35.2,
+      "Condenser Water Temp": 99.1,
+      "Supply Temp": 50.8,
+      "Percent Loaded": 91.3
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.72,
+    "eq_class": "chiller",
+    "related_alarms": ["ALR-P3-001"],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-MOT1-D02",
+    "equipment_id": "Motor_01",
+    "site_id": "MAIN",
+    "rule_id": "RULE_MOTOR_VIB_HIGH",
+    "start_time": "2020-06-02T08:30:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Motor vibration with 2x rotational frequency component (9.4 mm/s > 7.1 mm/s) suggesting shaft misalignment, co-occurring with PUMP3 vibration",
+    "sensor_snapshot": {
+      "Vibration_X": 9.4
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.50,
+    "eq_class": "motor",
+    "related_alarms": ["ALR-P3-001"],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-CH6-D03",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_APPROACH_HIGH",
+    "start_time": "2020-06-03T14:00:00+00:00",
+    "end_time": "2020-06-03T16:30:00+00:00",
+    "severity": 2,
+    "state": "cleared",
+    "description": "Evaporator approach high (5.8 delta_F > 5.0 delta_F) while separate condenser fouling alarm also active on same chiller",
+    "sensor_snapshot": {
+      "Evaporator Temp": 48.8,
+      "Setpoint Temp": 43.0,
+      "Condenser Water Flow": 46.5
+    },
+    "alarm_count_7d": 5,
+    "previous_repair_rate": 0.06,
+    "eq_class": "chiller",
+    "related_alarms": ["ALR-CH6-001"],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-MP1-D04",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_COMP_PRESS_LOW",
+    "start_time": "2020-06-05T09:15:00+00:00",
+    "end_time": null,
+    "severity": 4,
+    "state": "active",
+    "description": "Compressor discharge pressure critically low (5.8 bar < 7.0 bar) feeding hydraulic system where hyd_1 also shows pressure loss",
+    "sensor_snapshot": {
+      "Compressor_Pressure_bar": 5.8,
+      "Motor_Current_A": 14.5,
+      "Oil_Temperature_C": 88.2,
+      "Reservoir_Pressure_bar": 3.1
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.70,
+    "eq_class": "compressor",
+    "related_alarms": ["ALR-MP1-001"],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-AHU2-D05",
+    "equipment_id": "AHU2",
+    "site_id": "NORTH",
+    "rule_id": "RULE_AHU_FILTER_DP",
+    "start_time": "2020-07-15T14:30:00+00:00",
+    "end_time": "2020-07-15T17:00:00+00:00",
+    "severity": 2,
+    "state": "cleared",
+    "description": "Filter DP marginally high (1.7 inWC > 1.5 inWC) during heat wave, chiller efficiency also dipped on same day",
+    "sensor_snapshot": {
+      "filter_dp": 1.7,
+      "discharge_air_temp": 81.2,
+      "fan_vibration": 2.8
+    },
+    "alarm_count_7d": 6,
+    "previous_repair_rate": 0.05,
+    "eq_class": "ahu",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-HYD1-D06",
+    "equipment_id": "hyd_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_FLOW_LOW",
+    "start_time": "2020-06-08T11:00:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Volume flow reduced (1.3 l/min < 1.5 l/min) with concurrent motor power increase on same pump from contamination",
+    "sensor_snapshot": {
+      "FS1": 1.3,
+      "PS1": 91.4,
+      "P1": 2850.0,
+      "SE": 32.5,
+      "TS1": 46.8
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.35,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": ["ALR-HYD1-C01"],
+    "related_wo": "WO-1000047 investigating hydraulic pump pressure loss"
+  },
+  {
+    "alert_id": "ALR-P3-D07",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-06-10T15:45:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Vibration alarm (8.8 mm/s > 7.1 mm/s) on Pump 3 concurrent with new seal leakage observed (different root causes)",
+    "sensor_snapshot": {
+      "vibration_rms": 8.8,
+      "vibration_peak": 15.0
+    },
+    "alarm_count_7d": 3,
+    "previous_repair_rate": 0.58,
+    "eq_class": "pump",
+    "related_alarms": ["ALR-P3-001"],
+    "related_wo": "WO-1000046 open for Pump 3 vibration"
+  },
+  {
+    "alert_id": "ALR-AHU2-D08",
+    "equipment_id": "AHU2",
+    "site_id": "NORTH",
+    "rule_id": "RULE_AHU_FAN_VIB",
+    "start_time": "2020-06-12T09:00:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "acknowledged",
+    "description": "Fan vibration elevated (6.2 mm/s > 5.0 mm/s) with belt tension alarm co-occurring (belt misalignment as shared root cause)",
+    "sensor_snapshot": {
+      "fan_vibration": 6.2,
+      "discharge_air_temp": 76.8,
+      "filter_dp": 1.1
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.42,
+    "eq_class": "ahu",
+    "related_alarms": [],
+    "related_wo": "WO-1000055 for AHU2 filter replacement (WAPPR, covers related maintenance)"
+  }
+]

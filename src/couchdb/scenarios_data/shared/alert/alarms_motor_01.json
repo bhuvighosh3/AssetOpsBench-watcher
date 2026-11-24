@@ -1,0 +1,70 @@
+[
+  {
+    "alert_id": "ALR-MOT1-A02",
+    "equipment_id": "Motor_01",
+    "site_id": "MAIN",
+    "rule_id": "RULE_MOTOR_CURR_HIGH",
+    "start_time": "2020-05-10T06:00:00+00:00",
+    "end_time": null,
+    "severity": 4,
+    "state": "active",
+    "description": "Motor current spike detected (16.8 A > 15 A threshold) during planned shutdown",
+    "sensor_snapshot": {
+      "Vibration_X": 0.3,
+      "motor_current": 16.8,
+      "motor_power_W": 0.0,
+      "motor_schedule": 0
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.10,
+    "eq_class": "motor",
+    "related_alarms": [],
+    "related_wo": "WO-1000051 approved for planned motor maintenance (motor is shut down)"
+  },
+  {
+    "alert_id": "ALR-MOT1-B02",
+    "equipment_id": "Motor_01",
+    "site_id": "MAIN",
+    "rule_id": "RULE_MOTOR_CURR_HIGH",
+    "start_time": "2020-05-18T08:15:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Motor vibration elevated with dominant 2x rotational frequency component",
+    "sensor_snapshot": {
+      "Vibration_X": 3.2,
+      "vibration_2x_amplitude": 2.1,
+      "vibration_1x_amplitude": 0.9,
+      "motor_current": 14.5,
+      "motor_power_W": 2200.0
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.58,
+    "eq_class": "motor",
+    "related_alarms": ["ALR-P3-B02"],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-MOT1-B07",
+    "equipment_id": "Motor_01",
+    "site_id": "MAIN",
+    "rule_id": "RULE_MOTOR_CURR_HIGH",
+    "start_time": "2020-06-05T11:30:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Intermittent vibration spikes at irregular intervals on Motor_01",
+    "sensor_snapshot": {
+      "Vibration_X": 4.5,
+      "vibration_spike_count_1h": 7,
+      "vibration_spike_interval_variance": 0.85,
+      "motor_current": 14.8,
+      "motor_power_W": 2350.0
+    },
+    "alarm_count_7d": 3,
+    "previous_repair_rate": 0.42,
+    "eq_class": "motor",
+    "related_alarms": [],
+    "related_wo": null
+  }
+]

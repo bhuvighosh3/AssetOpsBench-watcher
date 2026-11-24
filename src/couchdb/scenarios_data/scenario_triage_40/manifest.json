@@ -1,0 +1,19 @@
+{
+  "alert": [
+    "shared/alert/alarms_chiller6.json",
+    "shared/alert/alarms_chiller6_extended.json",
+    "shared/alert/alarms_pump3.json",
+    "shared/alert/alarms_pump3_extended.json",
+    "shared/alert/alarms_metro_pump.json",
+    "shared/alert/alarms_hydraulic_pump_1.json",
+    "shared/alert/alarms_motor_01.json",
+    "shared/alert/alarms_compressor_mp1.json",
+    "shared/alert/alarms_ahu2.json",
+    "shared/alert/alarms_category_c.json",
+    "shared/alert/alarms_category_d.json"
+  ],
+  "workorder": "shared/work_order/workorders.csv",
+  "asset": "shared/iot/asset_profile_sample.json",
+  "failure_mode": "shared/fmea/failure_modes_expanded.json",
+  "failure_code": "shared/failure_code/failure_code_sample.csv"
+}

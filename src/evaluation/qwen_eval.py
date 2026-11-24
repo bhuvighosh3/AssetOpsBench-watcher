@@ -30,9 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from evaluation.kev_eval import (  # noqa: E402  (re-uses the AST-loaded benchmark)
-    ALARMS,
-    GROUND_TRUTHS,
+from evaluation.alarm_loader import load_triage_dataset  # noqa: E402
+from evaluation.triage_common import (  # noqa: E402
     WEIGHTS,
     build_questions,
     build_state,
@@ -42,13 +41,17 @@ from jev.models import ChoiceOption, DecisionRequest  # noqa: E402
 from jev.nli_backend import NLIDecisionBackend  # noqa: E402
 from jev.qwen_backend import QwenDecisionBackend, RerankerDecisionBackend  # noqa: E402
 
-VARIANTS = ["v2-fewshot-only", "v2-zeroshot", "v2-fewshot"]
+_DATASET = load_triage_dataset(legacy_only=True)
+ALARMS = _DATASET["alarms"]
+GROUND_TRUTHS = _DATASET["ground_truths"]
+
+VARIANTS = ["v2-zeroshot", "v2-fewshot"]
 OUT_PATH = ROOT / "results/qwen_eval_results.json"
 
 
 def make_requests(alarm_id: str, alarm: dict, variant: str) -> list[DecisionRequest]:
-    state = build_state(alarm_id, alarm, f"strands-{variant}")
-    questions = build_questions(alarm_id, alarm)
+    state = build_state(alarm_id, alarm, f"strands-{variant}", _DATASET)
+    questions = build_questions(alarm_id, alarm, _DATASET)
     ctx = {"benchmark_state": state}
     reqs = []
     for qid, q in questions.items():
@@ -137,7 +140,14 @@ async def main() -> None:
     ap.add_argument("--calibrate", action="store_true", help="contextual calibration")
     ap.add_argument("--tag", default="debias4")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--all", action="store_true", help="Use full 45-alarm set instead of legacy 8")
     args = ap.parse_args()
+
+    if args.all:
+        global _DATASET, ALARMS, GROUND_TRUTHS
+        _DATASET = load_triage_dataset(legacy_only=False)
+        ALARMS = _DATASET["alarms"]
+        GROUND_TRUTHS = _DATASET["ground_truths"]
 
     OUT_PATH.parent.mkdir(exist_ok=True)
     output = json.loads(OUT_PATH.read_text()) if OUT_PATH.exists() else {}

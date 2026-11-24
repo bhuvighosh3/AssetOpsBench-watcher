@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-AHU2-C03", "action": "alert_human", "failure_mode": "filter clogging", "failure_code": "FC004", "urgency": 4, "covered_by_wo": false, "same_root_cause": {"yes": false, "related_alarm": null}}

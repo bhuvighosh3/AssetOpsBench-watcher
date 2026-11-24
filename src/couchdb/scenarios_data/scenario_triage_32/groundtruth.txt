@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-MOT1-C04", "action": "keep_watching", "failure_mode": "shaft misalignment", "failure_code": "FC005", "urgency": 3, "covered_by_wo": false, "same_root_cause": {"yes": true, "related_alarm": "ALR-P3-001"}}

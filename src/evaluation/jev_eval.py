@@ -10,16 +10,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from evaluation.kev_eval import (
-    ALARMS,
-    GROUND_TRUTHS,
+from evaluation.alarm_loader import load_triage_dataset
+from evaluation.triage_common import (
     WEIGHTS,
-    build_state,
     build_questions,
+    build_state,
     score_result,
 )
 from jev.client import JevClient
 from jev.models import DecisionRequest
+
+_DATASET = load_triage_dataset(legacy_only=True)
+ALARMS = _DATASET["alarms"]
+GROUND_TRUTHS = _DATASET["ground_truths"]
 
 
 class JevEvalBackend(JevClient):
@@ -33,8 +36,8 @@ class JevEvalBackend(JevClient):
 
 
 def make_requests(alarm_id, alarm):
-    state = build_state(alarm_id, alarm, "strands-v2-zeroshot")
-    questions = build_questions(alarm_id, alarm)
+    state = build_state(alarm_id, alarm, "strands-v2-zeroshot", _DATASET)
+    questions = build_questions(alarm_id, alarm, _DATASET)
 
     types = {
         "choice": "multiple_choice",
