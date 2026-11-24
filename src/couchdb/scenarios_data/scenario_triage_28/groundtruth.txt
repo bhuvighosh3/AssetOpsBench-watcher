@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-HYD1-D06", "action": "keep_watching", "failure_mode": "contamination", "failure_code": "FC002", "urgency": 2, "covered_by_wo": true, "same_root_cause": {"yes": true, "related_alarm": "ALR-HYD1-C01"}}

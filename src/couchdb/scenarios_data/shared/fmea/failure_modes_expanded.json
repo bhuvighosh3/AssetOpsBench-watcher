@@ -59,5 +59,17 @@
     ],
     "source": "domain-expanded",
     "exhaustive": false
+  },
+  {
+    "asset_class": "ahu",
+    "failure_modes": [
+      "belt failure",
+      "fan bearing wear",
+      "filter clogging",
+      "coil fouling",
+      "damper actuator failure"
+    ],
+    "source": "domain-expanded",
+    "exhaustive": false
   }
 ]

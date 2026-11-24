@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-HYD1-C08", "action": "wake_investigator", "failure_mode": "internal leakage", "failure_code": "FC002", "urgency": 3, "covered_by_wo": false, "same_root_cause": {"yes": true, "related_alarm": "ALR-HYD1-C01"}}

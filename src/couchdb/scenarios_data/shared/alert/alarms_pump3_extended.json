@@ -1,0 +1,89 @@
+[
+  {
+    "alert_id": "ALR-P3-A06",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-05-12T10:30:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Vibration on Pump 3 (RMS 9.5 mm/s > 7.1 mm/s threshold)",
+    "sensor_snapshot": {
+      "vibration_rms": 9.5,
+      "vibration_peak": 28.5,
+      "bearing_temp_C": 72.0
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.88,
+    "eq_class": "pump",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-P3-B05",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-05-15T14:00:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Pump 3 discharge pressure fluctuating with intermittent noise (85 bar < 100 bar)",
+    "sensor_snapshot": {
+      "discharge_pressure": 85.0,
+      "vibration_rms": 6.8,
+      "vibration_peak": 11.2,
+      "noise_level_dB": 92.5
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.50,
+    "eq_class": "pump",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-P3-B02",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-05-18T08:20:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Vibration on Pump 3 with 2x rotational frequency component (8.1 mm/s > 7.1 mm/s)",
+    "sensor_snapshot": {
+      "vibration_rms": 8.1,
+      "vibration_peak": 13.5,
+      "vibration_2x_amplitude": 5.2,
+      "vibration_1x_amplitude": 2.8
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.62,
+    "eq_class": "pump",
+    "related_alarms": ["ALR-MOT1-B02"],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-P3-A06b",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_FLOW_LOW",
+    "start_time": "2020-06-01T13:15:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Pump 3 flow declining gradually over 10 days, now 15% below normal",
+    "sensor_snapshot": {
+      "vibration_rms": 4.2,
+      "vibration_peak": 7.5,
+      "discharge_pressure": 90.5,
+      "flow_rate_lpm": 1.28
+    },
+    "alarm_count_7d": 4,
+    "previous_repair_rate": 0.35,
+    "eq_class": "pump",
+    "related_alarms": [],
+    "related_wo": null
+  }
+]

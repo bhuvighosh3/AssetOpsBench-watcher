@@ -1,0 +1,1 @@
+Triage alarm ALR-MOT1-A02. The alarm reports Motor current spike detected on Motor_01. Determine: (1) recommended action, (2) likely failure mode, (3) failure code, (4) urgency 1-5, (5) whether it is covered by an existing work order, (6) whether it shares a root cause with another active alarm. Return your answer as JSON.

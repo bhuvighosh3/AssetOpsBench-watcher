@@ -1,0 +1,140 @@
+[
+  {
+    "alert_id": "ALR-CH6-A03",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_EFF_DROP",
+    "start_time": "2020-05-10T06:30:00+00:00",
+    "end_time": null,
+    "severity": 1,
+    "state": "active",
+    "description": "Oil pressure trending low (18 psi, informational alert)",
+    "sensor_snapshot": {
+      "Oil Pressure": 18.0,
+      "Condenser Water Temp": 91.3,
+      "Condenser Water Flow": 46.5,
+      "Efficiency": 0.71,
+      "Percent Loaded": 78.0
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.15,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-CH6-A07",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_TEMP_HIGH",
+    "start_time": "2020-07-15T14:00:00+00:00",
+    "end_time": null,
+    "severity": 4,
+    "state": "active",
+    "description": "Condenser water temperature exceeds limit (96.8 F > 95.0 F)",
+    "sensor_snapshot": {
+      "Condenser Water Temp": 96.8,
+      "Condenser Water Flow": 52.3,
+      "Outdoor Air Temp": 102.0,
+      "Percent Loaded": 91.5,
+      "Efficiency": 0.73
+    },
+    "alarm_count_7d": 5,
+    "previous_repair_rate": 0.08,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": "WO-1000045 open for seasonal condenser monitoring"
+  },
+  {
+    "alert_id": "ALR-CH6-B04",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_APPROACH_HIGH",
+    "start_time": "2020-05-18T09:15:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Evaporator approach abnormally high (7.8 delta_F > 5.0 delta_F) with low tonnage",
+    "sensor_snapshot": {
+      "Evaporator Temp": 38.2,
+      "Setpoint Temp": 43.0,
+      "Tonnage": 210.0,
+      "Supply Temp": 50.8,
+      "Condenser Water Temp": 84.5
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.52,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-CH6-B04b",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_EFF_DROP",
+    "start_time": "2020-06-02T11:00:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Chiller efficiency degradation (0.62 < 0.75 threshold) with normal condenser side",
+    "sensor_snapshot": {
+      "Efficiency": 0.62,
+      "Tonnage": 245.0,
+      "Power Input": 215.0,
+      "Condenser Water Flow": 58.0,
+      "Condenser Water Temp": 83.2
+    },
+    "alarm_count_7d": 3,
+    "previous_repair_rate": 0.28,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-CH6-A03b",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_FLOW_LOW",
+    "start_time": "2020-06-10T08:45:00+00:00",
+    "end_time": "2020-06-10T09:15:00+00:00",
+    "severity": 2,
+    "state": "cleared",
+    "description": "Condenser water flow momentarily dipped (48.5 GPM < 50 GPM)",
+    "sensor_snapshot": {
+      "Condenser Water Flow": 48.5,
+      "Supply Temp": 44.1,
+      "Condenser Water Temp": 82.0,
+      "Percent Loaded": 55.0
+    },
+    "alarm_count_7d": 11,
+    "previous_repair_rate": 0.03,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-CH6-B04c",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_EFF_DROP",
+    "start_time": "2020-06-20T15:30:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Efficiency drop with tube scaling indicators (0.69 < 0.75, gradual over 2 weeks)",
+    "sensor_snapshot": {
+      "Efficiency": 0.69,
+      "Tonnage": 260.0,
+      "Power Input": 205.0,
+      "Condenser Water Temp": 87.5,
+      "Condenser Water Flow": 54.0,
+      "Supply Temp": 47.8
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.22,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": null
+  }
+]

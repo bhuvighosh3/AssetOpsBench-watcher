@@ -1,0 +1,72 @@
+[
+  {
+    "alert_id": "ALR-MP1-A05",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-05-14T06:02:00+00:00",
+    "end_time": "2020-05-14T06:08:00+00:00",
+    "severity": 3,
+    "state": "cleared",
+    "description": "Discharge pressure transient during startup (PS1 dipped to 65 bar, Load_Start active)",
+    "sensor_snapshot": {
+      "PS1": 65.0,
+      "Compressor_Pressure_bar": 4.2,
+      "Motor_Current_A": 18.5,
+      "Oil_Temperature_C": 35.0,
+      "Load_Start_Signal": 1
+    },
+    "alarm_count_7d": 12,
+    "previous_repair_rate": 0.02,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-MP1-B03",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-05-22T10:00:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Compressor discharge pressure reduced gradually over weeks (Compressor_Pressure 7.5 bar, normal 10 bar)",
+    "sensor_snapshot": {
+      "PS1": 90.0,
+      "Compressor_Pressure_bar": 7.5,
+      "Motor_Current_A": 14.2,
+      "Oil_Temperature_C": 48.0,
+      "Reservoir_Pressure_bar": 6.8
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.40,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-MP1-B08",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-06-01T14:00:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Oil temperature elevated with slightly reduced air output (Oil_Temperature 58 C)",
+    "sensor_snapshot": {
+      "PS1": 96.5,
+      "Compressor_Pressure_bar": 8.8,
+      "Motor_Current_A": 13.5,
+      "Oil_Temperature_C": 58.0,
+      "Pneumatic_Panel_Pressure_bar": 5.5,
+      "Cyclone_Filter_Drop_Pressure_bar": 0.8
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.28,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": [],
+    "related_wo": null
+  }
+]

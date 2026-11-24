@@ -26,7 +26,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from evaluation.kev_eval import GROUND_TRUTHS, score_result  # noqa: E402
+from evaluation.alarm_loader import load_triage_dataset  # noqa: E402
+from evaluation.triage_common import score_result  # noqa: E402
+
+_DATASET = load_triage_dataset(legacy_only=True)
+GROUND_TRUTHS = _DATASET["ground_truths"]
 
 R = ROOT / "results"
 ALARMS = list(GROUND_TRUTHS)

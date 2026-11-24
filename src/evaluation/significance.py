@@ -42,8 +42,17 @@ SCALE = 10_000  # weighted scores are stored to 4 dp -> exact integers
 
 
 # --------------------------------------------------------------------------
-# Reuse benchmark definitions without importing heavy modules
+# Reuse benchmark definitions via shared modules (no AST hacks needed)
 # --------------------------------------------------------------------------
+import sys
+sys.path.insert(0, str(ROOT / "src"))
+
+from evaluation.alarm_loader import load_triage_dataset  # noqa: E402
+from evaluation.triage_common import WEIGHTS, score_result  # noqa: E402
+
+_DATASET = load_triage_dataset(legacy_only=True)
+GROUND_TRUTHS = _DATASET["ground_truths"]
+
 def _ast_load(path: Path, names: set[str], namespace: dict) -> dict:
     tree = ast.parse(path.read_text())
     keep = []
@@ -57,13 +66,6 @@ def _ast_load(path: Path, names: set[str], namespace: dict) -> dict:
     exec(compile(ast.Module(body=keep, type_ignores=[]), str(path), "exec"), namespace)
     return namespace
 
-
-_SE = _ast_load(
-    ROOT / "src/evaluation/strands_eval.py",
-    {"GROUND_TRUTHS", "WEIGHTS", "score_result"},
-    {"json": json},
-)
-GROUND_TRUTHS, WEIGHTS, score_result = _SE["GROUND_TRUTHS"], _SE["WEIGHTS"], _SE["score_result"]
 _QA = _ast_load(
     ROOT / "src/evaluation/qwen_analysis.py",
     {"YES_T", "_pred", "rescore", "council"},
@@ -223,8 +225,19 @@ def holm(ps: list[float]) -> list[float]:
     return adj
 
 
-def signflip_p(diffs) -> float:
-    """Exact two-sided paired sign-flip p-value (all 2^n patterns)."""
+def signflip_p(diffs, mc_threshold: int = 25, mc_samples: int = 100_000) -> float:
+    """Two-sided paired sign-flip p-value.
+
+    Exact (all 2^n patterns) when n <= mc_threshold; Monte Carlo
+    approximation with mc_samples random sign-flips otherwise.
+    """
+    n = len(diffs)
+    if n <= mc_threshold:
+        return _signflip_exact(diffs)
+    return _signflip_mc(diffs, mc_samples)
+
+
+def _signflip_exact(diffs) -> float:
     ints = [round(d * SCALE) for d in diffs]
     obs = abs(sum(ints))
     dist = {0: 1}
@@ -236,6 +249,18 @@ def signflip_p(diffs) -> float:
         dist = nd
     total = 2 ** len(ints)
     return sum(c for s, c in dist.items() if abs(s) >= obs) / total
+
+
+def _signflip_mc(diffs, n_samples: int = 100_000) -> float:
+    rng = random.Random(SEED + 1)
+    ints = [round(d * SCALE) for d in diffs]
+    obs = abs(sum(ints))
+    hits = 0
+    for _ in range(n_samples):
+        s = sum(d * rng.choice((1, -1)) for d in ints)
+        if abs(s) >= obs - 1:
+            hits += 1
+    return hits / n_samples
 
 
 def paired(a: dict, b: dict) -> dict:
