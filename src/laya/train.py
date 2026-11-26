@@ -134,6 +134,7 @@ def _compute_kl_loss(
             target_sum = target.sum()
             if target_sum > 0:
                 target = target / target_sum
+                target = target.clamp(min=1e-8)
                 kl_total = kl_total + F.kl_div(log_probs[i], target, reduction="sum")
                 count += 1
 
