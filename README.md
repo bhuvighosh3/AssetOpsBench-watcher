@@ -625,6 +625,8 @@ Out of 8 alarms, only 3 need an expensive response (2 agent, 1 human). The other
 
 ## Measured Results
 
+> **Full interactive report:** [Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) — per-alarm action accuracy, head-to-head rankings, training curves, and deployment recommendations.
+
 ### Expanded eval (45 alarms)
 
 All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%. Run on NVIDIA L4 GPU (GCE asia-northeast3).
