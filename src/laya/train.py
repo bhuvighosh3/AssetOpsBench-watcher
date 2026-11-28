@@ -105,7 +105,7 @@ def _compute_loss(
         kl = _compute_kl_loss(outputs, batch, device)
         total_loss = total_loss + loss_cfg["kl_weight"] * kl
 
-    return total_loss
+    return total_loss.clamp(max=100.0)
 
 
 def _compute_kl_loss(

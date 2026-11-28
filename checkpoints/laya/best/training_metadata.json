@@ -1,12 +1,12 @@
 {
-  "epoch": 8,
-  "val_loss": 0.19761619672889355,
+  "epoch": 10,
+  "val_loss": 0.7883835433324178,
   "val_metrics": {
-    "val_loss": 0.19761619672889355,
-    "mc_accuracy": 0.9775051124744376,
-    "rating_accuracy": 1.0,
-    "yn_accuracy": 0.8450148075024679,
-    "weighted_accuracy": 0.9477567693602795
+    "val_loss": 0.7883835433324178,
+    "mc_accuracy": 0.8868438991138378,
+    "rating_accuracy": 0.5961538461538461,
+    "yn_accuracy": 0.84106614017769,
+    "weighted_accuracy": 0.8317959514358021
   },
-  "train_loss": 0.19076278561602522
+  "train_loss": 0.7869359304374084
 }

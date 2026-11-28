@@ -50,7 +50,7 @@ flowchart LR
         SC["Strands contrastive -- 0.665 -- 33/45 actions"]
         Q3["Qwen 3B zero-shot -- 0.599 -- 25/45 actions"]
         Q1["Qwen 1.5B zero-shot -- 0.562 -- 25/45 actions"]
-        L["Laya fine-tuned -- 0.421 -- 15/45 actions"]
+        L["Laya fine-tuned -- 0.413 -- 12/45 actions"]
     end
 ```
 
@@ -260,7 +260,7 @@ It can filter on severity (4 → alert_human) but it has no idea:
 - **What breaks next?** Without the failure cascade, it can't judge urgency beyond the severity number
 - **What kind of failure is this?** Without "Common failure modes: condenser water-side fouling (most common, causes flow reduction + temp increase + efficiency drop)", it can't answer Q2 (failure mode)
 
-This is why Strands zero-shot (0.766, with profiles and rules) beats Laya fine-tuned (0.505, without them) despite Laya being trained on 30k examples. Laya saw plenty of alarms in training, but its input format has no equipment context -- it can only pattern-match on severity and alarm text, not reason about the machine.
+This is why Strands zero-shot (0.720, with profiles and rules) beats Laya fine-tuned (0.413, without them) despite Laya being trained on 24k examples. Laya saw plenty of alarms in training, but its input format has no equipment context -- it can only pattern-match on severity and alarm text, not reason about the machine.
 
 The profiles are essentially an equipment manual compressed into 5 lines. In a real deployment, these would come from the asset management system (Maximo) or a knowledge base, not be hardcoded per equipment class.
 
@@ -642,7 +642,7 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 | `qwen` Qwen2.5-1.5B zero-shot | Off-the-shelf 1.5B, log-prob scoring | 0.562 | 25/45 (55.6%) | $0 | ~0.3s GPU |
 | `qwen` Qwen2.5-1.5B few-shot | Off-the-shelf 1.5B + examples | 0.531 | 22/45 (48.9%) | $0 | ~0.3s GPU |
 | `qwen` Qwen2.5-1.5B contrastive | Off-the-shelf 1.5B + contrastive pairs | 0.441 | 19/45 (42.2%) | $0 | ~0.3s GPU |
-| `laya` | Fine-tuned 421M encoder | 0.421 | 15/45 (33.3%) | $0 | ~0.7s GPU |
+| `laya` | Fine-tuned 421M encoder | 0.413 | 12/45 (26.7%) | $0 | ~0.3s GPU |
 
 **Rule baseline proves the eval works.** On the legacy 8 alarms, rule_v2 gets 8/8 actions correct (100%) — indistinguishable from the best models. On the expanded 45 alarms, it drops to 33/45 (73.3%). The rule-breaking alarms (categories A–D) are doing their job: they expose where models need to reason beyond simple thresholds.
 
@@ -681,25 +681,25 @@ Results on the original 8-alarm set are preserved in the results files for backw
 - Contrastive pairs hurt Qwen (3B: 20/45, 1.5B: 19/45) — small LLMs can't process the contrastive reasoning as effectively as the purpose-built Strands decision model.
 
 **Laya (fine-tuned encoder) confirms the domain gap:**
-- Dropped from 0.505 (4/8) to 0.421 (15/45) — severe `keep_watching` bias from synthetic training distribution.
-- 94.8% on synthetic data, 33.3% action accuracy on real expanded alarms. The gap worsens as alarms diverge further from training patterns.
+- Dropped from 0.505 (4/8) to 0.413 (12/45) after retraining — severe over-escalation bias (predicts mostly `alert_human` or `wake_investigator`, rarely `keep_watching` or `ignore`).
+- 83.2% weighted accuracy on synthetic validation data, 26.7% action accuracy on real expanded alarms. The gap worsens as alarms diverge further from training patterns.
 
 ### Laya Training Curve
 
-10 epochs on NVIDIA L4 GPU, fp32. Best checkpoint at epoch 8.
+10 epochs on NVIDIA L4 GPU (22 GB), fp32, batch_size=8, lr=5e-6, kl_weight=0. Best checkpoint at epoch 10.
 
 | Epoch | Val Loss | MC Acc | Rating Acc | YN Acc | Weighted Acc | Notes |
 |-------|----------|--------|------------|--------|--------------|-------|
-| 1 | 2.4954 | 38.4% | 24.8% | 70.4% | 44.3% | Encoder frozen |
-| 2 | 2.3235 | 48.7% | 22.1% | 73.6% | 51.0% | Encoder frozen |
-| 3 | 1.2056 | 82.1% | 27.7% | 84.6% | 74.5% | Encoder unfrozen |
-| 4 | 0.6529 | 88.1% | 65.2% | 85.2% | 84.0% | |
-| 5 | 0.2605 | 95.8% | 99.2% | 82.5% | 93.0% | |
-| 6 | 0.2009 | 97.8% | 99.6% | 85.3% | 94.9% | |
-| 7 | 0.2053 | 97.8% | 99.8% | 85.0% | 94.9% | |
-| **8** | **0.1976** | **97.8%** | **100%** | **84.5%** | **94.8%** | **Best** |
-| 9 | 0.2127 | 97.8% | 100% | 84.4% | 94.8% | |
-| 10 | 0.2257 | 97.6% | 100% | 84.8% | 94.8% | |
+| 1 | 2.4717 | 34.8% | 24.0% | 63.7% | 40.4% | Encoder frozen |
+| 2 | 2.3859 | 38.3% | 21.5% | 63.7% | 42.1% | Encoder frozen |
+| 3 | 1.5343 | 70.4% | 27.7% | 83.0% | 67.2% | Encoder unfrozen |
+| 4 | 1.2240 | 80.6% | 26.3% | 82.9% | 73.0% | |
+| 5 | 1.1643 | 81.7% | 22.7% | 84.5% | 73.5% | |
+| 6 | 1.0904 | 82.1% | 40.8% | 82.2% | 76.0% | |
+| 7 | 0.9386 | 85.8% | 52.7% | 84.3% | 80.4% | |
+| 8 | 0.8175 | 88.5% | 58.3% | 84.2% | 82.9% | |
+| 9 | 0.7901 | 88.8% | 59.0% | 84.1% | 83.1% | |
+| **10** | **0.7884** | **88.7%** | **59.6%** | **84.1%** | **83.2%** | **Best** |
 
 ---
 
@@ -724,12 +724,12 @@ The challenge: only **8 real alarm instances** exist in-repo (48 labeled example
 
 | Head | Accuracy | Notes |
 |------|----------|-------|
-| MC | 97.8% | Near-perfect on synthetic distribution |
-| Rating | 100% | Ordinal regression converges fully |
-| Yes/No | 84.5% | Hardest head — context-dependent |
-| **Weighted** | **94.8%** | On synthetic val set |
+| MC | 88.7% | Action, failure_mode, failure_code |
+| Rating | 59.6% | Ordinal urgency regression |
+| Yes/No | 84.1% | covered_by_wo, same_root_cause |
+| **Weighted** | **83.2%** | On synthetic val set |
 
-**Key finding:** Despite excellent synthetic metrics (94.8%), Laya scores only 50.5% on real alarms — a classic domain gap. The synthetic data generator produces alarm patterns that are more uniform and rule-following than real triage scenarios. Strands' zero-shot approach (0.766) outperforms Laya without any training data, suggesting that for small-data industrial domains, structured prompting with decision rules is more effective than fine-tuning on synthetic data.
+**Key finding:** Despite reasonable synthetic metrics (83.2%), Laya scores only 41.3% on real alarms — a classic domain gap. The retrained model over-escalates heavily (predicts `alert_human` or `wake_investigator` for almost everything, rarely `keep_watching` or `ignore`). Strands' zero-shot approach (0.720) outperforms Laya without any training data, suggesting that for small-data industrial domains, structured prompting with decision rules is more effective than fine-tuning on synthetic data.
 
 ### Not Yet Measured
 
