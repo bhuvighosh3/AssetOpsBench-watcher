@@ -78,5 +78,75 @@
     "threshold": 15.0,
     "threshold_unit": "A",
     "severity": 4
+  },
+  {
+    "rule_id": "RULE_MOTOR_VIB_HIGH",
+    "description": "Excessive vibration detected on motor",
+    "equipment_class": "motor",
+    "sensor": "Vibration_X",
+    "condition": "above",
+    "threshold": 7.1,
+    "threshold_unit": "mm/s",
+    "severity": 3
+  },
+  {
+    "rule_id": "RULE_MOTOR_TEMP_HIGH",
+    "description": "Motor winding or bearing temperature exceeds limit",
+    "equipment_class": "motor",
+    "sensor": "motor_temp",
+    "condition": "above",
+    "threshold": 80.0,
+    "threshold_unit": "C",
+    "severity": 4
+  },
+  {
+    "rule_id": "RULE_AHU_FILTER_DP",
+    "description": "Filter differential pressure exceeds limit indicating clogging",
+    "equipment_class": "ahu",
+    "sensor": "filter_dp",
+    "condition": "above",
+    "threshold": 1.5,
+    "threshold_unit": "inWC",
+    "severity": 2
+  },
+  {
+    "rule_id": "RULE_AHU_TEMP_HIGH",
+    "description": "Discharge air temperature exceeds setpoint tolerance",
+    "equipment_class": "ahu",
+    "sensor": "discharge_air_temp",
+    "condition": "above",
+    "threshold": 85.0,
+    "threshold_unit": "F",
+    "severity": 3
+  },
+  {
+    "rule_id": "RULE_AHU_FAN_VIB",
+    "description": "Supply fan vibration exceeds acceptable level",
+    "equipment_class": "ahu",
+    "sensor": "fan_vibration",
+    "condition": "above",
+    "threshold": 5.0,
+    "threshold_unit": "mm/s",
+    "severity": 3
+  },
+  {
+    "rule_id": "RULE_COMP_OIL_TEMP",
+    "description": "Compressor oil temperature exceeds safe operating range",
+    "equipment_class": "compressor",
+    "sensor": "Oil_Temperature_C",
+    "condition": "above",
+    "threshold": 90.0,
+    "threshold_unit": "C",
+    "severity": 3
+  },
+  {
+    "rule_id": "RULE_COMP_PRESS_LOW",
+    "description": "Compressor discharge pressure below minimum operating range",
+    "equipment_class": "compressor",
+    "sensor": "Compressor_Pressure_bar",
+    "condition": "below",
+    "threshold": 7.0,
+    "threshold_unit": "bar",
+    "severity": 3
   }
 ]

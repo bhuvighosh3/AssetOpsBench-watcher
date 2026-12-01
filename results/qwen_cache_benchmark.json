@@ -1,0 +1,14 @@
+{
+  "Qwen2.5-0.5B-Instruct": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "mps",
+    "variants_per_alarm": 17,
+    "prefix_tokens": 1669,
+    "mean_suffix_tokens": 87,
+    "naive_s": 11.516,
+    "prefix_cache_batched_s": 1.818,
+    "speedup": 6.33,
+    "argmax_agreement": 1.0,
+    "max_abs_logprob_diff": 0.0
+  }
+}

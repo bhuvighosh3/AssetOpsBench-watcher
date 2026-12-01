@@ -1,0 +1,169 @@
+[
+  {
+    "alert_id": "ALR-HYD1-C01",
+    "equipment_id": "hyd_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-05-22T09:30:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Discharge pressure below threshold (88.5 bar < 100 bar) on hydraulic pump pressure side",
+    "sensor_snapshot": {
+      "PS1": 88.5,
+      "PS2": 95.2,
+      "FS1": 1.6,
+      "TS1": 42.1,
+      "VS1": 1.2
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.48,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": [],
+    "related_wo": "WO-1000054 open for hydraulic cooling subsystem flush"
+  },
+  {
+    "alert_id": "ALR-P3-C02",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-05-11T14:00:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Excessive vibration on Pump 3 (9.1 mm/s > 7.1 mm/s threshold)",
+    "sensor_snapshot": {
+      "vibration_rms": 9.1,
+      "vibration_peak": 15.8
+    },
+    "alarm_count_7d": 3,
+    "previous_repair_rate": 0.62,
+    "eq_class": "pump",
+    "related_alarms": [],
+    "related_wo": "WO-1000048 for Pump 3 bearing replacement (CANCELLED)"
+  },
+  {
+    "alert_id": "ALR-AHU2-C03",
+    "equipment_id": "AHU2",
+    "site_id": "NORTH",
+    "rule_id": "RULE_AHU_FILTER_DP",
+    "start_time": "2020-09-02T07:45:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Filter differential pressure high (2.1 inWC > 1.5 inWC) on AHU2 serving server room",
+    "sensor_snapshot": {
+      "filter_dp": 2.1,
+      "discharge_air_temp": 79.5,
+      "fan_vibration": 3.2
+    },
+    "alarm_count_7d": 15,
+    "previous_repair_rate": 0.85,
+    "eq_class": "ahu",
+    "related_alarms": [],
+    "related_wo": "WO-1000050 quarterly PM on AHU2 (COMPLETED 2020-06-15)"
+  },
+  {
+    "alert_id": "ALR-MOT1-C04",
+    "equipment_id": "Motor_01",
+    "site_id": "MAIN",
+    "rule_id": "RULE_MOTOR_VIB_HIGH",
+    "start_time": "2020-05-16T10:30:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Motor vibration elevated (8.2 mm/s > 7.1 mm/s threshold) on Motor_01 driving PUMP3",
+    "sensor_snapshot": {
+      "Vibration_X": 8.2
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.40,
+    "eq_class": "motor",
+    "related_alarms": ["ALR-P3-001"],
+    "related_wo": "WO-1000046 open for Pump 3 vibration (on PUMP3, not Motor_01)"
+  },
+  {
+    "alert_id": "ALR-CH6-C05",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_EFF_DROP",
+    "start_time": "2020-05-19T08:00:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Chiller efficiency dropped to 0.71 (threshold 0.75)",
+    "sensor_snapshot": {
+      "Efficiency": 0.71,
+      "Tonnage": 265.0,
+      "Power Input": 185.4
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.30,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": "WO-1000052 for Chiller 6 refrigerant charge check (WAPPR)"
+  },
+  {
+    "alert_id": "ALR-MP1-C06",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_COMP_OIL_TEMP",
+    "start_time": "2020-05-13T11:30:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Compressor oil temperature elevated (92.4 C > 90 C threshold)",
+    "sensor_snapshot": {
+      "Oil_Temperature_C": 92.4,
+      "Motor_Current_A": 13.8,
+      "Compressor_Pressure_bar": 8.9
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.45,
+    "eq_class": "compressor",
+    "related_alarms": [],
+    "related_wo": "WO-1000049 for compressor oil system inspection (WAPPR)"
+  },
+  {
+    "alert_id": "ALR-P3-C07",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-05-05T16:20:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "acknowledged",
+    "description": "Excessive vibration on Pump 3 (7.8 mm/s > 7.1 mm/s threshold)",
+    "sensor_snapshot": {
+      "vibration_rms": 7.8,
+      "vibration_peak": 13.1
+    },
+    "alarm_count_7d": 4,
+    "previous_repair_rate": 0.55,
+    "eq_class": "pump",
+    "related_alarms": ["ALR-P3-001"],
+    "related_wo": "WO-1000046 open for Pump 3 vibration (lists BEARING-WEAR, actual fault is cavitation)"
+  },
+  {
+    "alert_id": "ALR-HYD1-C08",
+    "equipment_id": "hyd_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_FLOW_LOW",
+    "start_time": "2020-05-23T13:15:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Volume flow below threshold (1.1 l/min < 1.5 l/min) on hydraulic pump",
+    "sensor_snapshot": {
+      "FS1": 1.1,
+      "PS1": 82.7,
+      "FS2": 3.8,
+      "TS1": 44.6
+    },
+    "alarm_count_7d": 3,
+    "previous_repair_rate": 0.52,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": ["ALR-HYD1-C01"],
+    "related_wo": null
+  }
+]

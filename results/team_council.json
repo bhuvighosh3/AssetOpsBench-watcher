@@ -1,0 +1,374 @@
+{
+  "reference_strands_fewshot": 0.8578,
+  "singles_yes_at_0.5": [
+    {
+      "members": [
+        "strands few-shot"
+      ],
+      "score": 0.8453,
+      "actions": 8,
+      "vs_strands_fewshot_diff": -0.0125,
+      "vs_strands_fewshot_p": 0.75,
+      "wins_ties_losses": [
+        2,
+        4,
+        2
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.9625,
+        "ALR-CH6-002": 0.7,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 0.8125,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 1.0,
+        "ALR-MP1-001": 0.7625,
+        "ALR-MP1-002": 1.0
+      }
+    },
+    {
+      "members": [
+        "strands zero-shot"
+      ],
+      "score": 0.7281,
+      "actions": 7,
+      "vs_strands_fewshot_diff": -0.1297,
+      "vs_strands_fewshot_p": 0.0625,
+      "wins_ties_losses": [
+        1,
+        2,
+        5
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.9625,
+        "ALR-CH6-002": 0.85,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 0.775,
+        "ALR-P3-001": 0.3625,
+        "ALR-P3-002": 0.65,
+        "ALR-MP1-001": 0.6125,
+        "ALR-MP1-002": 0.85
+      }
+    },
+    {
+      "members": [
+        "jev zero-shot"
+      ],
+      "score": 0.7906,
+      "actions": 6,
+      "vs_strands_fewshot_diff": -0.0672,
+      "vs_strands_fewshot_p": 0.5,
+      "wins_ties_losses": [
+        4,
+        0,
+        4
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 1.0,
+        "ALR-CH6-002": 0.9625,
+        "ALR-CH6-003": 0.6125,
+        "ALR-CH6-004": 1.0,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 0.475,
+        "ALR-MP1-001": 0.55,
+        "ALR-MP1-002": 0.9625
+      }
+    },
+    {
+      "members": [
+        "kev few-shot-only"
+      ],
+      "score": 0.6734,
+      "actions": 6,
+      "vs_strands_fewshot_diff": -0.1844,
+      "vs_strands_fewshot_p": 0.0312,
+      "wins_ties_losses": [
+        0,
+        2,
+        6
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.9625,
+        "ALR-CH6-002": 0.525,
+        "ALR-CH6-003": 0.075,
+        "ALR-CH6-004": 0.85,
+        "ALR-P3-001": 0.5125,
+        "ALR-P3-002": 0.775,
+        "ALR-MP1-001": 0.7625,
+        "ALR-MP1-002": 0.925
+      }
+    },
+    {
+      "members": [
+        "qwen 3B few-shot"
+      ],
+      "score": 0.7516,
+      "actions": 6,
+      "vs_strands_fewshot_diff": -0.1062,
+      "vs_strands_fewshot_p": 0.1172,
+      "wins_ties_losses": [
+        2,
+        0,
+        6
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 1.0,
+        "ALR-CH6-002": 0.6625,
+        "ALR-CH6-003": 0.475,
+        "ALR-CH6-004": 0.85,
+        "ALR-P3-001": 0.8,
+        "ALR-P3-002": 0.9625,
+        "ALR-MP1-001": 0.7,
+        "ALR-MP1-002": 0.5625
+      }
+    },
+    {
+      "members": [
+        "qwen 1.5B few-shot-only"
+      ],
+      "score": 0.7078,
+      "actions": 5,
+      "vs_strands_fewshot_diff": -0.15,
+      "vs_strands_fewshot_p": 0.0156,
+      "wins_ties_losses": [
+        0,
+        1,
+        7
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.5625,
+        "ALR-CH6-002": 0.775,
+        "ALR-CH6-003": 0.5875,
+        "ALR-CH6-004": 0.75,
+        "ALR-P3-001": 0.6625,
+        "ALR-P3-002": 0.925,
+        "ALR-MP1-001": 0.475,
+        "ALR-MP1-002": 0.925
+      }
+    },
+    {
+      "members": [
+        "laya"
+      ],
+      "score": 0.5047,
+      "actions": 4,
+      "vs_strands_fewshot_diff": -0.3531,
+      "vs_strands_fewshot_p": 0.0078,
+      "wins_ties_losses": [
+        0,
+        0,
+        8
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.5625,
+        "ALR-CH6-002": 0.7,
+        "ALR-CH6-003": 0.475,
+        "ALR-CH6-004": 0.625,
+        "ALR-P3-001": 0.5,
+        "ALR-P3-002": 0.1125,
+        "ALR-MP1-001": 0.3,
+        "ALR-MP1-002": 0.7625
+      }
+    }
+  ],
+  "pre_registered": [
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot"
+      ],
+      "score": 0.9016,
+      "actions": 8,
+      "vs_strands_fewshot_diff": 0.0437,
+      "vs_strands_fewshot_p": 0.25,
+      "wins_ties_losses": [
+        3,
+        5,
+        0
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.9625,
+        "ALR-CH6-002": 1.0,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 0.9625,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 1.0,
+        "ALR-MP1-001": 0.7625,
+        "ALR-MP1-002": 1.0
+      }
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot",
+        "kev few-shot-only"
+      ],
+      "score": 0.9062,
+      "actions": 8,
+      "vs_strands_fewshot_diff": 0.0484,
+      "vs_strands_fewshot_p": 0.125,
+      "wins_ties_losses": [
+        4,
+        4,
+        0
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.9625,
+        "ALR-CH6-002": 1.0,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 1.0,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 1.0,
+        "ALR-MP1-001": 0.7625,
+        "ALR-MP1-002": 1.0
+      }
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot",
+        "qwen 3B few-shot"
+      ],
+      "score": 0.8969,
+      "actions": 8,
+      "vs_strands_fewshot_diff": 0.0391,
+      "vs_strands_fewshot_p": 0.1797,
+      "wins_ties_losses": [
+        6,
+        0,
+        2
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 1.0,
+        "ALR-CH6-002": 0.9625,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 1.0,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 0.925,
+        "ALR-MP1-001": 0.8,
+        "ALR-MP1-002": 0.9625
+      }
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot",
+        "kev few-shot-only",
+        "qwen 3B few-shot"
+      ],
+      "score": 0.8969,
+      "actions": 8,
+      "vs_strands_fewshot_diff": 0.0391,
+      "vs_strands_fewshot_p": 0.1797,
+      "wins_ties_losses": [
+        6,
+        0,
+        2
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 1.0,
+        "ALR-CH6-002": 0.9625,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 1.0,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 0.925,
+        "ALR-MP1-001": 0.8,
+        "ALR-MP1-002": 0.9625
+      }
+    },
+    {
+      "members": [
+        "jev zero-shot",
+        "qwen 3B few-shot"
+      ],
+      "score": 0.9016,
+      "actions": 8,
+      "vs_strands_fewshot_diff": 0.0438,
+      "vs_strands_fewshot_p": 0.1719,
+      "wins_ties_losses": [
+        6,
+        0,
+        2
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 1.0,
+        "ALR-CH6-002": 0.9625,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 1.0,
+        "ALR-P3-001": 0.8,
+        "ALR-P3-002": 0.925,
+        "ALR-MP1-001": 0.8,
+        "ALR-MP1-002": 0.9625
+      }
+    },
+    {
+      "members": [
+        "jev zero-shot",
+        "kev few-shot-only",
+        "qwen 3B few-shot"
+      ],
+      "score": 0.8969,
+      "actions": 8,
+      "vs_strands_fewshot_diff": 0.0391,
+      "vs_strands_fewshot_p": 0.1797,
+      "wins_ties_losses": [
+        6,
+        0,
+        2
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 1.0,
+        "ALR-CH6-002": 0.9625,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 1.0,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 0.925,
+        "ALR-MP1-001": 0.8,
+        "ALR-MP1-002": 0.9625
+      }
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "strands zero-shot",
+        "jev zero-shot",
+        "kev few-shot-only",
+        "qwen 3B few-shot",
+        "qwen 1.5B few-shot-only"
+      ],
+      "score": 0.8875,
+      "actions": 8,
+      "vs_strands_fewshot_diff": 0.0297,
+      "vs_strands_fewshot_p": 0.5,
+      "wins_ties_losses": [
+        3,
+        4,
+        1
+      ],
+      "per_alarm": {
+        "ALR-CH6-001": 0.9625,
+        "ALR-CH6-002": 1.0,
+        "ALR-CH6-003": 0.7625,
+        "ALR-CH6-004": 0.85,
+        "ALR-P3-001": 0.7625,
+        "ALR-P3-002": 1.0,
+        "ALR-MP1-001": 0.7625,
+        "ALR-MP1-002": 1.0
+      }
+    }
+  ],
+  "loo_selected": {
+    "score": 0.8828,
+    "vs_strands_fewshot_diff": 0.025,
+    "vs_strands_fewshot_p": 0.4375,
+    "picked": [
+      "strands few-shot + jev zero-shot + kev few-shot-only",
+      "jev zero-shot + qwen 3B few-shot + laya",
+      "strands few-shot + jev zero-shot + kev few-shot-only",
+      "strands few-shot + jev zero-shot",
+      "strands few-shot + jev zero-shot + kev few-shot-only",
+      "jev zero-shot + qwen 3B few-shot",
+      "strands few-shot + jev zero-shot + kev few-shot-only",
+      "jev zero-shot + qwen 3B few-shot + laya"
+    ]
+  }
+}

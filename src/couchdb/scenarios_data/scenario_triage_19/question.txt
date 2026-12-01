@@ -1,0 +1,1 @@
+Triage alarm ALR-CH6-C05. The alarm reports Chiller efficiency dropped to 0.71 on Chiller 6. Determine: (1) recommended action, (2) likely failure mode, (3) failure code, (4) urgency 1-5, (5) whether it is covered by an existing work order, (6) whether it shares a root cause with another active alarm. Return your answer as JSON.

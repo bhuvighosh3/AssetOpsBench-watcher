@@ -31,6 +31,14 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"openai-decisions"`` — OpenAI Decisions API (gpt-6-luna), Jev-style input
         ``"openai-decisions-rules"`` — same, with the Strands state + decision rules
         ``"bert"``             — plain fine-tuned ModernBERT (fixed-label heads)
+        ``"qwen"``             — any HF instruct LLM (default Qwen2.5-1.5B) scored via option log-probs
+        ``"qwen-fewshot"``     — qwen with retrieved examples
+        ``"qwen-calibrated"``  — qwen with contextual calibration
+        ``"qwen-cascade"``     — Qwen2.5-1.5B, deferring low-confidence alarms to 3B
+        ``"qwen-council"``     — ensemble of Qwen2.5 0.5B/1.5B/3B
+        ``"qwen-reranker"``    — Qwen3-Reranker-0.6B pointwise option scoring
+        ``"nli"``              — ModernBERT-large zero-shot NLI classifier
+        ``"hf:<model-id>"``    — same backend, arbitrary HF model
     """
     if provider == "jev":
         from .client import JevClient

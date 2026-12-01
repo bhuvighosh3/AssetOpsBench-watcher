@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Laya eval on 8 triage alarms.
+"""Laya eval on triage alarms.
 
-Loads alarms from repo scenario data, ground truths from scenario_triage_*/groundtruth.txt.
-Same scoring as strands_eval.py for direct comparison.
+Usage::
+
+    PYTHONPATH=src python src/evaluation/laya_eval.py          # legacy 8 alarms
+    PYTHONPATH=src python src/evaluation/laya_eval.py --all    # full 45-alarm set
 """
+import argparse
 import asyncio
 import csv
 import json
@@ -12,52 +15,18 @@ import sys
 import time
 from pathlib import Path
 
-src = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(src))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 
-os.chdir(src.parent)
+os.chdir(ROOT)
 
+from evaluation.alarm_loader import load_triage_dataset
+from evaluation.triage_common import ACTIONS, WEIGHTS, score_result as _score_result
 from jev.models import DecisionRequest, ChoiceOption
 from laya.backend import LayaDecisionBackend
 
-# ---------------------------------------------------------------------------
-# Load data from repo files
-# ---------------------------------------------------------------------------
-
 SCENARIO_DIR = Path("src/couchdb/scenarios_data")
 SHARED = SCENARIO_DIR / "shared"
-
-def load_alarms() -> dict:
-    alarms = {}
-    eq_class_map = {
-        "alarms_chiller6.json": "chiller",
-        "alarms_pump3.json": "pump",
-        "alarms_metro_pump.json": "hydraulic_pump",
-    }
-    for fname, eq_class in eq_class_map.items():
-        data = json.loads((SHARED / "alert" / fname).read_text())
-        for a in data:
-            a["eq_class"] = eq_class
-            alarms[a["alert_id"]] = a
-    return alarms
-
-def load_ground_truths() -> dict:
-    gts = {}
-    for d in sorted(SCENARIO_DIR.glob("scenario_triage_*")):
-        gt_file = d / "groundtruth.txt"
-        if gt_file.exists():
-            gt = json.loads(gt_file.read_text())
-            alarm_id = gt["alarm_id"]
-            src_val = gt.get("same_root_cause", {})
-            gts[alarm_id] = {
-                "action": gt["action"],
-                "failure_mode": gt["failure_mode"],
-                "failure_code": gt["failure_code"],
-                "urgency": gt["urgency"],
-                "covered_by_wo": gt["covered_by_wo"],
-                "same_root_cause": src_val["yes"] if isinstance(src_val, dict) else src_val,
-            }
-    return gts
 
 def load_failure_codes() -> dict:
     fcs = {}
@@ -68,31 +37,16 @@ def load_failure_codes() -> dict:
             fcs[row["code"]] = row["description"]
     return fcs
 
-ALARMS = load_alarms()
-GROUND_TRUTHS = load_ground_truths()
 FAILURE_CODES = load_failure_codes()
-
-FAILURE_MODES = {
-    "chiller": ["condenser water-side fouling", "refrigerant leak", "compressor motor failure",
-                 "low refrigerant charge", "tube scaling", "oil contamination"],
-    "pump": ["seal leakage", "impeller wear", "bearing failure", "cavitation", "shaft misalignment"],
-    "hydraulic_pump": ["internal leakage", "contamination", "cavitation", "seal degradation", "relief valve failure"],
-}
 FC_CODES = list(FAILURE_CODES.keys())
-ACTIONS = ["ignore", "keep_watching", "wake_investigator", "alert_human"]
-
-WEIGHTS = {
-    "action": 0.25, "failure_mode": 0.20, "failure_code": 0.15,
-    "urgency": 0.15, "covered_by_wo": 0.15, "same_root_cause": 0.10,
-}
 
 # ---------------------------------------------------------------------------
 # Build requests
 # ---------------------------------------------------------------------------
 
-def build_requests(alarm_id: str, alarm: dict) -> list[DecisionRequest]:
+def build_requests(alarm_id: str, alarm: dict, dataset: dict) -> list[DecisionRequest]:
     eq_class = alarm["eq_class"]
-    fms = FAILURE_MODES[eq_class]
+    fms = dataset.get("failure_modes", {}).get(eq_class, ["unknown"])
 
     ctx_prefix = (
         f"Alarm {alarm_id} on {alarm['equipment_id']}. "
@@ -148,34 +102,19 @@ def build_requests(alarm_id: str, alarm: dict) -> list[DecisionRequest]:
 # Scoring (same as strands_eval.py)
 # ---------------------------------------------------------------------------
 
-def score_result(predicted: dict, ground_truth: dict) -> dict:
-    scores = {}
-    for field_name, weight in WEIGHTS.items():
-        gt_val = ground_truth[field_name]
-        pred_val = predicted.get(field_name)
-        if field_name == "urgency":
-            diff = abs(int(pred_val or 3) - int(gt_val))
-            s = max(0.0, 1.0 - diff * 0.25)
-        elif field_name in ("covered_by_wo", "same_root_cause"):
-            pred_bool = pred_val if isinstance(pred_val, bool) else (str(pred_val).lower() in ("true", "yes"))
-            s = 1.0 if pred_bool == gt_val else 0.0
-        elif field_name == "failure_mode":
-            pred_str = str(pred_val).lower().strip() if pred_val else ""
-            gt_str = str(gt_val).lower().strip()
-            s = 1.0 if pred_str == gt_str else (0.5 if gt_str in pred_str or pred_str in gt_str else 0.0)
-        else:
-            s = 1.0 if str(pred_val).lower().strip() == str(gt_val).lower().strip() else 0.0
-        scores[field_name] = {"score": s, "weight": weight, "predicted": pred_val, "expected": gt_val}
-    weighted_total = sum(v["score"] * v["weight"] for v in scores.values())
-    return {"fields": scores, "weighted_score": round(weighted_total, 4)}
+score_result = _score_result
 
 # ---------------------------------------------------------------------------
 # Run eval
 # ---------------------------------------------------------------------------
 
-async def evaluate(backend: LayaDecisionBackend) -> dict:
+async def evaluate(backend: LayaDecisionBackend, dataset: dict) -> dict:
+    ALARMS = dataset["alarms"]
+    GROUND_TRUTHS = dataset["ground_truths"]
+    n = len(ALARMS)
+
     print(f"\n{'='*60}")
-    print("EVALUATING: laya")
+    print(f"EVALUATING: laya ({n} alarms)")
     print(f"{'='*60}")
 
     all_results = {}
@@ -187,7 +126,7 @@ async def evaluate(backend: LayaDecisionBackend) -> dict:
         if not gt:
             continue
 
-        requests = build_requests(alarm_id, alarm)
+        requests = build_requests(alarm_id, alarm, dataset)
         t0 = time.time()
         results = await backend.decide_batch(requests)
         latency = time.time() - t0
@@ -242,19 +181,27 @@ async def evaluate(backend: LayaDecisionBackend) -> dict:
 
 
 async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--all", action="store_true", help="Use full 45-alarm set instead of legacy 8")
+    ap.add_argument("--device", default="cpu")
+    args = ap.parse_args()
+
+    dataset = load_triage_dataset(legacy_only=not args.all)
+
     backend = LayaDecisionBackend(
         checkpoint_path="checkpoints/laya/best",
-        device="cpu",
+        device=args.device,
     )
 
-    output = await evaluate(backend)
+    output = await evaluate(backend, dataset)
 
-    out_path = Path("results/laya_eval_results.json")
+    out_path = ROOT / "results" / "laya_eval_results.json"
     out_path.parent.mkdir(exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(output, f, indent=2, default=str)
     print(f"\nResults saved to {out_path}")
 
+    ALARMS = dataset["alarms"]
     print(f"\n{'='*60}")
     print("PER-SCENARIO RESULTS (LAYA)")
     print(f"{'='*60}")

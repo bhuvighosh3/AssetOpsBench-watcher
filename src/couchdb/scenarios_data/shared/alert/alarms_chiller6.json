@@ -10,13 +10,16 @@
     "state": "active",
     "description": "Condenser water flow below threshold (42.1 GPM < 50 GPM)",
     "sensor_snapshot": {
-      "Chiller 6 Condenser Water Flow": 42.1,
-      "Chiller 6 Supply Temperature": 48.3,
-      "Chiller 6 Condenser Water Temperature": 88.7,
-      "Chiller 6 Percent Loaded": 72.4
+      "Condenser Water Flow": 42.1,
+      "Supply Temp": 48.3,
+      "Condenser Water Temp": 88.7,
+      "Percent Loaded": 72.4
     },
     "alarm_count_7d": 3,
-    "previous_repair_rate": 0.12
+    "previous_repair_rate": 0.12,
+    "eq_class": "chiller",
+    "related_alarms": ["ALR-CH6-002", "ALR-CH6-003"],
+    "related_wo": null
   },
   {
     "alert_id": "ALR-CH6-002",
@@ -29,12 +32,15 @@
     "state": "active",
     "description": "Chiller efficiency dropped to 0.68 (threshold 0.75)",
     "sensor_snapshot": {
-      "Chiller 6 Efficiency": 0.68,
-      "Chiller 6 Tonnage": 285.0,
-      "Chiller 6 Power Input": 192.3
+      "Efficiency": 0.68,
+      "Tonnage": 285.0,
+      "Power Input": 192.3
     },
     "alarm_count_7d": 1,
-    "previous_repair_rate": 0.35
+    "previous_repair_rate": 0.35,
+    "eq_class": "chiller",
+    "related_alarms": ["ALR-CH6-001"],
+    "related_wo": "pending from ALR-CH6-001 investigation"
   },
   {
     "alert_id": "ALR-CH6-003",
@@ -47,11 +53,14 @@
     "state": "cleared",
     "description": "Evaporator approach high (6.2 delta_F > 5.0 delta_F)",
     "sensor_snapshot": {
-      "Chiller 6 Evaporator Temperature": 49.2,
-      "Chiller 6 Setpoint Temperature": 43.0
+      "Evaporator Temp": 49.2,
+      "Setpoint Temp": 43.0
     },
     "alarm_count_7d": 8,
-    "previous_repair_rate": 0.04
+    "previous_repair_rate": 0.04,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": null
   },
   {
     "alert_id": "ALR-CH6-004",
@@ -64,11 +73,14 @@
     "state": "active",
     "description": "Condenser water temperature exceeds limit (97.2 F > 95.0 F)",
     "sensor_snapshot": {
-      "Chiller 6 Condenser Water Temperature": 97.2,
-      "Chiller 6 Condenser Water Flow": 38.5,
-      "Chiller 6 Percent Loaded": 89.1
+      "Condenser Water Temp": 97.2,
+      "Condenser Water Flow": 38.5,
+      "Percent Loaded": 89.1
     },
     "alarm_count_7d": 1,
-    "previous_repair_rate": 0.67
+    "previous_repair_rate": 0.67,
+    "eq_class": "chiller",
+    "related_alarms": ["ALR-CH6-001", "ALR-CH6-002"],
+    "related_wo": "pending from ALR-CH6-001"
   }
 ]

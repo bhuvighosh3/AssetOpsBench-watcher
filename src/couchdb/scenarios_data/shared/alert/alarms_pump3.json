@@ -14,7 +14,10 @@
       "vibration_peak": 14.2
     },
     "alarm_count_7d": 2,
-    "previous_repair_rate": 0.55
+    "previous_repair_rate": 0.55,
+    "eq_class": "pump",
+    "related_alarms": [],
+    "related_wo": "WO-1000046 open for Pump 3 vibration"
   },
   {
     "alert_id": "ALR-P3-002",
@@ -32,6 +35,8 @@
     },
     "alarm_count_7d": 2,
     "previous_repair_rate": 0.55,
-    "related_wo": "1000046"
+    "eq_class": "pump",
+    "related_alarms": ["ALR-P3-001"],
+    "related_wo": "WO-1000046 open for Pump 3 vibration"
   }
 ]

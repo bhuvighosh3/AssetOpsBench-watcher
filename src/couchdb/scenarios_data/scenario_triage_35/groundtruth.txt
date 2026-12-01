@@ -1,0 +1,1 @@
+{"alarm_id": "ALR-MP1-B03", "action": "wake_investigator", "failure_mode": "piston ring wear", "failure_code": "FC002", "urgency": 3, "covered_by_wo": false, "same_root_cause": {"yes": false, "related_alarm": null}}

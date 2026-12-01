@@ -1,0 +1,81 @@
+{
+  "model": "jev-latest",
+  "decision": "action",
+  "method": "top_two_probability_margin",
+  "n_alarms": 8,
+  "exploratory": true,
+  "results": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "accepted": 8,
+      "reviewed": 0,
+      "errors": 2,
+      "selective_risk": 0.25
+    },
+    {
+      "threshold": 0.05,
+      "coverage": 0.875,
+      "accepted": 7,
+      "reviewed": 1,
+      "errors": 1,
+      "selective_risk": 0.1429
+    },
+    {
+      "threshold": 0.1,
+      "coverage": 0.625,
+      "accepted": 5,
+      "reviewed": 3,
+      "errors": 0,
+      "selective_risk": 0.0
+    },
+    {
+      "threshold": 0.15,
+      "coverage": 0.625,
+      "accepted": 5,
+      "reviewed": 3,
+      "errors": 0,
+      "selective_risk": 0.0
+    },
+    {
+      "threshold": 0.2,
+      "coverage": 0.625,
+      "accepted": 5,
+      "reviewed": 3,
+      "errors": 0,
+      "selective_risk": 0.0
+    },
+    {
+      "threshold": 0.25,
+      "coverage": 0.5,
+      "accepted": 4,
+      "reviewed": 4,
+      "errors": 0,
+      "selective_risk": 0.0
+    },
+    {
+      "threshold": 0.3,
+      "coverage": 0.375,
+      "accepted": 3,
+      "reviewed": 5,
+      "errors": 0,
+      "selective_risk": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.25,
+      "accepted": 2,
+      "reviewed": 6,
+      "errors": 0,
+      "selective_risk": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.25,
+      "accepted": 2,
+      "reviewed": 6,
+      "errors": 0,
+      "selective_risk": 0.0
+    }
+  ]
+}

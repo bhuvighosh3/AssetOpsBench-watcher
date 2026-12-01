@@ -1,0 +1,172 @@
+[
+  {
+    "alert_id": "ALR-FS-CH01",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_FLOW_LOW",
+    "start_time": "2020-03-10T10:00:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Condenser water flow reduced (44.8 GPM < 50 GPM threshold)",
+    "sensor_snapshot": {
+      "Condenser Water Flow": 44.8,
+      "Supply Temp": 46.1,
+      "Condenser Water Temp": 86.2,
+      "Percent Loaded": 65.0
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.18,
+    "eq_class": "chiller",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-FS-CH02",
+    "equipment_id": "Chiller 6",
+    "site_id": "MAIN",
+    "rule_id": "RULE_CH_TEMP_HIGH",
+    "start_time": "2020-03-12T14:20:00+00:00",
+    "end_time": null,
+    "severity": 4,
+    "state": "active",
+    "description": "Condenser water temperature exceeds limit (96.5 F > 95.0 F)",
+    "sensor_snapshot": {
+      "Condenser Water Temp": 96.5,
+      "Condenser Water Flow": 40.2,
+      "Percent Loaded": 82.3
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.72,
+    "eq_class": "chiller",
+    "related_alarms": ["ALR-FS-CH01"],
+    "related_wo": "WO-9999001 open for condenser inspection"
+  },
+  {
+    "alert_id": "ALR-FS-P01",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_VIB_HIGH",
+    "start_time": "2020-03-15T09:30:00+00:00",
+    "end_time": "2020-03-15T10:45:00+00:00",
+    "severity": 2,
+    "state": "cleared",
+    "description": "Brief vibration spike on Pump 3 (7.3 mm/s > 7.1 mm/s threshold)",
+    "sensor_snapshot": {
+      "vibration_rms": 7.3,
+      "vibration_peak": 10.5
+    },
+    "alarm_count_7d": 6,
+    "previous_repair_rate": 0.05,
+    "eq_class": "pump",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-FS-HP01",
+    "equipment_id": "hyd_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-03-18T11:15:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Hydraulic pressure drop detected (PS1 92.4 bar < 100 bar threshold)",
+    "sensor_snapshot": {
+      "PS1": 92.4,
+      "PS2": 96.8,
+      "FS1": 1.6,
+      "TS1": 38.2,
+      "VS1": 0.8
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.45,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-FS-MOT01",
+    "equipment_id": "Motor_01",
+    "site_id": "MAIN",
+    "rule_id": "RULE_MOTOR_CURR_HIGH",
+    "start_time": "2020-03-20T07:00:00+00:00",
+    "end_time": null,
+    "severity": 4,
+    "state": "active",
+    "description": "Motor current exceeds rated value (16.2 A > 15 A threshold)",
+    "sensor_snapshot": {
+      "Vibration_X": 1.8,
+      "motor_current": 16.2
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.60,
+    "eq_class": "motor",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-FS-MP01",
+    "equipment_id": "mp_1",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_PRESS_LOW",
+    "start_time": "2020-03-22T13:45:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "acknowledged",
+    "description": "Compressor discharge pressure slightly low (95.1 bar < 100 bar)",
+    "sensor_snapshot": {
+      "PS1": 95.1,
+      "Motor_Current_A": 12.8,
+      "Oil_Temperature_C": 42.5,
+      "Compressor_Pressure_bar": 8.9
+    },
+    "alarm_count_7d": 2,
+    "previous_repair_rate": 0.30,
+    "eq_class": "hydraulic_pump",
+    "related_alarms": [],
+    "related_wo": "WO-9999002 open for scheduled compressor inspection"
+  },
+  {
+    "alert_id": "ALR-FS-AHU01",
+    "equipment_id": "AHU2",
+    "site_id": "NORTH",
+    "rule_id": "RULE_AHU_FILTER_DP",
+    "start_time": "2020-03-25T08:30:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Filter differential pressure elevated (2.8 inWC > 2.5 inWC threshold)",
+    "sensor_snapshot": {
+      "filter_dp_inwc": 2.8,
+      "discharge_air_temp_F": 56.2,
+      "supply_cfm": 3800
+    },
+    "alarm_count_7d": 3,
+    "previous_repair_rate": 0.40,
+    "eq_class": "ahu",
+    "related_alarms": [],
+    "related_wo": null
+  },
+  {
+    "alert_id": "ALR-FS-P02",
+    "equipment_id": "PUMP3",
+    "site_id": "MAIN",
+    "rule_id": "RULE_PUMP_FLOW_LOW",
+    "start_time": "2020-03-28T16:00:00+00:00",
+    "end_time": null,
+    "severity": 3,
+    "state": "active",
+    "description": "Pump 3 discharge pressure below operating range (88.5 bar < 100 bar)",
+    "sensor_snapshot": {
+      "vibration_rms": 5.2,
+      "vibration_peak": 9.1,
+      "discharge_pressure": 88.5
+    },
+    "alarm_count_7d": 1,
+    "previous_repair_rate": 0.48,
+    "eq_class": "pump",
+    "related_alarms": [],
+    "related_wo": null
+  }
+]

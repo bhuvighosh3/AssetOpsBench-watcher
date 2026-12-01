@@ -1,0 +1,24 @@
+[
+  {
+    "alert_id": "ALR-AHU2-A04",
+    "equipment_id": "AHU2",
+    "site_id": "NORTH",
+    "rule_id": "RULE_AHU_FILTER_DP",
+    "start_time": "2020-05-15T07:30:00+00:00",
+    "end_time": null,
+    "severity": 2,
+    "state": "active",
+    "description": "Filter differential pressure high (3.2 inWC > 2.5 inWC threshold) on server room AHU",
+    "sensor_snapshot": {
+      "filter_dp_inwc": 3.2,
+      "discharge_air_temp_F": 58.5,
+      "supply_cfm": 3400,
+      "return_air_temp_F": 78.0
+    },
+    "alarm_count_7d": 15,
+    "previous_repair_rate": 0.85,
+    "eq_class": "ahu",
+    "related_alarms": [],
+    "related_wo": "WO-1000050 completed 3 months ago (quarterly PM)"
+  }
+]

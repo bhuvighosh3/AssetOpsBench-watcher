@@ -81,23 +81,23 @@ def _compute_loss(
 ) -> torch.Tensor:
     total_loss = torch.tensor(0.0, device=device)
 
-    all_labels = batch["label_indices"].to(device)
+    all_labels = batch["label_indices"]
 
     mc_idx = outputs["mc_idx"]
     if len(mc_idx) > 0 and "mc_logits" in outputs:
-        mc_labels = all_labels[mc_idx.cpu()]
+        mc_labels = all_labels[mc_idx.cpu()].to(device)
         mc_loss = F.cross_entropy(outputs["mc_logits"], mc_labels)
         total_loss = total_loss + loss_cfg["mc_weight"] * mc_loss
 
     rating_idx = outputs["rating_idx"]
     if len(rating_idx) > 0 and "rating_logits" in outputs:
-        rating_labels = all_labels[rating_idx.cpu()]
+        rating_labels = all_labels[rating_idx.cpu()].to(device)
         rating_loss = F.cross_entropy(outputs["rating_logits"], rating_labels)
         total_loss = total_loss + loss_cfg["rating_weight"] * rating_loss
 
     yn_idx = outputs["yn_idx"]
     if len(yn_idx) > 0 and "yn_logits" in outputs:
-        yn_labels = all_labels[yn_idx.cpu()]
+        yn_labels = all_labels[yn_idx.cpu()].to(device)
         yn_loss = F.cross_entropy(outputs["yn_logits"], yn_labels)
         total_loss = total_loss + loss_cfg["yn_weight"] * yn_loss
 
@@ -105,7 +105,7 @@ def _compute_loss(
         kl = _compute_kl_loss(outputs, batch, device)
         total_loss = total_loss + loss_cfg["kl_weight"] * kl
 
-    return total_loss
+    return total_loss.clamp(max=100.0)
 
 
 def _compute_kl_loss(
@@ -134,6 +134,7 @@ def _compute_kl_loss(
             target_sum = target.sum()
             if target_sum > 0:
                 target = target / target_sum
+                target = target.clamp(min=1e-8)
                 kl_total = kl_total + F.kl_div(log_probs[i], target, reduction="sum")
                 count += 1
 
@@ -170,7 +171,7 @@ def _evaluate(
                 idx = outputs[idx_key]
                 if len(idx) > 0 and logits_key in outputs:
                     preds = outputs[logits_key].argmax(dim=-1)
-                    labels = batch["label_indices"].to(device)[idx.cpu()]
+                    labels = batch["label_indices"][idx.cpu()].to(device)
                     correct[head] += (preds == labels).sum().item()
                     total[head] += len(idx)
 

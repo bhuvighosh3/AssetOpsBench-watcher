@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Evaluate Kev using the Strands v2 benchmark."""
 
-import ast
 import asyncio
 import json
 import sys
@@ -11,62 +10,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from evaluation.alarm_loader import load_triage_dataset
+from evaluation.triage_common import (
+    WEIGHTS,
+    build_questions,
+    build_state,
+    score_result,
+)
 from jev.kev_backend import KevDecisionBackend
 from jev.models import DecisionRequest
 
-# Reuse the Strands benchmark without loading its GPU engine.
-source = ROOT / "src/evaluation/strands_eval.py"
-tree = ast.parse(source.read_text())
-
-constants = {
-    "ALARMS",
-    "GROUND_TRUTHS",
-    "FC_LABELS",
-    "FAILURE_MODES",
-    "ACTIONS",
-    "DECISION_RULES",
-    "FEWSHOT_EXAMPLES",
-    "WEIGHTS",
-    "EQUIPMENT_PROFILES",
-}
-
-functions = {
-    "build_state",
-    "build_questions",
-    "score_result",
-}
-
-nodes = []
-
-for node in tree.body:
-    if isinstance(node, ast.Assign):
-        if any(
-            isinstance(t, ast.Name) and t.id in constants
-            for t in node.targets
-        ):
-            nodes.append(node)
-
-    elif isinstance(node, ast.FunctionDef):
-        if node.name in functions:
-            nodes.append(node)
-
-module = ast.Module(body=nodes, type_ignores=[])
-
-namespace = {
-    "json": json,
-    "ChoiceQuestion": dict,
-    "NoulQuestion": dict,
-    "ScoreQuestion": dict,
-}
-
-exec(compile(module, str(source), "exec"), namespace)
-
-ALARMS = namespace["ALARMS"]
-GROUND_TRUTHS = namespace["GROUND_TRUTHS"]
-WEIGHTS = namespace["WEIGHTS"]
-build_state = namespace["build_state"]
-build_questions = namespace["build_questions"]
-score_result = namespace["score_result"]
+_DATASET = load_triage_dataset(legacy_only=True)
+ALARMS = _DATASET["alarms"]
+GROUND_TRUTHS = _DATASET["ground_truths"]
 
 VARIANTS = [
     "kev-v2-zeroshot",
@@ -92,9 +48,10 @@ def make_requests(alarm_id, alarm, variant):
         alarm_id,
         alarm,
         variant.replace("kev-", "strands-", 1),
+        _DATASET,
     )
 
-    questions = build_questions(alarm_id, alarm)
+    questions = build_questions(alarm_id, alarm, _DATASET)
 
     context = {
         "benchmark_state": state,
