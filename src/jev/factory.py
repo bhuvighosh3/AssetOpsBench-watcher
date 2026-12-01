@@ -25,6 +25,12 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"strands-fewshot"``  — Strands Decider with retrieved examples
         ``"strands-stateful"`` — Strands Decider with persistent decision memory
         ``"kev"``              — Kev (self-hosted, open source)
+        ``"openai"``           — OpenAI LLM, option probabilities from logprobs
+        ``"openai-verbal"``    — OpenAI LLM, JSON answers + stated confidence
+        ``"openai-direct"``    — OpenAI LLM, JSON answers, no confidence
+        ``"openai-decisions"`` — OpenAI Decisions API (gpt-6-luna), Jev-style input
+        ``"openai-decisions-rules"`` — same, with the Strands state + decision rules
+        ``"bert"``             — plain fine-tuned ModernBERT (fixed-label heads)
         ``"qwen"``             — any HF instruct LLM (default Qwen2.5-1.5B) scored via option log-probs
         ``"qwen-fewshot"``     — qwen with retrieved examples
         ``"qwen-calibrated"``  — qwen with contextual calibration
@@ -74,47 +80,23 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from .kev_backend import KevDecisionBackend
 
         return KevDecisionBackend()
-    if provider in ("qwen", "qwen-fewshot", "qwen-calibrated"):
-        from .qwen_backend import QwenDecisionBackend
+    if provider in ("openai", "openai-verbal", "openai-direct"):
+        from .openai_backend import OpenAIDecisionBackend
 
-        be = QwenDecisionBackend(calibrate=provider == "qwen-calibrated")
-        return _wrap_fewshot(be) if provider == "qwen-fewshot" else be
-    if provider == "qwen-cascade":
-        import os
+        mode = {"openai": "logprobs", "openai-verbal": "verbal", "openai-direct": "direct"}[provider]
+        return OpenAIDecisionBackend(mode=mode)
+    if provider in ("openai-decisions", "openai-decisions-rules"):
+        from .openai_decisions_backend import OpenAIDecisionsBackend
 
-        from .qwen_backend import CascadeBackend, QwenDecisionBackend
+        style = "rules" if provider.endswith("-rules") else "jev"
+        return OpenAIDecisionsBackend(input_style=style)
+    if provider == "bert":
+        from bert_baseline.backend import PlainBertDecisionBackend
 
-        return CascadeBackend(
-            QwenDecisionBackend(model=os.environ.get("QWEN_CASCADE_SMALL", "Qwen/Qwen2.5-1.5B-Instruct")),
-            QwenDecisionBackend(model=os.environ.get("QWEN_CASCADE_BIG", "Qwen/Qwen2.5-3B-Instruct")),
-            tau=float(os.environ.get("QWEN_CASCADE_TAU", "0.6")),
-        )
-    if provider == "qwen-council":
-        from .qwen_backend import CouncilBackend, QwenDecisionBackend
-
-        return CouncilBackend([
-            QwenDecisionBackend(model=m)
-            for m in (
-                "Qwen/Qwen2.5-0.5B-Instruct",
-                "Qwen/Qwen2.5-1.5B-Instruct",
-                "Qwen/Qwen2.5-3B-Instruct",
-            )
-        ])
-    if provider == "qwen-reranker":
-        from .qwen_backend import RerankerDecisionBackend
-
-        return RerankerDecisionBackend()
-    if provider == "nli":
-        from .nli_backend import NLIDecisionBackend
-
-        return NLIDecisionBackend()
-    if provider.startswith("hf:"):
-        from .qwen_backend import QwenDecisionBackend
-
-        return QwenDecisionBackend(model=provider[3:])
+        return PlainBertDecisionBackend()
     raise ValueError(
         f"unknown decision provider {provider!r}; "
         f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
-        f"strands, strands-fewshot, strands-stateful, kev, qwen, qwen-fewshot, "
-        f"qwen-calibrated, qwen-cascade, qwen-council, qwen-reranker, nli, hf:<model-id>"
+        f"strands, strands-fewshot, strands-stateful, kev, "
+        f"openai, openai-verbal, openai-direct, openai-decisions, openai-decisions-rules, bert"
     )

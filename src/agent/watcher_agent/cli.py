@@ -24,6 +24,10 @@ provider choices:
   kev       Local Kev decision model (self-hosted)
   jev       TypeSafe Jev API (zero-shot, requires JEV_API_KEY)
   mock      Deterministic mock backend for testing
+  openai    OpenAI LLM baseline, probabilities from logprobs (OPENAI_API_KEY)
+  openai-verbal / openai-direct   OpenAI with / without stated confidence
+  openai-decisions   OpenAI Decisions API (gpt-6-luna), typed decision model
+  bert      Plain fine-tuned ModernBERT baseline (BERT_CHECKPOINT)
 
 environment variables:
   KEV_BASE_URL      Kev API endpoint (default: http://127.0.0.1:8009)
@@ -48,6 +52,9 @@ examples:
             "strands", "strands-fewshot", "strands-stateful",
             "mock", "laya", "laya-fewshot",
             "kev",
+            "openai", "openai-verbal", "openai-direct",
+            "openai-decisions", "openai-decisions-rules",
+            "bert",
         ],
         help="Decision backend provider (default: jev).",
     )
