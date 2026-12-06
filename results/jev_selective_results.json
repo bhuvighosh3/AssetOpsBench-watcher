@@ -2,80 +2,80 @@
   "model": "jev-latest",
   "decision": "action",
   "method": "top_two_probability_margin",
-  "n_alarms": 8,
+  "n_alarms": 45,
   "exploratory": true,
   "results": [
     {
       "threshold": 0.0,
       "coverage": 1.0,
-      "accepted": 8,
+      "accepted": 45,
       "reviewed": 0,
-      "errors": 2,
-      "selective_risk": 0.25
+      "errors": 16,
+      "selective_risk": 0.3556
     },
     {
       "threshold": 0.05,
-      "coverage": 0.875,
-      "accepted": 7,
-      "reviewed": 1,
-      "errors": 1,
-      "selective_risk": 0.1429
+      "coverage": 0.9111,
+      "accepted": 41,
+      "reviewed": 4,
+      "errors": 13,
+      "selective_risk": 0.3171
     },
     {
       "threshold": 0.1,
-      "coverage": 0.625,
-      "accepted": 5,
-      "reviewed": 3,
-      "errors": 0,
-      "selective_risk": 0.0
+      "coverage": 0.8667,
+      "accepted": 39,
+      "reviewed": 6,
+      "errors": 12,
+      "selective_risk": 0.3077
     },
     {
       "threshold": 0.15,
-      "coverage": 0.625,
-      "accepted": 5,
-      "reviewed": 3,
-      "errors": 0,
-      "selective_risk": 0.0
+      "coverage": 0.8222,
+      "accepted": 37,
+      "reviewed": 8,
+      "errors": 11,
+      "selective_risk": 0.2973
     },
     {
       "threshold": 0.2,
-      "coverage": 0.625,
-      "accepted": 5,
-      "reviewed": 3,
-      "errors": 0,
-      "selective_risk": 0.0
+      "coverage": 0.7556,
+      "accepted": 34,
+      "reviewed": 11,
+      "errors": 8,
+      "selective_risk": 0.2353
     },
     {
       "threshold": 0.25,
-      "coverage": 0.5,
-      "accepted": 4,
-      "reviewed": 4,
-      "errors": 0,
-      "selective_risk": 0.0
+      "coverage": 0.7333,
+      "accepted": 33,
+      "reviewed": 12,
+      "errors": 8,
+      "selective_risk": 0.2424
     },
     {
       "threshold": 0.3,
-      "coverage": 0.375,
-      "accepted": 3,
-      "reviewed": 5,
-      "errors": 0,
-      "selective_risk": 0.0
+      "coverage": 0.6667,
+      "accepted": 30,
+      "reviewed": 15,
+      "errors": 8,
+      "selective_risk": 0.2667
     },
     {
       "threshold": 0.4,
-      "coverage": 0.25,
-      "accepted": 2,
-      "reviewed": 6,
-      "errors": 0,
-      "selective_risk": 0.0
+      "coverage": 0.5556,
+      "accepted": 25,
+      "reviewed": 20,
+      "errors": 6,
+      "selective_risk": 0.24
     },
     {
       "threshold": 0.5,
-      "coverage": 0.25,
-      "accepted": 2,
-      "reviewed": 6,
-      "errors": 0,
-      "selective_risk": 0.0
+      "coverage": 0.5111,
+      "accepted": 23,
+      "reviewed": 22,
+      "errors": 4,
+      "selective_risk": 0.1739
     }
   ]
 }

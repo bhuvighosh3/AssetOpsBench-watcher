@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate Jev on the same eight-alarm Strands benchmark as Kev."""
+"""Evaluate Jev using the Strands v2 benchmark."""
 
 import asyncio
 import json
@@ -20,7 +20,7 @@ from evaluation.triage_common import (
 from jev.client import JevClient
 from jev.models import DecisionRequest
 
-_DATASET = load_triage_dataset(legacy_only=True)
+_DATASET = load_triage_dataset(split="test")
 ALARMS = _DATASET["alarms"]
 GROUND_TRUTHS = _DATASET["ground_truths"]
 
