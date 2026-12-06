@@ -305,7 +305,7 @@ On the original 8 alarms, this gets **8/8 actions correct** — matching the bes
 | Approach | Action Accuracy (45 alarms) | Weighted Score |
 |----------|---------------------------|----------------|
 | Rule v2 (severity+state) | 33/45 (73.3%) | 0.691 |
-| Strands zero-shot (2B model) | 31/45 (68.9%) | **0.720** |
+| Strands zero-shot (2B model) | 31/45 (68.9%) | 0.720 |
 
 **Rules win on action accuracy but models win overall.** The rule baseline gets 2 more actions right than Strands, but Strands scores higher because:
 
@@ -629,19 +629,23 @@ Out of 8 alarms, only 3 need an expensive response (2 agent, 1 human). The other
 
 ### Expanded eval (45 alarms)
 
-All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%. Run on NVIDIA L4 GPU (GCE asia-northeast3).
+All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%. Execution environments differ: Strands, Qwen, and Laya use an NVIDIA L4 GPU (GCE asia-northeast3); Kev runs locally on Apple Silicon via MLX; Jev uses a hosted API. Latency measurements are not controlled hardware comparisons.
 
 | Backend | Type | Avg Score | Action Accuracy | Cost | Latency |
 |---------|------|-----------|-----------------|------|---------|
-| `strands` zero-shot | 2B open model + rules | **0.720** | 31/45 (68.9%) | $0 | ~100ms GPU |
-| `strands` few-shot | 2B open model + rules + examples | **0.720** | 31/45 (68.9%) | $0 | ~100ms GPU |
+| `jev` zero-shot | Hosted System One API | **0.766** | 29/45 (64.4%) | API | 0.098s |
+| `strands` zero-shot | 2B open model + rules | 0.720 | 31/45 (68.9%) | $0 | ~100ms GPU |
+| `strands` few-shot | 2B open model + rules + examples | 0.720 | 31/45 (68.9%) | $0 | ~100ms GPU |
 | Rule baseline v2 (severity+state) | Deterministic rules | 0.691 | 33/45 (73.3%) | $0 | <1ms |
 | `strands` contrastive | 2B open model + rules + contrastive pairs | 0.665 | **33/45 (73.3%)** | $0 | ~100ms GPU |
 | Rule baseline v1 (severity only) | Deterministic rules | 0.647 | 25/45 (55.6%) | $0 | <1ms |
 | `qwen` Qwen2.5-3B zero-shot | Off-the-shelf 3B, log-prob scoring | 0.599 | 25/45 (55.6%) | $0 | ~0.6s GPU |
 | `qwen` Qwen2.5-3B few-shot | Off-the-shelf 3B + examples | 0.591 | 22/45 (48.9%) | $0 | ~0.6s GPU |
+| `kev` zero-shot | Open 0.8B + rules | 0.583 | 17/45 (37.8%) | $0 API | 4.013s local |
+| `kev` few-shot | Open 0.8B + rules + examples | 0.573 | 16/45 (35.6%) | $0 API | 3.425s local |
 | `qwen` Qwen2.5-3B contrastive | Off-the-shelf 3B + contrastive pairs | 0.563 | 20/45 (44.4%) | $0 | ~0.6s GPU |
 | `qwen` Qwen2.5-1.5B zero-shot | Off-the-shelf 1.5B, log-prob scoring | 0.562 | 25/45 (55.6%) | $0 | ~0.3s GPU |
+| `kev` few-shot-only | Open 0.8B + examples | 0.544 | 12/45 (26.7%) | $0 API | 1.592s local |
 | `qwen` Qwen2.5-1.5B few-shot | Off-the-shelf 1.5B + examples | 0.531 | 22/45 (48.9%) | $0 | ~0.3s GPU |
 | `qwen` Qwen2.5-1.5B contrastive | Off-the-shelf 1.5B + contrastive pairs | 0.441 | 19/45 (42.2%) | $0 | ~0.3s GPU |
 | `laya` | Fine-tuned 421M encoder | 0.413 | 12/45 (26.7%) | $0 | ~0.3s GPU |
@@ -650,7 +654,7 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 
 **Few-shot examples add zero value on the expanded set.** Strands zero-shot and few-shot are identical (0.720, 31/45). Qwen few-shot is actually *worse* than zero-shot (22/45 vs 25/45 for both model sizes). On the legacy 8, few-shot was the best variant because the examples *were* the test answers. With proper train/test separation, that leakage advantage disappears — and the examples actively mislead on rule-breaking alarms where the correct answer contradicts the pattern the examples demonstrate.
 
-**Strands leads on weighted score but rules win on action accuracy.** Strands gets 31/45 actions vs rules' 33/45, but Strands scores higher overall (0.720 vs 0.691) because it answers the diagnostic questions (failure mode, failure code, root cause) that rules cannot. This is the value proposition: models earn their keep on the 5 non-action questions.
+**Jev leads on weighted score, while rules and Strands contrastive lead on action accuracy.** Jev scores 0.766 overall with 29/45 correct actions. Strands gets 31/45 actions vs rules' 33/45, but Strands scores higher overall (0.720 vs 0.691) because it answers the diagnostic questions (failure mode, failure code, root cause) that rules cannot. This is the value proposition: models earn their keep on the 5 non-action questions.
 
 ### Legacy eval (8 alarms)
 
@@ -667,8 +671,8 @@ Results on the original 8-alarm set are preserved in the results files for backw
 - Few-shot examples now hurt Qwen performance (22/45 vs 25/45 for both sizes). The examples demonstrate patterns that the rule-breaking alarms deliberately violate.
 - Zero-shot and few-shot are identical for Strands (0.720, 31/45), confirming examples add no value with proper train/test separation.
 
-**Strands (2B structured decision model) is the strongest model:**
-- Best weighted score (0.720) thanks to diagnostic questions (failure mode, failure code, root cause) that rules can't answer.
+**Strands (2B structured decision model) is the strongest evaluated local model by weighted score:**
+- Highest local model weighted score (0.720) thanks to diagnostic questions (failure mode, failure code, root cause) that rules can't answer.
 - Rules beat Strands zero-shot on action alone (33/45 vs 31/45), but Strands provides the full triage card — 5 additional fields that rules score near-zero on.
 - Decision rules in the prompt remain the single biggest lever for model performance.
 
@@ -685,6 +689,34 @@ Results on the original 8-alarm set are preserved in the results files for backw
 **Laya (fine-tuned encoder) confirms the domain gap:**
 - Dropped from 0.505 (4/8) to 0.413 (12/45) after retraining — severe over-escalation bias (predicts mostly `alert_human` or `wake_investigator`, rarely `keep_watching` or `ignore`).
 - 83.2% weighted accuracy on synthetic validation data, 26.7% action accuracy on real expanded alarms. The gap worsens as alarms diverge further from training patterns.
+
+**Jev (hosted typed decision API):**
+- Highest measured weighted score (0.7656), with 29/45 correct actions (64.4%).
+- Mean end-to-end latency of 0.098 seconds per alarm.
+- Strongest results include failure code (86.7%), work order coverage (97.8%), and same root cause (93.3%).
+- Changing the yes/no threshold from 0.30 to 0.50 does not change the aggregate weighted score.
+
+**Kev (local 0.8B decision model):**
+- Zero-shot achieves the highest Kev weighted score (0.5828) and action accuracy (17/45).
+- Few-shot with rules scores 0.5728 (16/45); few-shot-only scores 0.5442 (12/45).
+- Few-shot-only reduces mean latency to 1.592 seconds but reduces decision quality.
+- Zero-shot and few-shot with rules frequently predict wake_investigator, while few-shot-only favors keep_watching.
+- A 0.50 yes/no threshold improves all three weighted scores on this test set. Independent validation is necessary before selecting a deployment threshold.
+
+### Jev Selective Automation
+
+The difference between the two highest action probabilities serves as a confidence margin. Decisions below the selected threshold are deferred for review.
+
+| Margin threshold | Coverage | Accepted | Deferred | Errors | Selective risk |
+|---|---|---|---|---|---|
+| 0.00 | 100.0% | 45 | 0 | 16 | 35.6% |
+| 0.10 | 86.7% | 39 | 6 | 12 | 30.8% |
+| 0.20 | 75.6% | 34 | 11 | 8 | 23.5% |
+| 0.50 | 51.1% | 23 | 22 | 4 | 17.4% |
+
+At a margin of 0.50, selective risk decreases from 35.6% to 17.4%, while coverage decreases to 51.1%. Confidence filtering reduces observed risk but does not eliminate errors. These results are exploratory and do not establish a calibrated or validated production threshold.
+
+Results: [Jev evaluation](results/jev_eval_results.json), [Kev evaluation](results/kev_eval_results.json), and [Jev selective analysis](results/jev_selective_results.json).
 
 ### Laya Training Curve
 
@@ -866,7 +898,7 @@ PYTHONPATH=src python src/evaluation/rule_baseline.py --all
 JEV_API_KEY=... PYTHONPATH=src python src/evaluation/jev_eval.py
 
 # Kev eval -- requires kev server running locally
-PYTHONPATH=src python src/evaluation/kev_eval.py
+uv run python src/evaluation/kev_eval.py kev-v2-zeroshot kev-v2-fewshot kev-v2-fewshot-only
 
 # Statistical significance -- bootstrap CIs, paired sign-flip tests
 PYTHONPATH=src python src/evaluation/significance.py
@@ -948,8 +980,8 @@ for alarm_id, alarm in dataset["alarms"].items():
 - [x] End-to-end evaluation on all 8 triage scenarios (Strands + Laya)
 - [x] Full GPU training (10 epochs, L4) for Laya -- best checkpoint epoch 8
 - [x] Laya scenario-level evaluation on all 8 triage alarms (0.505 avg score)
-- [x] Kev -- local 0.8B model, backend integration, unit tests, and full eval (0.748)
-- [x] Jev -- full scenario evaluation (0.791 zero-shot)
+- [x] Kev -- local 0.8B model, backend integration, unit tests, and 45-alarm evaluation (0.583 zero-shot)
+- [x] Jev -- 45-alarm evaluation (0.766 zero-shot)
 - [x] Qwen -- log-prob scoring with permutation debiasing (0.5B/1.5B/3B), cascade (0.792), councils
 - [x] NLI -- ModernBERT-large zero-shot NLI baseline (0.442)
 - [x] Qwen3-Reranker -- cross-encoder scoring (0.638)

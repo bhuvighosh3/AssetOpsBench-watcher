@@ -20,7 +20,7 @@ from evaluation.triage_common import (
 from jev.kev_backend import KevDecisionBackend
 from jev.models import DecisionRequest
 
-_DATASET = load_triage_dataset(legacy_only=True)
+_DATASET = load_triage_dataset(split="test")
 ALARMS = _DATASET["alarms"]
 GROUND_TRUTHS = _DATASET["ground_truths"]
 
