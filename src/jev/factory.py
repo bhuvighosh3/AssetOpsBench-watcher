@@ -33,6 +33,15 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         ``"qwen-reranker"``    — Qwen3-Reranker-0.6B pointwise option scoring
         ``"nli"``              — ModernBERT-large zero-shot NLI classifier
         ``"hf:<model-id>"``    — same backend, arbitrary HF model
+        ``"openai"``           — OpenAI LLM, option probabilities from logprobs
+        ``"openai-verbal"``    — OpenAI LLM, JSON answers + stated confidence
+        ``"openai-direct"``    — OpenAI LLM, JSON answers, no confidence
+        ``"openai-decisions"`` — OpenAI Decisions API (gpt-6-luna), Jev-style input
+        ``"openai-decisions-rules"`` — same, with the Strands state + decision rules
+        ``"bert"``             — plain fine-tuned ModernBERT (fixed-label heads)
+        ``"jevos"``            — jevos: open-source CPU decision model (local /v1/systemone server)
+        ``"logreg"``           — classical baseline: logistic regression per question
+        ``"gboost"``           — classical baseline: gradient boosting per question
     """
     if provider == "jev":
         from .client import JevClient
@@ -108,6 +117,28 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         from .nli_backend import NLIDecisionBackend
 
         return NLIDecisionBackend()
+    if provider in ("openai", "openai-verbal", "openai-direct"):
+        from .openai_backend import OpenAIDecisionBackend
+
+        mode = {"openai": "logprobs", "openai-verbal": "verbal", "openai-direct": "direct"}[provider]
+        return OpenAIDecisionBackend(mode=mode)
+    if provider in ("openai-decisions", "openai-decisions-rules"):
+        from .openai_decisions_backend import OpenAIDecisionsBackend
+
+        style = "rules" if provider.endswith("-rules") else "jev"
+        return OpenAIDecisionsBackend(input_style=style)
+    if provider == "bert":
+        from bert_baseline.backend import PlainBertDecisionBackend
+
+        return PlainBertDecisionBackend()
+    if provider == "jevos":
+        from .jevos_backend import JevosDecisionBackend
+
+        return JevosDecisionBackend()
+    if provider in ("logreg", "gboost"):
+        from classical_baseline.backend import ClassicalDecisionBackend
+
+        return ClassicalDecisionBackend(kind=provider)
     if provider.startswith("hf:"):
         from .qwen_backend import QwenDecisionBackend
 
@@ -116,5 +147,6 @@ def make_decision_backend(provider: str = "jev") -> DecisionBackend:
         f"unknown decision provider {provider!r}; "
         f"expected jev, jev-fewshot, jev-stateful, mock, laya, laya-fewshot, "
         f"strands, strands-fewshot, strands-stateful, kev, qwen, qwen-fewshot, "
-        f"qwen-calibrated, qwen-cascade, qwen-council, qwen-reranker, nli, hf:<model-id>"
+        f"qwen-calibrated, qwen-cascade, qwen-council, qwen-reranker, nli, hf:<model-id>, "
+        f"openai, openai-verbal, openai-direct, openai-decisions, openai-decisions-rules, bert, jevos, logreg, gboost"
     )
