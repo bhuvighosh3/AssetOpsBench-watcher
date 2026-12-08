@@ -457,6 +457,47 @@ QWEN_MODEL=Qwen/Qwen3-4B-Instruct-2507 uv run watcher-agent --provider qwen "Tri
 Full write-up: [docs/qwen-watcher.md](docs/qwen-watcher.md). Tests: `uv run pytest src/jev/tests/test_qwen_backend.py src/jev/tests/test_nli_backend.py` (they use stub scorers, so no torch is needed).
 
 
+### Plain ModernBERT, jevos and classical baselines
+
+| Provider | Description |
+|---|---|
+| `bert` | Plain fine-tuned ModernBERT-large (395M) with 6 fixed-label heads, one per triage question, and per-head temperature scaling |
+| `jevos` | [jevos-v5](https://github.com/feder-cr/jev) (MIT): an open-source Jev alternative. One CPU binary plus an OpenVINO int8 model serving the same System One API on port 8017. No GPU, no API key |
+| `logreg` | Logistic regression per question on hand-built features (severity, state, rule, equipment class, description words, work orders, other alarms) |
+| `gboost` | Gradient boosting per question on the same features |
+| `openai`, `openai-verbal`, `openai-direct` | OpenAI chat model with log-prob, stated-confidence or plain JSON answers (**implemented and tested, not yet run: needs a paid API key**) |
+| `openai-decisions`, `openai-decisions-rules` | OpenAI Decisions API (`gpt-6-luna`), Jev-style input or with the Strands decision rules (**implemented and tested, not yet run: needs a paid API key**) |
+
+These baselines answer two questions. Does a plain classifier trained on the same synthetic data as Laya do better than Laya's 3-head design? And how much do the big models add over a 2 ms logistic regression?
+
+- **Plain ModernBERT** trains on Laya's synthetic generator (5,000 alarms, seed 42, 80/10/10 split by alarm), but each question gets its own head with a fixed label set. Failure modes come from `failure_modes_expanded.json`. 4 epochs on a Colab T4, about 70–110 ms per alarm.
+- **jevos** runs as a local server. The backend (`JevosDecisionBackend`) reuses the Strands System One request and adds the fields jevos needs: a `model` name, score levels `"1 routine"` … `"5 critical"`, and zero-based score keys mapped back through the `legend`. About 21 s per alarm on 2 CPU threads.
+- **Classical models** use scikit-learn on the same synthetic data, about 2 ms (logreg) and 130 ms (gboost) per alarm on CPU.
+
+```bash
+# Classical models (CPU, a few minutes)
+uv run python -m bert_baseline.data --n-alarms 5000        # synthetic data, shared by all three
+uv run python -m classical_baseline.train
+uv run python src/evaluation/classical_eval.py              # -> results/classical_eval_{logreg,gboost}_45.json
+
+# Plain ModernBERT (GPU recommended)
+uv run python -m bert_baseline.train --input-format laya
+uv run python src/evaluation/bert_eval.py --checkpoint checkpoints/bert_baseline/laya/best   # -> results/bert_eval_laya_45.json
+
+# jevos (CPU). Get jev-linux-x64.tar.gz and jevos-v5-openvino-int8.zip from
+# https://github.com/feder-cr/jev/releases/tag/jevos-v5
+tar -xzf jev-linux-x64.tar.gz && cd jev && unzip ../jevos-v5-openvino-int8.zip
+env -u JEV_API_KEY ./jev serve &                            # with JEV_API_KEY set, it demands that key
+uv run python src/evaluation/decision_eval.py --provider jevos --synthetic 0   # 45 alarms only, ~16 min -> results/decision_eval_jevos_45.json
+
+uv run watcher-agent --provider bert "Triage alarm ALR-CH6-001"
+```
+
+`decision_eval.py` runs **any** provider on the 45 alarms with the shared `alarm_loader`/`triage_common` scoring and adds calibration (Brier, log loss, ECE) and missed/over-escalation counts. Example: `--provider strands` or `--provider laya`. The Colab notebook [notebook/gultaj_all_models_45.ipynb](notebook/gultaj_all_models_45.ipynb) runs all four models end to end. Full write-up: [docs/openai-bert-baselines.md](docs/openai-bert-baselines.md). Environment variables: `BERT_CHECKPOINT`, `CLASSICAL_CHECKPOINT_DIR`, `JEVOS_BASE_URL` (default `http://127.0.0.1:8017`), `JEVOS_MODEL` (default `jev-latest`).
+
+Tests: `uv run pytest src/bert_baseline src/classical_baseline src/jev/tests/test_jevos_backend.py src/jev/tests/test_openai_backend.py src/jev/tests/test_openai_decisions_backend.py src/evaluation/tests`
+
+
 ### How they compare
 
 | | `jev` | `jev-fewshot` | `jev-stateful` | `laya` | `strands` | `strands-stateful` |
@@ -629,7 +670,7 @@ Out of 8 alarms, only 3 need an expensive response (2 agent, 1 human). The other
 
 ### Expanded eval (45 alarms)
 
-All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%. Execution environments differ: Strands, Qwen, and Laya use an NVIDIA L4 GPU (GCE asia-northeast3); Kev runs locally on Apple Silicon via MLX; Jev uses a hosted API. Latency measurements are not controlled hardware comparisons.
+All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weights: action 25%, failure mode 20%, failure code 15%, urgency 15%, covered by WO 15%, same root cause 10%. Execution environments differ: Strands, Qwen, and Laya use an NVIDIA L4 GPU (GCE asia-northeast3); Kev runs locally on Apple Silicon via MLX; Jev uses a hosted API; plain ModernBERT runs on a Colab T4 GPU, and jevos and the classical models run on Colab CPU. Latency measurements are not controlled hardware comparisons.
 
 | Backend | Type | Avg Score | Action Accuracy | Cost | Latency |
 |---------|------|-----------|-----------------|------|---------|
@@ -637,7 +678,11 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 | `strands` zero-shot | 2B open model + rules | 0.720 | 31/45 (68.9%) | $0 | ~100ms GPU |
 | `strands` few-shot | 2B open model + rules + examples | 0.720 | 31/45 (68.9%) | $0 | ~100ms GPU |
 | Rule baseline v2 (severity+state) | Deterministic rules | 0.691 | 33/45 (73.3%) | $0 | <1ms |
+| `bert` plain ModernBERT | Fine-tuned 395M encoder, 6 fixed-label heads | 0.684 | 31/45 (68.9%) | $0 | ~70–110ms GPU |
+| `logreg` | Logistic regression per question | 0.670 | **33/45 (73.3%)** | $0 | ~2ms CPU |
 | `strands` contrastive | 2B open model + rules + contrastive pairs | 0.665 | **33/45 (73.3%)** | $0 | ~100ms GPU |
+| `gboost` | Gradient boosting per question | 0.660 | **33/45 (73.3%)** | $0 | ~130ms CPU |
+| `jevos` zero-shot | Open-source CPU decision model (OpenVINO int8) | 0.654 | 20/45 (44.4%) | $0 | ~21s CPU |
 | Rule baseline v1 (severity only) | Deterministic rules | 0.647 | 25/45 (55.6%) | $0 | <1ms |
 | `qwen` Qwen2.5-3B zero-shot | Off-the-shelf 3B, log-prob scoring | 0.599 | 25/45 (55.6%) | $0 | ~0.6s GPU |
 | `qwen` Qwen2.5-3B few-shot | Off-the-shelf 3B + examples | 0.591 | 22/45 (48.9%) | $0 | ~0.6s GPU |
@@ -702,6 +747,28 @@ Results on the original 8-alarm set are preserved in the results files for backw
 - Few-shot-only reduces mean latency to 1.592 seconds but reduces decision quality.
 - Zero-shot and few-shot with rules frequently predict wake_investigator, while few-shot-only favors keep_watching.
 - A 0.50 yes/no threshold improves all three weighted scores on this test set. Independent validation is necessary before selecting a deployment threshold.
+
+**Plain ModernBERT vs Laya (same encoder, same synthetic data):**
+- Plain ModernBERT scores 0.684 (31/45 actions) against Laya's 0.421 (15/45, the current `results/laya_eval_results_45.json`, which all comparisons here use). The gap is significant: +0.263, 95% bootstrap CI [+0.205, +0.319]. On actions, BERT is right on 19 alarms where Laya is wrong and Laya on 3 where BERT is wrong (exact McNemar p = 0.001). One head per question with a fixed label set closes most of Laya's domain gap without any new data.
+- It is statistically tied with Strands (−0.036, CI [−0.093, +0.022]; 6 vs 6 actions, p = 1.0). It beats Qwen 3B zero-shot (+0.085, CI [+0.033, +0.140]).
+- Calibration is still the weak spot. ECE is 0.007 on the synthetic test set but 0.261 on the 45 real alarms, so its confidence cannot gate escalation yet.
+
+**A 2 ms logistic regression is as good as the models on action:**
+- `logreg` gets 33/45 actions (same as rule_v2 and Strands contrastive) and 0.670 overall. It is tied with Strands on weighted score (−0.050, CI [−0.107, +0.007]) and with plain ModernBERT (+0.014 for BERT, CI [−0.029, +0.054]).
+- `gboost` behaves almost exactly like rule_v2 (33/45, 3 over-escalations, 9 missed). Both classical models score 1.0 or close to it on synthetic data, so the synthetic test set is too easy to separate models.
+
+**jevos is the best calibrated model but never escalates:**
+- It chose `keep_watching` 40 times and `ignore` 5 times, so it missed all 24 alarms that need escalation. That is why it gets only 20/45 actions.
+- It still scores 0.654 overall thanks to its diagnostic answers (failure code 0.71, root cause 0.91), and it has the best calibration of any model tested here (ECE 0.078, Brier 0.49, log loss 0.98).
+- It is significantly below Strands (−0.067, CI [−0.130, −0.001]) and well above Laya (+0.233, CI [+0.175, +0.291]). About 21 s per alarm on 2 CPU threads makes it the slowest backend.
+
+**Data issues found along the way:**
+- `laya/datagen/labeler.py` built `set(ctx.failure_modes)`, whose order changes between Python runs, so the generated labels were not reproducible. It now uses `list(dict.fromkeys(...))`, and reruns give identical data.
+- 8 of the 45 failure-mode ground truths are not in the alarm's option list, so no choice-based model can get them right.
+- AHU equipment does not appear in the synthetic training data.
+- Strands may predict urgency one level low. It rounds a zero-based score and predicts urgency 2 on all 45 alarms. Rerunning with `decision_eval.py --provider strands` would confirm this.
+
+Results: [plain ModernBERT](results/bert_eval_laya_45.json), [jevos](results/decision_eval_jevos_45.json), [logistic regression](results/classical_eval_logreg_45.json), [gradient boosting](results/classical_eval_gboost_45.json).
 
 ### Jev Selective Automation
 
@@ -770,6 +837,9 @@ The challenge: only **8 real alarm instances** exist in-repo (48 labeled example
 | Backend | Status |
 |---------|--------|
 | `jev-fewshot` / `jev-stateful` | Requires TypeSafe Jev API key + stateful infrastructure |
+| `openai-decisions` / `openai-decisions-rules` | Implemented and unit-tested; requires a paid OpenAI API key (`OPENAI_API_KEY`) |
+| `openai` / `openai-verbal` / `openai-direct` | Implemented and unit-tested; requires a paid OpenAI API key |
+| `jevos` on synthetic data | Run `decision_eval.py --provider jevos --synthetic 100` for a synthetic-set comparison |
 
 ---
 
@@ -785,7 +855,21 @@ src/
 │   ├── retriever.py              # Few-shot example retrieval from training data
 │   ├── few_shot.py               # FewShotBackend wrapper (jev-fewshot, laya-fewshot)
 │   ├── mock.py                   # MockDecisionBackend (for tests)
+│   ├── jevos_backend.py          # jevos-v5 local System One server (open source, CPU)
+│   ├── openai_backend.py         # OpenAI chat model: logprobs / verbal / direct
+│   ├── openai_decisions_backend.py # OpenAI Decisions API (gpt-6-luna)
 │   └── factory.py                # make_decision_backend("jev"|"jev-stateful"|...)
+│
+├── bert_baseline/                # Plain fine-tuned ModernBERT (6 fixed-label heads)
+│   ├── data.py                   # Synthetic splits + benchmark context serialization
+│   ├── model.py                  # Encoder + one head per triage question
+│   ├── train.py                  # Training + per-head temperature scaling
+│   └── backend.py                # PlainBertDecisionBackend (--provider bert)
+│
+├── classical_baseline/           # Classical models on hand-built features
+│   ├── features.py               # featurize(context)
+│   ├── train.py                  # Logistic regression / gradient boosting per question
+│   └── backend.py                # ClassicalDecisionBackend (--provider logreg|gboost)
 │
 ├── laya/                         # Fine-tuned ModernBERT backend
 │   ├── model.py                  # LayaTriageModel (encoder + 3 heads)
@@ -825,6 +909,13 @@ src/
 │   ├── qwen_analysis.py          # Councils, cascades, ECE/Brier, escalation gate
 │   ├── qwen_bench_cache.py       # Prefix-cache speedup benchmark
 │   ├── team_council.py           # Cross-team council over saved probabilities
+│   ├── decision_eval.py          # Any provider on 45 alarms + calibration + escalation errors
+│   ├── bert_eval.py              # Plain ModernBERT eval (synthetic + 45 alarms)
+│   ├── classical_eval.py         # Logistic regression / gradient boosting eval
+│   ├── openai_eval.py            # OpenAI chat / Decisions API eval (needs API key)
+│   ├── strands_benchmark.py      # Adapter from alarm_loader/triage_common to DecisionRequests
+│   ├── calibration.py            # Brier, log loss, ECE
+│   ├── synthetic_metrics.py      # Metrics on the synthetic test split
 │   └── significance.py           # Bootstrap CIs, paired sign-flip tests (Monte Carlo for n>25)
 │
 ├── servers/alarm/                # Alarm MCP server
@@ -866,6 +957,9 @@ uv run watcher-agent --provider laya          "Triage alarm ALR-CH6-001"  # fine
 uv run watcher-agent --provider jev           "Triage alarm ALR-CH6-001"  # zero-shot API
 uv run watcher-agent --provider jev-fewshot   "Triage alarm ALR-CH6-001"  # API + training examples
 uv run watcher-agent --provider jev-stateful  "Triage alarm ALR-CH6-001"  # API + persistent memory
+uv run watcher-agent --provider bert          "Triage alarm ALR-CH6-001"  # plain fine-tuned ModernBERT
+uv run watcher-agent --provider jevos         "Triage alarm ALR-CH6-001"  # open-source CPU decision model
+uv run watcher-agent --provider logreg        "Triage alarm ALR-CH6-001"  # classical baseline
 uv run watcher-agent --provider mock          "Triage alarm ALR-CH6-001"  # deterministic (testing)
 
 # Export to ONNX for production
@@ -899,6 +993,11 @@ JEV_API_KEY=... PYTHONPATH=src python src/evaluation/jev_eval.py
 
 # Kev eval -- requires kev server running locally
 uv run python src/evaluation/kev_eval.py kev-v2-zeroshot kev-v2-fewshot kev-v2-fewshot-only
+
+# Plain ModernBERT, classical models, jevos -- all default to the 45 alarms
+uv run python src/evaluation/bert_eval.py --checkpoint checkpoints/bert_baseline/laya/best
+uv run python src/evaluation/classical_eval.py
+uv run python src/evaluation/decision_eval.py --provider jevos --synthetic 0   # needs the jevos server on :8017
 
 # Statistical significance -- bootstrap CIs, paired sign-flip tests
 PYTHONPATH=src python src/evaluation/significance.py
@@ -993,6 +1092,12 @@ for alarm_id, alarm in dataset["alarms"].items():
 - [x] Shared eval infrastructure (`triage_common.py`) -- shared scoring, state building, question generation
 - [x] Train/test separation -- 8 dedicated few-shot examples never overlap with 45 test alarms
 - [x] Contrastive few-shot pairs -- teach exception reasoning, not pattern matching (Strands: +2 actions, Qwen: hurt by complexity)
+- [x] Plain ModernBERT -- 6 fixed-label heads on Laya's synthetic data (0.684, tied with Strands, beats Laya p = 0.001)
+- [x] jevos -- open-source CPU decision model, backend + 45-alarm evaluation (0.654, best calibration ECE 0.078)
+- [x] Classical baselines -- logistic regression (0.670) and gradient boosting (0.660)
+- [x] `decision_eval.py` -- one script for any provider with calibration and escalation-error metrics
+- [x] Reproducible synthetic data (labeler.py ordering fix)
+- [ ] OpenAI chat and Decisions API backends -- implemented and tested, waiting for an API key
 - [ ] Updated significance analysis on 45-alarm results (Monte Carlo sign-flip ready for n>25)
 - [ ] HPML metrics (throughput, memory footprint, scaling)
 - [ ] Watcher + Investigator integrated pipeline with cost tracking
