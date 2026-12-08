@@ -211,6 +211,8 @@ checkpoints/laya/*
 
 # Jev stateful decision store (runtime, per-deployment)
 data/jev_decisions.jsonl
+# Plain-BERT baseline: generated synthetic splits (rebuild with python -m bert_baseline.data)
+data/bert_baseline/
 
 # Observability artifacts (OTLP-JSON traces + per-run trajectory JSON).
 traces/

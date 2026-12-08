@@ -80,7 +80,10 @@ def _label_failure_mode(
     rule_id = alarm.get("rule_id", "")
     weighted = RULE_TO_FAILURE_MODES.get(rule_id, [])
 
-    available = set(ctx.failure_modes)
+    # Ordered, not a set: set iteration order of strings changes with every
+    # Python process (hash randomisation), which made tied labels -- and so
+    # the generated dataset -- differ from run to run with the same seed.
+    available = list(dict.fromkeys(ctx.failure_modes))
     logits: dict[str, float] = {}
     for fm in available:
         logits[fm] = 0.1

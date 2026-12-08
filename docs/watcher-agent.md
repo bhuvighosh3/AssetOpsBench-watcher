@@ -118,6 +118,15 @@ print(result.probabilities)  # {"ignore": 0.29, "wake_investigator": 0.71}
 | `laya` | ModernBERT 421M (open, fine-tunable) | Ready |
 | `laya-fewshot` | Laya with retrieved training examples | Ready |
 | `kev` | Qwen-based 0.8B–27B (open, LoRA) | Planned |
+| `openai-decisions` | OpenAI Decisions API (`gpt-6-luna`), typed decision model, Jev-style input | Ready |
+| `openai-decisions-rules` | Same, given the Strands state + decision rules | Ready |
+| `openai` | OpenAI LLM baseline, option probabilities from logprobs | Ready |
+| `openai-verbal` / `openai-direct` | OpenAI LLM, JSON answers with / without stated confidence | Ready |
+| `bert` | Plain fine-tuned ModernBERT, standard classification heads | Ready |
+| `jevos` | jevos-v5: open-source CPU decision model (run `./jev serve` first) | Ready |
+| `logreg` / `gboost` | Classical baselines: logistic regression / gradient boosting per question | Ready |
+
+See [openai-bert-baselines.md](openai-bert-baselines.md) for how to train and evaluate the two baselines.
 
 ### With Strands Decider (open source, self-hosted)
 
