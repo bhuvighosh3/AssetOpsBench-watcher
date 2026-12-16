@@ -1,0 +1,344 @@
+{
+  "n_alarms": 45,
+  "reference_strands_fewshot": 0.7203,
+  "singles_yes_at_0.5": [
+    {
+      "members": [
+        "strands few-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.6903,
+      "actions": 31,
+      "vs_strands_fewshot_diff": -0.03,
+      "vs_strands_fewshot_p": 0.0037,
+      "wins_ties_losses": [
+        0,
+        36,
+        9
+      ]
+    },
+    {
+      "members": [
+        "strands zero-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.6903,
+      "actions": 31,
+      "vs_strands_fewshot_diff": -0.03,
+      "vs_strands_fewshot_p": 0.0037,
+      "wins_ties_losses": [
+        0,
+        36,
+        9
+      ]
+    },
+    {
+      "members": [
+        "jev zero-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.7672,
+      "actions": 29,
+      "vs_strands_fewshot_diff": 0.0469,
+      "vs_strands_fewshot_p": 0.0945,
+      "wins_ties_losses": [
+        23,
+        5,
+        17
+      ]
+    },
+    {
+      "members": [
+        "kev few-shot-only"
+      ],
+      "n_alarms": 45,
+      "score": 0.5692,
+      "actions": 12,
+      "vs_strands_fewshot_diff": -0.1511,
+      "vs_strands_fewshot_p": 0.0,
+      "wins_ties_losses": [
+        13,
+        1,
+        31
+      ]
+    },
+    {
+      "members": [
+        "qwen 3B few-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.5906,
+      "actions": 22,
+      "vs_strands_fewshot_diff": -0.1297,
+      "vs_strands_fewshot_p": 0.0003,
+      "wins_ties_losses": [
+        12,
+        4,
+        29
+      ]
+    },
+    {
+      "members": [
+        "qwen 1.5B few-shot-only"
+      ],
+      "n_alarms": 45,
+      "score": 0.5622,
+      "actions": 16,
+      "vs_strands_fewshot_diff": -0.1581,
+      "vs_strands_fewshot_p": 0.0003,
+      "wins_ties_losses": [
+        12,
+        0,
+        33
+      ]
+    },
+    {
+      "members": [
+        "laya"
+      ],
+      "n_alarms": 45,
+      "score": 0.4211,
+      "actions": 15,
+      "vs_strands_fewshot_diff": -0.2992,
+      "vs_strands_fewshot_p": 0.0,
+      "wins_ties_losses": [
+        3,
+        3,
+        39
+      ]
+    },
+    {
+      "members": [
+        "bert"
+      ],
+      "n_alarms": 45,
+      "score": 0.6553,
+      "actions": 31,
+      "vs_strands_fewshot_diff": -0.065,
+      "vs_strands_fewshot_p": 0.0468,
+      "wins_ties_losses": [
+        20,
+        3,
+        22
+      ]
+    },
+    {
+      "members": [
+        "logreg"
+      ],
+      "n_alarms": 45,
+      "score": 0.67,
+      "actions": 33,
+      "vs_strands_fewshot_diff": -0.0503,
+      "vs_strands_fewshot_p": 0.1023,
+      "wins_ties_losses": [
+        18,
+        4,
+        23
+      ]
+    },
+    {
+      "members": [
+        "gboost"
+      ],
+      "n_alarms": 45,
+      "score": 0.6597,
+      "actions": 33,
+      "vs_strands_fewshot_diff": -0.0606,
+      "vs_strands_fewshot_p": 0.0479,
+      "wins_ties_losses": [
+        18,
+        3,
+        24
+      ]
+    },
+    {
+      "members": [
+        "jevos"
+      ],
+      "n_alarms": 45,
+      "score": 0.6525,
+      "actions": 20,
+      "vs_strands_fewshot_diff": -0.0678,
+      "vs_strands_fewshot_p": 0.0456,
+      "wins_ties_losses": [
+        15,
+        1,
+        29
+      ]
+    }
+  ],
+  "pre_registered": [
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.7936,
+      "actions": 35,
+      "vs_strands_fewshot_diff": 0.0733,
+      "vs_strands_fewshot_p": 0.0006,
+      "wins_ties_losses": [
+        20,
+        20,
+        5
+      ]
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot",
+        "kev few-shot-only"
+      ],
+      "n_alarms": 45,
+      "score": 0.7917,
+      "actions": 38,
+      "vs_strands_fewshot_diff": 0.0714,
+      "vs_strands_fewshot_p": 0.0023,
+      "wins_ties_losses": [
+        22,
+        17,
+        6
+      ]
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot",
+        "qwen 3B few-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.7178,
+      "actions": 31,
+      "vs_strands_fewshot_diff": -0.0025,
+      "vs_strands_fewshot_p": 0.922,
+      "wins_ties_losses": [
+        19,
+        9,
+        17
+      ]
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot",
+        "kev few-shot-only",
+        "qwen 3B few-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.7186,
+      "actions": 30,
+      "vs_strands_fewshot_diff": -0.0017,
+      "vs_strands_fewshot_p": 0.9577,
+      "wins_ties_losses": [
+        22,
+        7,
+        16
+      ]
+    },
+    {
+      "members": [
+        "jev zero-shot",
+        "qwen 3B few-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.6853,
+      "actions": 28,
+      "vs_strands_fewshot_diff": -0.035,
+      "vs_strands_fewshot_p": 0.2561,
+      "wins_ties_losses": [
+        19,
+        3,
+        23
+      ]
+    },
+    {
+      "members": [
+        "jev zero-shot",
+        "kev few-shot-only",
+        "qwen 3B few-shot"
+      ],
+      "n_alarms": 45,
+      "score": 0.7022,
+      "actions": 28,
+      "vs_strands_fewshot_diff": -0.0181,
+      "vs_strands_fewshot_p": 0.5111,
+      "wins_ties_losses": [
+        22,
+        4,
+        19
+      ]
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "strands zero-shot",
+        "jev zero-shot",
+        "kev few-shot-only",
+        "qwen 3B few-shot",
+        "qwen 1.5B few-shot-only"
+      ],
+      "n_alarms": 45,
+      "score": 0.7144,
+      "actions": 32,
+      "vs_strands_fewshot_diff": -0.0058,
+      "vs_strands_fewshot_p": 0.8428,
+      "wins_ties_losses": [
+        13,
+        21,
+        11
+      ]
+    },
+    {
+      "members": [
+        "jev zero-shot",
+        "bert"
+      ],
+      "n_alarms": 45,
+      "score": 0.7597,
+      "actions": 35,
+      "vs_strands_fewshot_diff": 0.0394,
+      "vs_strands_fewshot_p": 0.1714,
+      "wins_ties_losses": [
+        29,
+        4,
+        12
+      ]
+    },
+    {
+      "members": [
+        "strands few-shot",
+        "jev zero-shot",
+        "bert"
+      ],
+      "n_alarms": 45,
+      "score": 0.7706,
+      "actions": 34,
+      "vs_strands_fewshot_diff": 0.0503,
+      "vs_strands_fewshot_p": 0.0369,
+      "wins_ties_losses": [
+        30,
+        5,
+        10
+      ]
+    },
+    {
+      "members": [
+        "jev zero-shot",
+        "bert",
+        "logreg"
+      ],
+      "n_alarms": 45,
+      "score": 0.7119,
+      "actions": 35,
+      "vs_strands_fewshot_diff": -0.0083,
+      "vs_strands_fewshot_p": 0.7735,
+      "wins_ties_losses": [
+        24,
+        4,
+        17
+      ]
+    }
+  ]
+}
