@@ -5,7 +5,7 @@ All backends were scored on the same 8 alarms. CIs: 10,000 bootstrap resamples o
 **Data notes**
 
 - jev_selective_results.json has no per-alarm scores (it is a top_two_probability_margin coverage/risk curve over 9 thresholds), so it is not a backend row.
-- results/laya_results.json (older VM retrain) has the same mean (0.5047) but different per-alarm scores on ALR-CH6-004, ALR-MP1-002; laya_eval_results.json is used.
+- results/laya_results.json (older VM retrain) has the same mean (0.5047) but different per-alarm scores on ALR-CH6-004, ALR-MP1-002; legacy8/laya_eval_results.json is used.
 - Qwen2.5-0.5B-Instruct|v2-fewshot|nodebias: rescore() from the stored (4-dp rounded) probabilities gives 0.45 on ALR-MP1-002 vs stored 0.6 because failure_code labels ['FC001', 'FC002'] tie at 0.3611 after rounding and argmax picks the first, while the original run picked the other. Stored per-alarm scores are used for this row (they match the summary); qwen_analysis.json reports this config lower because it uses rescore(). This row is not used in any council or cascade.
 - 'strands few-shot' and 'strands few-shot-only' have identical per-alarm scores on all 8 alarms (same file); they are effectively one data point, not two.
 

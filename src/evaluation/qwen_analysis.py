@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""Post-hoc analysis of ``results/qwen_eval_results.json``.
+"""Post-hoc analysis of ``results/qwen_eval_results.json`` (or ``_45.json`` with ``--all``).
 
 * **Council ensembles** – average the saved per-question probability
   distributions of several models (no extra inference).
 * **Calibration** – Brier score and expected calibration error (ECE) over
-  all 48 typed decisions (8 alarms x 6 questions) per configuration.
+  every typed decision (alarms x 6 questions) per configuration.
 * **Escalation gate** – the Watcher resolves an alarm itself when its action
   confidence >= tau and escalates to the Investigator otherwise.  For each
   configuration we report the best operating point: how many alarms are
   auto-resolved, how accurate those auto-resolutions are, and the resulting
   cost per alarm vs. sending everything to the Investigator.
 
-Writes ``results/qwen_analysis.json`` and ``results/qwen_report.md``.
+Writes ``results/qwen_analysis.json`` and ``results/qwen_report.md``; with
+``--all`` it reads the 45-alarm test-set runs and writes
+``results/qwen_analysis_45.json`` and ``results/qwen_report_45.md``.
+
+    python src/evaluation/qwen_analysis.py          # legacy 8 alarms
+    python src/evaluation/qwen_analysis.py --all    # 45-alarm test set
 """
 
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 import sys
@@ -24,7 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from evaluation.kev_eval import GROUND_TRUTHS, WEIGHTS, score_result  # noqa: E402
+from evaluation.alarm_loader import load_triage_dataset  # noqa: E402
+from evaluation.triage_common import WEIGHTS, score_result  # noqa: E402
+
+GROUND_TRUTHS: dict = load_triage_dataset(legacy_only=True)["ground_truths"]
 
 IN_PATH = ROOT / "results/qwen_eval_results.json"
 OUT_JSON = ROOT / "results/qwen_analysis.json"
@@ -159,7 +168,21 @@ def summarize(results: dict) -> dict:
 
 
 def main() -> None:
+    global GROUND_TRUTHS, IN_PATH, OUT_JSON, OUT_MD
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--all", action="store_true", help="analyse the 45-alarm test-set runs")
+    args = ap.parse_args()
+    if args.all:
+        GROUND_TRUTHS = load_triage_dataset(split="test")["ground_truths"]
+        IN_PATH = ROOT / "results/qwen_eval_results_45.json"
+        OUT_JSON = ROOT / "results/qwen_analysis_45.json"
+        OUT_MD = ROOT / "results/qwen_report_45.md"
+    n_alarms = len(GROUND_TRUTHS)
+
     data = json.loads(IN_PATH.read_text())
+    # Only analyse runs that cover exactly this alarm set (a stale run on a
+    # different set would break the councils and cascades below).
+    data = {k: v for k, v in data.items() if set(v["results"]) == set(GROUND_TRUTHS)}
     configs: dict[str, dict] = {k: rescore(v["results"]) for k, v in data.items()}
 
     # Councils: every combination (size >= 2) of models sharing a variant+tag.
@@ -213,20 +236,24 @@ def main() -> None:
     lines = [
         "# Qwen / open-LLM decision backend — results",
         "",
-        "Benchmark: same 8 real triage alarms, ground truths, prompts and weights as the "
-        "Strands v2 / Kev evals. Yes/No threshold 0.5. Councils are post-hoc probability averages. "
-        "Escalation assumes the Investigator resolves every escalated alarm correctly (upper bound).",
+        (f"Benchmark: the {n_alarms}-alarm test set (few-shot examples come only from the separate "
+         "8-alarm few-shot pool)" if args.all else "Benchmark: same 8 real triage alarms")
+        + ", ground truths, prompts and weights as the Strands v2 / Kev evals. Yes/No threshold 0.5. "
+        "Councils are post-hoc probability averages. "
+        "Escalation assumes the Investigator resolves every escalated alarm correctly (upper bound)."
+        + (" Latency mixes hardware (each run's `device` is in the eval JSON), so compare it "
+           "within a model, not across." if args.all else ""),
         "",
         "| Config | Score | Actions | Latency/alarm | ECE ↓ | Brier ↓ | Conf. AUROC | Auto-resolved @ ≥75% acc | Cost/alarm |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for k, s in ranked:
         b = s["escalation"]["best"]
-        auto = f"{b['auto_resolved']}/8 (τ={b['tau']}, acc {b['auto_accuracy']:.2f})" if b else "—"
+        auto = f"{b['auto_resolved']}/{n_alarms} (τ={b['tau']}, acc {b['auto_accuracy']:.2f})" if b else "—"
         cost = f"${b['cost_per_alarm']:.3f}" if b else f"${INVESTIGATOR_COST:.3f}"
         au = s["escalation"]["confidence_auroc"]
         lines.append(
-            f"| `{k}` | {s['avg_weighted_score']:.4f} | {s['action_correct']}/8 | {s['avg_latency_s']:.2f}s | "
+            f"| `{k}` | {s['avg_weighted_score']:.4f} | {s['action_correct']}/{n_alarms} | {s['avg_latency_s']:.2f}s | "
             f"{s['calibration']['ece']:.3f} | {s['calibration']['brier']:.3f} | "
             f"{'—' if au is None else f'{au:.2f}'} | {auto} | {cost} |"
         )

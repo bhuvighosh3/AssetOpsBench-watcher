@@ -107,8 +107,10 @@ def load_backends():
         rows[f"kev {VAR_LABEL[var.split('kev-v2-')[1]]}"] = _row(
             v["results"], v["summary"]["avg_weighted_score"], "kev_all_variants_results.json:" + var, "single")
 
-    d = json.loads((RES / "jev_eval_results.json").read_text())
-    rows["jev zero-shot"] = _row(d["results"], d["summary"]["avg_weighted_score"], "jev_eval_results.json", "single")
+    # jev_eval_results.json / laya_eval_results.json were later overwritten by the
+    # 45-alarm runs; the 8-alarm originals are pinned under results/legacy8/.
+    d = json.loads((RES / "legacy8/jev_eval_results.json").read_text())
+    rows["jev zero-shot"] = _row(d["results"], d["summary"]["avg_weighted_score"], "legacy8/jev_eval_results.json", "single")
 
     sel = json.loads((RES / "jev_selective_results.json").read_text())
     notes.append(
@@ -116,15 +118,15 @@ def load_backends():
         f"{sel.get('method')} coverage/risk curve over {len(sel.get('results', []))} thresholds), so it is not a backend row."
     )
 
-    d = json.loads((RES / "laya_eval_results.json").read_text())
-    rows["laya"] = _row(d["results"], d["summary"]["avg_weighted_score"], "laya_eval_results.json", "single")
+    d = json.loads((RES / "legacy8/laya_eval_results.json").read_text())
+    rows["laya"] = _row(d["results"], d["summary"]["avg_weighted_score"], "legacy8/laya_eval_results.json", "single")
     alt = json.loads((RES / "laya_results.json").read_text())
     diff = [a for a in ALARMS if alt["results"][a]["scoring"]["weighted_score"] != d["results"][a]["scoring"]["weighted_score"]]
     if diff:
         notes.append(
             "results/laya_results.json (older VM retrain) has the same mean "
             f"({alt['summary']['avg_weighted_score']}) but different per-alarm scores on {', '.join(diff)}; "
-            "laya_eval_results.json is used."
+            "legacy8/laya_eval_results.json is used."
         )
 
     qraw = json.loads((RES / "qwen_eval_results.json").read_text())
@@ -225,14 +227,14 @@ def holm(ps: list[float]) -> list[float]:
     return adj
 
 
-def signflip_p(diffs, mc_threshold: int = 25, mc_samples: int = 100_000) -> float:
+def signflip_p(diffs, mc_threshold: int | None = None, mc_samples: int = 100_000) -> float:
     """Two-sided paired sign-flip p-value.
 
-    Exact (all 2^n patterns) when n <= mc_threshold; Monte Carlo
-    approximation with mc_samples random sign-flips otherwise.
+    Exact over all 2^n sign patterns by default: the integer convolution in
+    ``_signflip_exact`` is polynomial in n, so n = 45 or 48 is still instant.
+    Pass ``mc_threshold`` to switch to a Monte Carlo approximation above it.
     """
-    n = len(diffs)
-    if n <= mc_threshold:
+    if mc_threshold is None or len(diffs) <= mc_threshold:
         return _signflip_exact(diffs)
     return _signflip_mc(diffs, mc_samples)
 
@@ -258,7 +260,7 @@ def _signflip_mc(diffs, n_samples: int = 100_000) -> float:
     hits = 0
     for _ in range(n_samples):
         s = sum(d * rng.choice((1, -1)) for d in ints)
-        if abs(s) >= obs - 1:
+        if abs(s) >= obs:
             hits += 1
     return hits / n_samples
 
