@@ -328,7 +328,7 @@ PYTHONPATH=src python src/evaluation/laya_eval.py --all       # Laya:    0.421, 
 
 ## 7. Experiment Tracking
 
-- **Dashboard:** [`results/dashboard/index.html`](results/dashboard/index.html) — static interactive dashboard with leaderboard, training curves, system metrics, latency comparison, KV-cache benchmark, permutation debiasing, council ensembles, selective automation, and calibration charts. Open in any browser (no server needed).
+- **Dashboard:** [**Live Dashboard**](https://bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/index.html) — static interactive dashboard with leaderboard, training curves, system metrics, latency comparison, KV-cache benchmark, permutation debiasing, council ensembles, selective automation, and calibration charts. Also available locally at [`results/dashboard/index.html`](results/dashboard/index.html).
 - **Platform:** File-based (no W&B/MLflow). Each eval script writes structured JSON to `results/`.
 - **Run tags:** Files are named by backend and variant (e.g., `strands_v2_results_45.json`, `jev_eval_results.json`, `classical_eval_logreg_45.json`). Runs are tagged as `baseline` (rule baselines), `optimized` (councils, typed decision models), or `failed` (Laya fine-tuning).
 - **Report:** [Interactive Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) — per-alarm action accuracy, head-to-head rankings, training curves, and deployment recommendations. Static Markdown reports in [`results/significance.md`](results/significance.md), [`results/qwen_report.md`](results/qwen_report.md), and [`results/team_council.md`](results/team_council.md).

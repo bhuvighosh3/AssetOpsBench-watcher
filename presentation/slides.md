@@ -943,7 +943,7 @@ Each eval script writes structured JSON to `results/` — per-alarm predictions,
 
 <div style="margin-top:1.5rem;font-size:0.9rem;color:rgba(255,255,255,0.8);font-family:'Times New Roman',serif">github.com/bhuvighosh3/AssetOpsBench-watcher</div>
 
-<div style="margin-top:1.2rem;font-size:0.7rem;color:rgba(255,255,255,0.7);font-family:'Times New Roman',serif">Dashboard: results/dashboard/index.html</div>
+<div style="margin-top:1.2rem;font-size:0.7rem;color:rgba(255,255,255,0.7);font-family:'Times New Roman',serif">Dashboard: bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/</div>
 
 <div style="margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.6);font-family:'Times New Roman',serif">Team 4 | HPML Final Project | Fall 2026</div>
 
