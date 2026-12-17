@@ -3,46 +3,42 @@ theme: default
 colorSchema: light
 title: 'Fast Alarm Triage with Typed Decision Models'
 fonts:
-  sans: 'Times New Roman'
-  serif: 'Times New Roman'
+  sans: 'Helvetica Neue'
+  serif: 'Charter'
+  mono: 'Menlo'
   provider: none
 highlighter: shiki
 drawings:
   persist: false
-transition: slide-left
+transition: fade
 mdc: true
 ---
 
-<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg, #0f2b46 0%, #1a4a6e 50%, #006EB8 100%);padding:2rem">
+<div style="position:absolute;inset:0;padding:2.4rem 3rem 2rem 3rem;display:flex;flex-direction:column;background:#fff">
 
-<div style="background:rgba(255,255,255,0.96);border-radius:14px;padding:2rem 3.4rem;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.2)">
+<div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#0f2b46"></div>
 
-<div style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:#006EB8;font-weight:700">The Watcher</div>
+<div class="kicker">COMS 6998 High Performance Machine Learning · Columbia University · Fall 2026</div>
 
-<div style="margin-top:0.4rem;font-size:2.3rem;font-weight:700;color:#0f2b46;line-height:1.1">Most industrial alarms<br/>don't need an LLM</div>
-
-<div style="margin-top:0.7rem;font-size:0.95rem;color:#1a4a6e">Fast alarm triage with typed decision models</div>
-
-<div style="margin:0.9rem auto 0;width:80px;height:3px;background:linear-gradient(90deg,#0f2b46,#006EB8);border-radius:2px"></div>
-
-<div style="margin-top:0.8rem;display:flex;gap:1.6rem;justify-content:center;font-size:0.72rem;color:#333">
-<div><b style="font-size:1rem;color:#0f2b46">0.794</b><br/>best score (council)</div>
-<div><b style="font-size:1rem;color:#0f2b46">+0.10</b><br/>over rules, p = 0.002</div>
-<div><b style="font-size:1rem;color:#0f2b46">~0.5 s</b><br/>per alarm, not 5–30 s</div>
-<div><b style="font-size:1rem;color:#0f2b46">51%</b><br/>alarms never reach the LLM</div>
+<div style="margin-top:auto">
+<div class="kicker"><b>The Watcher</b>Fast alarm triage with typed decision models</div>
+<div style="font-family:var(--serif);font-size:3.1rem;font-weight:700;color:#0f2b46;line-height:1.04;letter-spacing:-0.015em;margin-top:0.6rem">Most industrial alarms<br/>don't need an LLM</div>
+<div style="margin-top:1rem;width:72px;height:3px;background:#1f5f9e"></div>
 </div>
 
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:2rem;max-width:46rem">
+<div class="stat"><div class="n" style="font-size:1.45rem">0.794</div><div class="l">best weighted score (council)</div></div>
+<div class="stat"><div class="n" style="font-size:1.45rem">+0.10</div><div class="l">over rules, p = 0.002</div></div>
+<div class="stat"><div class="n" style="font-size:1.45rem">~0.5 s</div><div class="l">per alarm, vs 5–30 s for an LLM</div></div>
+<div class="stat"><div class="n" style="font-size:1.45rem">51%</div><div class="l">of alarms never reach the LLM</div></div>
 </div>
 
-<div style="margin-top:1.4rem;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:10px;padding:10px 26px">
-<div style="display:flex;gap:2.3rem;color:white;font-size:0.78rem;justify-content:center">
-<div><strong>Team 4</strong></div>
-<div>Nitish Ramaraj (nr3061)</div>
-<div>Gultaj Seyid (gs3511)</div>
-<div>Amy Nyemah (ahn2126)</div>
-<div>Bhuvi Ghosh (bpg2131)</div>
-</div>
-<div style="margin-top:5px;font-size:0.66rem;color:rgba(255,255,255,0.85);text-align:center">COMS 6998 High Performance Machine Learning · Columbia University · Fall 2026</div>
+<div style="margin-top:auto;display:flex;gap:2.2rem;font-size:0.66rem;color:#5b6875;border-top:1px solid #e1e6eb;padding-top:0.6rem">
+<span style="color:#0f2b46;font-weight:700">Team 4</span>
+<span>Nitish Ramaraj · nr3061</span>
+<span>Gultaj Seyid · gs3511</span>
+<span>Amy Nyemah · ahn2126</span>
+<span>Bhuvi Ghosh · bpg2131</span>
 </div>
 
 </div>
@@ -55,25 +51,25 @@ mdc: true
 
 <div class="arc"><span class="on">Problem</span><span class="">Approach</span><span class="">Challenge</span><span class="">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">The problem</div>
+<div class="kicker"><b>01</b>The problem</div>
 
 # Every alarm gets the most expensive answer
 
-<div class="lead" style="margin-top:6px">A plant raises hundreds of alarms a day. Today each one is sent to an <b>LLM Investigator</b> agent that reads sensors, work orders and history, then writes a diagnosis.</div>
+<div class="lead">A plant raises hundreds of alarms a day. Today each one is sent to an <b>LLM Investigator</b> agent that reads sensors, work orders and history, then writes a diagnosis.</div>
 
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px">
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px">
 <div class="stat"><div class="n">200</div><div class="l">alarms per day<br/>at one site</div></div>
 <div class="stat"><div class="n">5–30 s</div><div class="l">per alarm for the<br/>LLM Investigator</div></div>
 <div class="stat"><div class="n">$0.10–0.50</div><div class="l">per alarm in<br/>LLM calls</div></div>
 <div class="stat dark"><div class="n">$20–100</div><div class="l">per day, 1–2 hours of<br/>wall-clock, every day</div></div>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:44px">
 <div class="panel accent"><h4>But most alarms are routine</h4><div class="body">A filter that needs changing or a sensor blip does not need a paragraph of LLM reasoning. Operators need six quick answers: <b>what to do, what broke, how urgent, and is it already being handled</b>.</div></div>
-<div class="panel"><h4>Our question</h4><div class="body">Can a <b>sub-second typed decision model</b> answer those six questions well enough that only the <b>uncertain</b> alarms go to the LLM?</div></div>
+<div class="panel quiet"><h4>Our question</h4><div class="body">Can a <b>sub-second typed decision model</b> answer those six questions well enough that only the <b>uncertain</b> alarms go to the LLM?</div></div>
 </div>
 
-<div class="small" style="margin-top:14px">Investigator cost and latency are planning estimates for a full LLM agent; we did not run the Investigator itself on the benchmark.</div>
+<div class="small" style="margin-top:36px">Investigator cost and latency are planning estimates for a full LLM agent; we did not run the Investigator itself on the benchmark.</div>
 
 <!--
 [0:45 · Bhuvi] Land the pain: every alarm, slow and paid. Then the turn: most alarms are routine. End on the question.
@@ -83,14 +79,14 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="on">Approach</span><span class="">Challenge</span><span class="">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Our approach</div>
+<div class="kicker"><b>02</b>Our approach</div>
 
 # The Watcher: answer fast, escalate only when unsure
 
-<div class="flow" style="margin-top:18px">
-<div class="box" style="background:#eef4fa"><div style="font-size:0.9rem;font-weight:700;color:#0f2b46">Alarm</div><div class="body">sensor snapshot, equipment, severity, open work orders, related alarms</div></div>
+<div class="flow" style="margin-top:34px">
+<div class="box soft"><div class="box-title">Alarm</div><div class="body">sensor snapshot, equipment, severity, open work orders, related alarms</div></div>
 <div class="arrow">→</div>
-<div class="box" style="background:#0f2b46;color:#e6f0f8;flex:1.5"><div style="font-size:0.9rem;font-weight:700;color:#fff">Watcher: typed decision model</div><div class="body">No text generation. Each question is a <b>probability distribution over fixed answers</b>. Under a second, $0 locally.</div></div>
+<div class="box dark" style="flex:1.5"><div class="box-title">Watcher: typed decision model</div><div class="body">No text generation. Each question is a <b>probability distribution over fixed answers</b>. Under a second, $0 locally.</div></div>
 <div class="arrow">→</div>
 <div class="box" style="flex:1.3">
 <div class="body"><span class="ok">Confident</span> (margin ≥ 0.5)<br/>→ resolve directly</div>
@@ -99,18 +95,18 @@ mdc: true
 </div>
 </div>
 
-<div style="margin-top:22px;font-size:0.8rem;font-weight:700;color:#0f2b46">The six questions, and how much each counts</div>
+<div class="label" style="margin-top:52px">The six questions, and how much each counts</div>
 
-<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px">
-<div class="stat"><div class="n" style="font-size:1.35rem">25%</div><div class="l"><b>Action</b><br/>ignore · keep watching · wake investigator · alert human</div></div>
-<div class="stat"><div class="n" style="font-size:1.35rem">20%</div><div class="l"><b>Failure mode</b><br/>what is failing</div></div>
-<div class="stat"><div class="n" style="font-size:1.35rem">15%</div><div class="l"><b>Failure code</b><br/>FC001–FC010</div></div>
-<div class="stat"><div class="n" style="font-size:1.35rem">15%</div><div class="l"><b>Urgency</b><br/>1 routine – 5 critical</div></div>
-<div class="stat"><div class="n" style="font-size:1.35rem">15%</div><div class="l"><b>Covered by a WO?</b><br/>already being handled</div></div>
-<div class="stat"><div class="n" style="font-size:1.35rem">10%</div><div class="l"><b>Same root cause?</b><br/>as another alarm</div></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:14px">
+<div class="stat"><div class="n" style="font-size:1.5rem">25%</div><div class="l"><b>Action</b><br/>ignore · keep watching · wake investigator · alert human</div></div>
+<div class="stat"><div class="n" style="font-size:1.5rem">20%</div><div class="l"><b>Failure mode</b><br/>what is failing</div></div>
+<div class="stat"><div class="n" style="font-size:1.5rem">15%</div><div class="l"><b>Failure code</b><br/>FC001–FC010</div></div>
+<div class="stat"><div class="n" style="font-size:1.5rem">15%</div><div class="l"><b>Urgency</b><br/>1 routine – 5 critical</div></div>
+<div class="stat"><div class="n" style="font-size:1.5rem">15%</div><div class="l"><b>Covered by a WO?</b><br/>already being handled</div></div>
+<div class="stat"><div class="n" style="font-size:1.5rem">10%</div><div class="l"><b>Same root cause?</b><br/>as another alarm</div></div>
 </div>
 
-<div class="small" style="margin-top:14px">Margin = P(top answer) − P(second answer) on the action question. Because every model outputs probabilities, we can also <b>average models after the fact</b> (a "council") at zero extra inference cost.</div>
+<div class="small" style="margin-top:40px">Margin = P(top answer) − P(second answer) on the action question. Because every model outputs probabilities, we can also <b>average models after the fact</b> (a "council") at zero extra inference cost.</div>
 
 <!--
 [0:40 · Bhuvi] Typed = fixed answers with probabilities, not free text. That gives us two things for free: a confidence to gate on, and models we can average.
@@ -120,11 +116,11 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="on">Challenge</span><span class="">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Why it's hard</div>
+<div class="kicker"><b>03</b>Why it's hard</div>
 
 # A benchmark built to break simple rules
 
-<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:12px">
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:26px 28px;margin-top:12px">
 
 <div>
 <div class="lead"><b>45 hand-labelled alarms</b> on 6 equipment types (chillers, pumps, hydraulics, AHUs, motors, compressors): <b>270 decisions</b>. A separate 8-alarm pool is the only source of few-shot examples.</div>
@@ -132,23 +128,23 @@ mdc: true
 <div class="panel dark" style="margin-top:14px">
 <h4>Four rule-breaking categories</h4>
 <div class="body" style="display:grid;grid-template-columns:auto 1fr;gap:3px 10px">
-<b style="color:#7dd3fc">A</b><span>Severity says one thing, the right action another</span>
-<b style="color:#7dd3fc">B</b><span>Several plausible failure modes</span>
-<b style="color:#7dd3fc">C</b><span>A work order exists but doesn't cover this fault</span>
-<b style="color:#7dd3fc">D</b><span>Root cause shared across different equipment</span>
+<b style="color:#9cc3e8">A</b><span>Severity says one thing, the right action another</span>
+<b style="color:#9cc3e8">B</b><span>Several plausible failure modes</span>
+<b style="color:#9cc3e8">C</b><span>A work order exists but doesn't cover this fault</span>
+<b style="color:#9cc3e8">D</b><span>Root cause shared across different equipment</span>
 </div>
 </div>
 </div>
 
 <div>
-<div style="font-size:0.8rem;font-weight:700;color:#0f2b46">What today's rule baseline gets right (per question)</div>
+<div class="label">What today's rule baseline gets right, per question</div>
 <div class="bars" style="grid-template-columns:8.5rem 1fr 2.8rem;margin-top:10px">
 <span>Root cause</span><div class="track"><div class="fill rules" style="width:93%"></div></div><span>0.93</span>
 <span>Covered by WO</span><div class="track"><div class="fill rules" style="width:89%"></div></div><span>0.89</span>
 <span>Urgency</span><div class="track"><div class="fill rules" style="width:86%"></div></div><span>0.86</span>
 <span><b>Action</b></span><div class="track"><div class="fill rules" style="width:73%"></div></div><span><b>0.73</b></span>
 <span>Failure code</span><div class="track"><div class="fill rules" style="width:60%"></div></div><span>0.60</span>
-<span><b>Failure mode</b></span><div class="track"><div class="fill" style="width:31%;background:#b3261e"></div></div><span><b>0.31</b></span>
+<span><b>Failure mode</b></span><div class="track"><div class="fill alert" style="width:31%"></div></div><span><b>0.31</b></span>
 </div>
 <div class="panel accent" style="margin-top:14px"><div class="body">Rules (severity + state) score <b>0.691</b> in under 1 ms and get the action right <b>33/45</b> times, but they can't say <b>what is failing</b>. A model has to beat that, in under a second.</div></div>
 </div>
@@ -165,13 +161,13 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="on">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Design space</div>
+<div class="kicker"><b>04</b>Design space</div>
 
 # Why we tried so many kinds of model
 
-<div class="lead" style="margin-top:2px">A plant's constraints decide which model can ship: OT data often <b>can't leave the site</b>, every alarm must be <b>cheap</b> and <b>fast</b>, and operators want models they can <b>audit</b>.</div>
+<div class="lead">A plant's constraints decide which model can ship: OT data often <b>can't leave the site</b>, every alarm must be <b>cheap</b> and <b>fast</b>, and operators want models they can <b>audit</b>.</div>
 
-<div class="tbl-md" style="margin-top:12px">
+<div class="tbl-md" style="margin-top:22px">
 
 | Family | What we ran | Why try it | On&#8209;prem | Open | No training | Latency | Score |
 |---|---|---|:-:|:-:|:-:|---|---|
@@ -184,7 +180,7 @@ mdc: true
 
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:34px">
 <div class="panel accent"><div class="body"><b>Best fully on-prem:</b> Strands 2B, 0.720 at $0 on one L4 GPU.</div></div>
 <div class="panel"><div class="body"><b>Best overall:</b> average Strands with the Jev API, 0.794. The trade is quality vs keeping data local.</div></div>
 </div>
@@ -197,19 +193,19 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="on">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Bottleneck → optimization</div>
+<div class="kicker"><b>05</b>Bottleneck → optimization</div>
 
 # Making open LLMs fast enough to triage
 
-<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:12px">
+<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:26px 28px;margin-top:12px">
 
 <div>
 <div class="panel dark"><h4>Bottleneck: 24 forward passes per alarm</h4><div class="body">An open LLM scores 6 questions × 4 option orders = <b>24 prompts</b>. Each one re-encodes the same ~1,700-token alarm context.</div></div>
 
 <div class="flow" style="margin-top:14px">
-<div class="box"><div style="font-size:0.72rem;color:#4a6a87">Before: naive</div><div style="font-size:1.75rem;font-weight:700;color:#0f2b46">11.5 s</div><div class="small">per alarm, 24 full passes</div></div>
+<div class="box"><div class="label">Before: naive</div><div style="font-family:var(--serif);font-size:1.75rem;font-weight:700;color:#0f2b46">11.5 s</div><div class="small">per alarm, 24 full passes</div></div>
 <div class="arrow">→</div>
-<div class="box" style="background:#dceef9"><div style="font-size:0.72rem;color:#4a6a87">After: shared-prefix KV cache</div><div style="font-size:1.75rem;font-weight:700;color:#006EB8">1.8 s</div><div class="small">encode alarm once, batch 24 short suffixes</div></div>
+<div class="box" style="border-color:#1f5f9e;border-width:1.5px"><div class="label" style="color:#1f5f9e">After: KV-cache reuse</div><div style="font-family:var(--serif);font-size:1.75rem;font-weight:700;color:#1f5f9e">1.8 s</div><div class="small">encode alarm once, batch 24 short suffixes</div></div>
 </div>
 
 <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
@@ -221,7 +217,7 @@ mdc: true
 <div>
 <div class="panel"><h4>Second bottleneck: position bias</h4><div class="body">Small LLMs favour whichever option comes first. Fix: show the options in <b>4 cyclic orders</b> and average in label space. That is why there are 4 orders above.</div></div>
 
-<div style="margin-top:14px;font-size:0.78rem;font-weight:700;color:#0f2b46">Score with vs without debiasing (45 alarms)</div>
+<div class="label" style="margin-top:16px">Score with vs without debiasing, 45 alarms</div>
 <div class="tbl-md" style="margin-top:6px">
 
 | Model | No debias | 4 orders | Effect |
@@ -243,7 +239,7 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="on">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Hypothesis → measurement</div>
+<div class="kicker"><b>06</b>Hypothesis → measurement</div>
 
 # What we predicted, and what we measured
 
@@ -273,7 +269,7 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="on">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Results</div>
+<div class="kicker"><b>07</b>Results</div>
 
 # 45 held-out alarms: who wins
 
@@ -292,15 +288,15 @@ mdc: true
 <span>Laya (fine-tuned)</span><div class="track"><div class="fill weak" style="width:42.1%"></div></div><span>0.421</span><span>15/45</span><span>0.3 s</span>
 </div>
 
-<div style="display:flex;gap:14px;margin-top:12px;font-size:0.62rem;color:#4a6a87">
-<span><span style="display:inline-block;width:10px;height:10px;background:#0f2b46;border-radius:2px"></span> ensemble</span>
-<span><span style="display:inline-block;width:10px;height:10px;background:#c77d12;border-radius:2px"></span> hosted API</span>
-<span><span style="display:inline-block;width:10px;height:10px;background:#006EB8;border-radius:2px"></span> on-prem</span>
-<span><span style="display:inline-block;width:10px;height:10px;background:#9cc3e4;border-radius:2px"></span> on-prem, below rules</span>
-<span><span style="display:inline-block;width:10px;height:10px;background:#8aa4b8;border-radius:2px"></span> rules</span>
+<div class="legend" style="margin-top:10px">
+<span><i style="background:#0f2b46"></i>ensemble</span>
+<span><i style="background:#b7791f"></i>hosted API</span>
+<span><i style="background:#1f5f9e"></i>on-prem</span>
+<span><i style="background:#c4d3e3"></i>on-prem, below rules</span>
+<span><i style="background:#9aa6b2"></i>rules</span>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px 28px;margin-top:12px">
 <div class="panel accent"><div class="body"><b>Models win on diagnosis.</b> Jev's failure code 0.87 vs rules 0.60; failure mode 0.56 vs 0.31.</div></div>
 <div class="panel"><div class="body"><b>Rules still win on action.</b> A 2 ms logistic regression ties them at 33/45.</div></div>
 <div class="panel"><div class="body"><b>Strands + Jev + Kev</b> gets the most actions right: 38/45 (score 0.792).</div></div>
@@ -314,17 +310,17 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="on">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Validation</div>
+<div class="kicker"><b>08</b>Validation</div>
 
 # How we know the gains are real
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px 28px;margin-top:26px">
 <div class="stat dark"><div class="n">+0.10</div><div class="l">council vs rules<br/>95% CI [+0.04, +0.16], p = 0.002</div></div>
 <div class="stat"><div class="n">+0.03</div><div class="l">council vs Jev (best single)<br/>CI [−0.01, +0.07], p = 0.16: not yet</div></div>
 <div class="stat"><div class="n">266/270</div><div class="l">identical decisions, same Qwen model<br/>on Apple MPS vs NVIDIA L4</div></div>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:40px">
 <div class="panel"><h4>Methods</h4><div class="body">
 • <b>Held-out test set:</b> few-shot examples only from a separate 8-alarm pool<br/>
 • <b>Exact paired sign-flip tests</b> + paired bootstrap CIs, Holm-corrected per family<br/>
@@ -339,7 +335,7 @@ mdc: true
 </div></div>
 </div>
 
-<div class="small" style="margin-top:12px">Every number here is regenerated from <code>results/</code> by <code>significance_45.py</code> and <code>team_council.py --all</code>; tests pin the published values.</div>
+<div class="small" style="margin-top:30px">Every number here is regenerated from <code>results/</code> by <code>significance_45.py</code> and <code>team_council.py --all</code>; tests pin the published values.</div>
 
 <!--
 [0:40 · Nitish] Be the honest one: significant against rules, not yet against Jev. That honesty is a strength with this audience.
@@ -349,14 +345,14 @@ mdc: true
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="done">Proof</span><span class="on">Demo</span><span class="">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Demo · a real alarm from the test set</div>
+<div class="kicker"><b>09</b>Demo · a real alarm from the test set</div>
 
 # One alarm, four answers
 
-<div style="display:grid;grid-template-columns:0.95fr 1.25fr;gap:16px;margin-top:10px">
+<div style="display:grid;grid-template-columns:0.95fr 1.25fr;gap:26px 28px;margin-top:10px">
 
 <div>
-<div class="panel" style="font-family:'Fira Code',monospace;font-size:0.68rem;line-height:1.55">
+<div class="panel quiet" style="font-family:var(--mono);font-size:0.62rem;line-height:1.6">
 <b>ALR-CH6-A03</b> · Chiller 6 · category A<br/>
 "Oil pressure trending low<br/>(18 psi, informational alert)"<br/>
 Severity <b>1 of 5</b> · state: active<br/>
@@ -381,7 +377,7 @@ No open work orders · 1 alarm in 7 days
 
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:30px">
 <div class="panel"><div class="body"><b>The Watcher catches what rules miss</b> and wakes the investigator in under a second. Its diagnosis is still off (it guesses condenser fouling, FC004), which is exactly why a low margin hands it to the LLM.</div></div>
 <div class="panel warn"><div class="body"><b>Why Qwen can't gate:</b> across 45 alarms, 3B's action confidence ranks wrong answers <i>above</i> right ones (AUROC 0.25). Here it is 100% sure and wrong.</div></div>
 </div>
@@ -394,14 +390,14 @@ No open work orders · 1 alarm in 7 days
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="done">Proof</span><span class="done">Demo</span><span class="on">Impact</span><span class="">Lessons</span></div>
 
-<div class="kicker">Impact</div>
+<div class="kicker"><b>10</b>Impact</div>
 
 # Half the alarms never reach the LLM
 
-<div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:12px">
+<div style="display:grid;grid-template-columns:1fr 1.15fr;gap:26px 28px;margin-top:12px">
 
 <div>
-<div style="font-size:0.8rem;font-weight:700;color:#0f2b46">Gate on Jev's confidence margin (45 alarms)</div>
+<div class="label">Gate on Jev's confidence margin, 45 alarms</div>
 <div class="tbl-lg" style="margin-top:6px">
 
 | Margin ≥ | Resolved by Watcher | Error on resolved |
@@ -416,7 +412,7 @@ No open work orders · 1 alarm in 7 days
 </div>
 
 <div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px">
 <div class="stat"><div class="n">~100</div><div class="l">of 200 alarms/day resolved<br/>in &lt;1 s, about $0</div></div>
 <div class="stat"><div class="n">~100</div><div class="l">escalated to the<br/>LLM Investigator</div></div>
 <div class="stat"><div class="n">$10–50</div><div class="l">per day, down from<br/>$20–100</div></div>
@@ -435,20 +431,20 @@ No open work orders · 1 alarm in 7 days
 
 <div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="done">Proof</span><span class="done">Demo</span><span class="done">Impact</span><span class="on">Lessons</span></div>
 
-<div class="kicker">Lessons</div>
+<div class="kicker"><b>11</b>Lessons</div>
 
 # What worked, and what didn't
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px">
-<div class="panel accent"><h4><span class="ok">✓</span> Knowledge in the prompt</h4><div class="body">Decision rules + equipment profiles: Strands 0.720 zero-shot vs Laya 0.421 after 30k synthetic examples.</div></div>
-<div class="panel accent"><h4><span class="ok">✓</span> Fixed-label heads</h4><div class="body">Plain ModernBERT with one head per question: 0.684, tied with Strands, 0.26 above Laya on the same encoder.</div></div>
-<div class="panel accent"><h4><span class="ok">✓</span> Free ensembles</h4><div class="body">Averaging saved probabilities: 0.794, +0.10 over rules, no extra inference. Adding Kev: 38/45 actions.</div></div>
-<div class="panel" style="background:#f6eef0;border-left:4px solid #b3261e"><h4><span class="bad">✗</span> Synthetic fine-tuning</h4><div class="body">Laya: 83% on synthetic, 33% on real actions. 8 seed alarms can't teach real diversity.</div></div>
-<div class="panel" style="background:#f6eef0;border-left:4px solid #b3261e"><h4><span class="bad">✗</span> Few-shot examples</h4><div class="body">The 8-alarm gain was leakage: Strands 0.858 → 0.720 on held-out alarms. Few-shot hurt Qwen 1.5B, helped nothing.</div></div>
-<div class="panel" style="background:#f6eef0;border-left:4px solid #b3261e"><h4><span class="bad">✗</span> Confidence cascades</h4><div class="body">1.5B → 3B: 0.792 on 8 alarms, 0.563 on 45. Routing needs confidence that tracks correctness.</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px 28px;margin-top:14px">
+<div class="panel pos"><h4><span class="ok">✓</span> Knowledge in the prompt</h4><div class="body">Decision rules + equipment profiles: Strands 0.720 zero-shot vs Laya 0.421 after 30k synthetic examples.</div></div>
+<div class="panel pos"><h4><span class="ok">✓</span> Fixed-label heads</h4><div class="body">Plain ModernBERT with one head per question: 0.684, tied with Strands, 0.26 above Laya on the same encoder.</div></div>
+<div class="panel pos"><h4><span class="ok">✓</span> Free ensembles</h4><div class="body">Averaging saved probabilities: 0.794, +0.10 over rules, no extra inference. Adding Kev: 38/45 actions.</div></div>
+<div class="panel neg"><h4><span class="bad">✗</span> Synthetic fine-tuning</h4><div class="body">Laya: 83% on synthetic, 33% on real actions. 8 seed alarms can't teach real diversity.</div></div>
+<div class="panel neg"><h4><span class="bad">✗</span> Few-shot examples</h4><div class="body">The 8-alarm gain was leakage: Strands 0.858 → 0.720 on held-out alarms. Few-shot hurt Qwen 1.5B, helped nothing.</div></div>
+<div class="panel neg"><h4><span class="bad">✗</span> Confidence cascades</h4><div class="body">1.5B → 3B: 0.792 on 8 alarms, 0.563 on 45. Routing needs confidence that tracks correctness.</div></div>
 </div>
 
-<div class="panel dark" style="margin-top:16px"><div class="body" style="font-size:0.92rem"><b>Takeaway:</b> for industrial triage, <b>domain knowledge in a small typed model</b> beats more data, bigger generic LLMs, and clever routing, and a free council on top gives the best score we measured.</div></div>
+<div class="panel dark" style="margin-top:34px"><div class="body" style="font-size:0.88rem"><b>Takeaway:</b> for industrial triage, <b>domain knowledge in a small typed model</b> beats more data, bigger generic LLMs, and clever routing, and a free council on top gives the best score we measured.</div></div>
 
 <!--
 [0:50 · Gultaj] Three greens, three reds, one sentence takeaway. Don't read the cards.
@@ -456,11 +452,11 @@ No open work orders · 1 alarm in 7 days
 
 ---
 
-<div class="kicker">What's next · who did what</div>
+<div class="kicker"><b>12</b>What's next · who did what</div>
 
 # Next steps
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px 28px;margin-top:12px">
 <div class="panel accent"><h4>1 · Measure the Investigator</h4><div class="body">Run the LLM agent on the same 45 alarms so the cost saving and the error trade-off are measured, not estimated.</div></div>
 <div class="panel accent"><h4>2 · More labelled alarms</h4><div class="body">45 alarms can't separate the top three. More sites and plant types, and operator feedback as labels.</div></div>
 <div class="panel accent"><h4>3 · Calibrated gate</h4><div class="body">Calibrate before gating so the escalation threshold carries a guaranteed error rate.</div></div>
@@ -485,17 +481,21 @@ No open work orders · 1 alarm in 7 days
 
 ---
 
-<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg, #0f2b46 0%, #1a4a6e 50%, #006EB8 100%);padding:2rem">
+<div style="position:absolute;inset:0;padding:2.4rem 3rem 2rem 3rem;display:flex;flex-direction:column;background:#fff">
 
-<div style="font-size:2.5rem;font-weight:700;color:white">Questions</div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#0f2b46"></div>
 
-<div style="margin-top:1.2rem;width:80px;height:3px;background:white;border-radius:2px"></div>
+<div style="margin-top:auto">
+<div style="font-family:var(--serif);font-size:3.1rem;font-weight:700;color:#0f2b46;line-height:1.05">Questions</div>
+<div style="margin-top:1rem;width:72px;height:3px;background:#1f5f9e"></div>
+<div class="lead" style="margin-top:1.1rem;color:#5b6875">A sub-second typed model answers the routine alarms; the LLM only sees the ones it is unsure about.</div>
+</div>
 
-<div style="margin-top:1.2rem;font-size:0.9rem;color:rgba(255,255,255,0.85)">github.com/bhuvighosh3/AssetOpsBench-watcher</div>
-
-<div style="margin-top:0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.7)">Dashboard: bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/</div>
-
-<div style="margin-top:1.6rem;font-size:0.75rem;color:rgba(255,255,255,0.6)">Team 4 · HPML Final Project · Fall 2026 · Backup slides follow</div>
+<div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px 28px;border-top:1px solid #e1e6eb;padding-top:0.7rem;font-size:0.62rem;color:#5b6875">
+<div><div class="label">Code</div><div style="margin-top:3px;color:#16202b">github.com/bhuvighosh3/AssetOpsBench-watcher</div></div>
+<div><div class="label">Dashboard</div><div style="margin-top:3px;color:#16202b">bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/</div></div>
+<div><div class="label">Backup</div><div style="margin-top:3px;color:#16202b">Workflow, full leaderboard, Qwen deep dive, setup</div></div>
+</div>
 
 </div>
 
@@ -508,14 +508,14 @@ No open work orders · 1 alarm in 7 days
 ## The course workflow, mapped to this talk
 
 <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:18px">
-<div class="stat dark"><div class="n" style="font-size:0.8rem">01</div><div class="l">Baseline<br/>rules, slide 4</div></div>
-<div class="stat dark"><div class="n" style="font-size:0.8rem">02</div><div class="l">Measure<br/>slides 4–5</div></div>
-<div class="stat dark"><div class="n" style="font-size:0.8rem">03</div><div class="l">Bottleneck<br/>slide 6</div></div>
-<div class="stat dark"><div class="n" style="font-size:0.8rem">04</div><div class="l">Hypothesis<br/>slide 7</div></div>
-<div class="stat dark"><div class="n" style="font-size:0.8rem">05</div><div class="l">Optimize<br/>slides 6–7</div></div>
-<div class="stat dark"><div class="n" style="font-size:0.8rem">06</div><div class="l">Re-measure<br/>slide 8</div></div>
-<div class="stat dark"><div class="n" style="font-size:0.8rem">07</div><div class="l">Validate<br/>slide 9</div></div>
-<div class="stat dark"><div class="n" style="font-size:0.8rem">08</div><div class="l">Explain<br/>slides 10–12</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">01</div><div class="l">Baseline<br/>rules, slide 4</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">02</div><div class="l">Measure<br/>slides 4–5</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">03</div><div class="l">Bottleneck<br/>slide 6</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">04</div><div class="l">Hypothesis<br/>slide 7</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">05</div><div class="l">Optimize<br/>slides 6–7</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">06</div><div class="l">Re-measure<br/>slide 8</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">07</div><div class="l">Validate<br/>slide 9</div></div>
+<div class="stat dark"><div class="n" style="font-size:1.1rem">08</div><div class="l">Explain<br/>slides 10–12</div></div>
 </div>
 
 <div class="tbl-md" style="margin-top:22px">
@@ -543,7 +543,7 @@ PYTHONPATH=src python src/evaluation/significance_45.py          # CIs + paired 
 
 # Full leaderboard: every run on the 45 alarms
 
-<div class="tbl-sm" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px">
+<div class="tbl-sm" style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:10px">
 
 <div>
 
@@ -599,7 +599,7 @@ PYTHONPATH=src python src/evaluation/significance_45.py          # CIs + paired 
 
 # Open LLMs on the 45 alarms: the Qwen family
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:10px">
 
 <div>
 <div class="tbl-md">
@@ -653,7 +653,7 @@ PYTHONPATH=src python src/evaluation/significance_45.py          # CIs + paired 
 
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:14px">
 <div class="panel"><h4>What we log per run</h4><div class="body">Model config and prompt variant · per-alarm predictions and full probability distributions · weighted score and per-question breakdown · latency and device · calibration (ECE, Brier) · significance (bootstrap CIs, exact paired tests)</div></div>
 <div class="panel accent"><h4>Where it lives</h4><div class="body">Structured JSON per backend in <code>results/</code>; Markdown reports (<code>significance_45.md</code>, <code>qwen_report_45.md</code>, <code>team_council_45_vs_jev.md</code>); static dashboard at <code>results/dashboard/index.html</code>.</div></div>
 </div>
