@@ -16,7 +16,7 @@
   - Nitish Ramaraj (nr3061, GitHub: [@nitishramaraj](https://github.com/nitishramaraj)): Qwen/open-LLM backend, permutation debiasing, KV cache optimization, councils, cascades, statistical significance
   - Gultaj Seyid (gs3511, GitHub: [@flamehaven01](https://github.com/flamehaven01)): Plain ModernBERT baseline, classical baselines, jevos integration, unified decision_eval.py, MCP E2E tests
   - Amy Nyemah (ahn2126, GitHub: [@Ehnd89](https://github.com/Ehnd89)): Kev backend integration, Jev API client, Kev/Jev 45-alarm evaluation, selective automation analysis
-  - Bhuvi Ghosh (bpg2131, GitHub: [@bhuvighosh3](https://github.com/bhuvighosh3)): Watcher architecture, Laya training pipeline, Strands backend, 45-alarm benchmark design, evaluation framework, project lead
+  - Bhuvi Ghosh (bpg2131, GitHub: [@bhuvighosh3](https://github.com/bhuvighosh3)): Watcher architecture, Laya training pipeline, Strands backend, 45-alarm benchmark design, evaluation framework
 
 ### Contribution Statements
 
