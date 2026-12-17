@@ -118,6 +118,7 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 | `jevos` zero-shot | Open-source CPU decision model (OpenVINO int8) | 0.654 | 20/45 (44.4%) | $0 | ~21s CPU |
 | Rule baseline v1 (severity only) | Deterministic rules | 0.647 | 25/45 (55.6%) | $0 | <1ms |
 | Rule baseline v3 (full) | Deterministic rules | 0.631 | 33/45 (73.3%) | $0 | <1ms |
+| council: Qwen 0.5B + 3B + Reranker zero-shot | Post-hoc ensemble (avg probs) | 0.624 | 24/45 (53.3%) | $0 | sum of members |
 | `qwen` Qwen2.5-3B zero-shot | Off-the-shelf 3B, log-prob scoring | 0.599 | 25/45 (55.6%) | $0 | ~0.6s GPU |
 | `qwen` Qwen2.5-3B few-shot | Off-the-shelf 3B + examples | 0.591 | 22/45 (48.9%) | $0 | ~0.6s GPU |
 | `kev` zero-shot | Open 0.8B + rules | 0.583 | 17/45 (37.8%) | $0 API | 4.013s local |
@@ -128,12 +129,15 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 | `qwen` Qwen2.5-1.5B few-shot-only | Off-the-shelf 1.5B + examples only | 0.562 | 16/45 (35.6%) | $0 | ~0.3s GPU |
 | `kev` few-shot-only | Open 0.8B + examples | 0.544 | 12/45 (26.7%) | $0 API | 1.592s local |
 | `qwen` Qwen2.5-1.5B few-shot | Off-the-shelf 1.5B + examples | 0.531 | 22/45 (48.9%) | $0 | ~0.3s GPU |
+| `qwen-reranker` Qwen3-Reranker-0.6B contrastive | Cross-encoder, pointwise option scoring | 0.476 | 18/45 (40.0%) | $0 | ~2.6s MPS |
+| `nli` ModernBERT-large NLI zero-shot | Entailment scoring of each option | 0.469 | 18/45 (40.0%) | $0 | ~20s CPU |
+| `qwen` Qwen2.5-0.5B few-shot-only | Off-the-shelf 0.5B + examples only | 0.462 | 15/45 (33.3%) | $0 | ~1.1s MPS |
 | `qwen` Qwen2.5-1.5B contrastive | Off-the-shelf 1.5B + contrastive pairs | 0.441 | 19/45 (42.2%) | $0 | ~0.3s GPU |
 | `laya` | Fine-tuned 421M encoder | 0.421 | 15/45 (33.3%) | $0 | ~0.3s GPU |
 
 **Measurement method:** Single run per backend (deterministic or temperature=0). Latency is wall-clock per alarm averaged over 45 alarms. Warm-up: 1 alarm discarded before timing for GPU backends.
 
-**Headline result:** A post-hoc council of Strands + Jev achieves the highest overall score (0.794, 35/45 actions, p=0.001 vs best single backend) — adding Kev pushes action accuracy to 84.4% (38/45). Among single backends, structured zero-shot prompting with decision rules (Strands 2B, 0.720) outperforms fine-tuning on 30k synthetic examples (Laya 421M, 0.421) by 71% on real industrial alarms, while the hosted Jev API achieves 0.766 — all at sub-second latency and $0 per alarm for local backends, compared to $0.10–0.50 and 5–30 seconds for a full LLM Investigator.
+**Headline result:** A post-hoc council of Strands + Jev achieves the highest overall score (0.794, 35/45 actions; p=0.001 vs Strands few-shot, but its +0.028 over Jev, the best single backend, is not significant: p=0.16) — adding Kev pushes action accuracy to 84.4% (38/45). Among single backends, structured zero-shot prompting with decision rules (Strands 2B, 0.720) outperforms fine-tuning on 30k synthetic examples (Laya 421M, 0.421) by 71% on real industrial alarms, while the hosted Jev API achieves 0.766 — all at sub-second latency and $0 per alarm for local backends, compared to $0.10–0.50 and 5–30 seconds for a full LLM Investigator.
 
 ---
 
@@ -331,7 +335,7 @@ PYTHONPATH=src python src/evaluation/laya_eval.py --all       # Laya:    0.421, 
 - **Dashboard:** [`results/dashboard/index.html`](results/dashboard/index.html) — static interactive dashboard with leaderboard, training curves, system metrics, latency comparison, KV-cache benchmark, permutation debiasing, council ensembles, selective automation, and calibration charts. Open in any browser (no server needed).
 - **Platform:** File-based (no W&B/MLflow). Each eval script writes structured JSON to `results/`.
 - **Run tags:** Files are named by backend and variant (e.g., `strands_v2_results_45.json`, `jev_eval_results.json`, `classical_eval_logreg_45.json`). Runs are tagged as `baseline` (rule baselines), `optimized` (councils, typed decision models), or `failed` (Laya fine-tuning).
-- **Report:** [Interactive Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) — per-alarm action accuracy, head-to-head rankings, training curves, and deployment recommendations. Static Markdown reports in [`results/significance.md`](results/significance.md), [`results/qwen_report.md`](results/qwen_report.md), and [`results/team_council.md`](results/team_council.md).
+- **Report:** [Interactive Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) — per-alarm action accuracy, head-to-head rankings, training curves, and deployment recommendations. Static Markdown reports in [`results/significance.md`](results/significance.md), [`results/qwen_report.md`](results/qwen_report.md), and [`results/team_council.md`](results/team_council.md) (legacy 8 alarms), and [`results/significance_45.md`](results/significance_45.md), [`results/qwen_report_45.md`](results/qwen_report_45.md), [`results/team_council_45.md`](results/team_council_45.md) and [`results/team_council_45_vs_jev.md`](results/team_council_45_vs_jev.md) (45 alarms).
 
 ---
 
@@ -1028,9 +1032,11 @@ Post-hoc ensembles of saved per-question probability distributions (equal weight
 | Jev + BERT | 0.760 | 35/45 | +0.039 | 0.171 | 29/4/12 |
 | Strands + Jev + Qwen 3B | 0.718 | 31/45 | −0.003 | 0.922 | 19/9/17 |
 
-The best council (Strands + Jev, 0.794) significantly outperforms every single backend (p=0.001). Adding Kev as a third voter pushes action accuracy from 77.8% to 84.4% with minimal score loss. Adding Qwen or more than 3 backends dilutes the ensemble and hurts score. See [`results/team_council_45.json`](results/team_council_45.json) and [`results/team_council_45.md`](results/team_council_45.md).
+The best council (Strands + Jev, 0.794) significantly outperforms Strands (p=0.001). Against Jev, the best single backend, its gain is +0.028 (95% CI [−0.009, +0.067], exact sign-flip p=0.16), so it is not yet a significant improvement on 45 alarms ([`results/team_council_45_vs_jev.md`](results/team_council_45_vs_jev.md) repeats the pre-registered councils with Jev as the reference). Adding Kev as a third voter pushes action accuracy from 77.8% to 84.4% with minimal score loss. Adding Qwen or more than 3 backends dilutes the ensemble and hurts score. See [`results/team_council_45.json`](results/team_council_45.json) and [`results/team_council_45.md`](results/team_council_45.md).
 
-**Qwen cascade (1.5B→3B) on 45 alarms:** The cascade that scored 0.792 on 8 alarms drops to 0.580 on 45 alarms (best at τ=0.6, with all 45 alarms deferred to 3B). The 1.5B model's action confidence does not discriminate well on the harder rule-breaking alarms, so the deferral mechanism provides no benefit over running the 3B model directly.
+**Qwen cascade (1.5B→3B) on 45 alarms:** The cascade that scored 0.792 on 8 alarms drops to 0.580 on 45 alarms (best at τ=0.6, with all 45 alarms deferred to 3B). The 1.5B model's action confidence does not discriminate well on the harder rule-breaking alarms, so the deferral mechanism provides no benefit over running the 3B model directly. The exact 8-alarm headline configuration (few-shot, τ=0.6) scores 0.563 (23/45). Across all 12 cascades into 3B, the largest gain over 3B alone is +0.006, and with τ picked leave-one-alarm-out 8 of them fall below 3B alone. 3B's action confidence is anti-correlated with being right (AUROC 0.25), which is why confidence-based deferral fails.
+
+**Qwen family on 45 alarms:** The best Qwen setup is the 0.5B + 3B + Reranker council carried over from the 8 alarms (0.624, 24/45), +0.026 over 3B alone (p=0.10, not significant). Jev beats every Qwen configuration by 0.14–0.41, significant after Holm correction. Few-shot examples significantly hurt only 1.5B (−0.031, p<0.001). The 0.5B, Reranker and NLI runs were made on Apple MPS/CPU; a 1.5B re-run on MPS matched the L4 run on 266/270 decisions. Details: [`docs/qwen-watcher.md`](docs/qwen-watcher.md), [`results/significance_45.md`](results/significance_45.md), [`results/qwen_report_45.md`](results/qwen_report_45.md).
 
 ### Per-Backend Analysis (45 alarms)
 
@@ -1200,7 +1206,7 @@ for alarm_id, alarm in dataset["alarms"].items():
 - [x] Jev -- 45-alarm evaluation (0.766 zero-shot)
 - [x] Qwen -- log-prob scoring with permutation debiasing (0.5B/1.5B/3B on 45 alarms), cascade (1.5B→3B best 0.580 on 45 alarms), councils
 - [x] NLI -- ModernBERT-large zero-shot NLI baseline (0.442 on 8 alarms)
-- [x] Qwen3-Reranker -- cross-encoder scoring (0.638 on 8 alarms)
+- [x] Qwen3-Reranker -- cross-encoder scoring (0.638 on 8 alarms, 0.476 on 45)
 - [x] Cross-team council -- post-hoc ensemble of all backends (0.794 on 45 alarms: Strands + Jev, 35/45 actions, p=0.001)
 - [x] Statistical significance analysis -- bootstrap CIs, paired sign-flip tests
 - [x] Expand eval to 45 alarms with 4 categories of rule-breaking test cases (A: severity-action contradictions, B: ambiguous failure modes, C: non-obvious WO coverage, D: cross-equipment root cause linking)

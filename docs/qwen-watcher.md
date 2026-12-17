@@ -144,7 +144,79 @@ uv run pytest src/jev/tests/test_qwen_backend.py -v   # stub scorer, no model do
 
 ---
 
-## Results
+## Results on the 45-alarm test set
+
+The team expanded the benchmark from 8 to 45 test alarms, including rule-breaking categories A–D, with a separate 8-alarm few-shot pool so the few-shot examples are no longer the test answers (`src/couchdb/scenarios_data/shared/alert/split.json`). Every Qwen-family model and prompt variant was re-run on the 45 alarms (the 8-alarm calibration and no-debias ablations were not repeated), and every post-hoc analysis (councils, cascades, calibration, escalation gate, cross-team council, significance) was regenerated:
+
+- **On a GPU:** Qwen2.5-1.5B and 3B (NVIDIA L4, CUDA).
+- **On a 16 GB M4 Mac:** Qwen2.5-0.5B, Qwen3-Reranker-0.6B (MPS) and the ModernBERT NLI model (CPU). These runs used a memory watchdog and capped threads.
+
+The prompts, debiasing (4 cyclic permutations) and scoring are unchanged.
+
+**Cross-device check.** Qwen2.5-1.5B zero-shot was re-run on the Mac (MPS) and compared with the GPU run (`results/qwen_eval_results_45_mps_repro.json`). 266 of 270 decisions are identical (action 44/45, urgency 42/45, all other questions 45/45), the largest probability difference is 0.086, and the mean score is 0.555 vs 0.562. The GPU and Mac numbers can be mixed in the tables below.
+
+```bash
+python src/evaluation/qwen_eval.py --all --models Qwen/Qwen2.5-0.5B-Instruct --variants v2-zeroshot v2-fewshot v2-fewshot-only v2-contrastive
+python src/evaluation/qwen_eval.py --all --models Qwen/Qwen3-Reranker-0.6B --variants v2-zeroshot v2-fewshot v2-fewshot-only v2-contrastive
+python src/evaluation/qwen_eval.py --all --models MoritzLaurer/ModernBERT-large-zeroshot-v2.0 --device cpu --perms 1 --tag nli --variants v2-zeroshot
+python src/evaluation/qwen_analysis.py --all             # -> results/qwen_analysis_45.json, results/qwen_report_45.md
+PYTHONPATH=src python src/evaluation/team_council.py --all     # -> results/team_council_45_vs_jev.{json,md}
+PYTHONPATH=src python src/evaluation/significance_45.py        # -> results/significance_45.{json,md}
+```
+
+### Every single-model run
+
+| Model | Variant | Avg Score | Actions | ECE ↓ | Conf. AUROC | Device, latency/alarm |
+|---|---|---|---|---|---|---|
+| `Qwen2.5-3B-Instruct` | v2-zeroshot | **0.599** | 25/45 | 0.336 | 0.25 | cuda 0.59s |
+| `Qwen2.5-3B-Instruct` | v2-fewshot | 0.591 | 22/45 | 0.336 | 0.43 | cuda 0.60s |
+| `Qwen2.5-3B-Instruct` | v2-fewshot-only | 0.580 | 16/45 | 0.376 | 0.49 | cuda 0.45s |
+| `Qwen2.5-3B-Instruct` | v2-contrastive | 0.563 | 20/45 | 0.367 | 0.48 | cuda 0.80s |
+| `Qwen2.5-1.5B-Instruct` | v2-fewshot-only | 0.562 | 16/45 | 0.242 | 0.49 | cuda 0.27s |
+| `Qwen2.5-1.5B-Instruct` | v2-zeroshot | 0.562 | 25/45 | 0.214 | 0.58 | cuda 0.33s |
+| `Qwen2.5-1.5B-Instruct` | v2-fewshot | 0.531 | 22/45 | 0.238 | 0.65 | cuda 0.33s |
+| `Qwen2.5-1.5B-Instruct` | v2-contrastive | 0.441 | 19/45 | 0.324 | 0.65 | cuda 0.45s |
+| `Qwen3-Reranker-0.6B` | v2-contrastive | 0.476 | 18/45 | 0.307 | 0.69 | mps 2.62s |
+| `ModernBERT-large-zeroshot-v2.0` (NLI) | v2-zeroshot | 0.469 | 18/45 | 0.110 | 0.63 | cpu 20.49s |
+| `Qwen3-Reranker-0.6B` | v2-zeroshot | 0.437 | 17/45 | 0.325 | 0.62 | mps 1.67s |
+| `Qwen3-Reranker-0.6B` | v2-fewshot-only | 0.402 | 6/45 | 0.354 | 0.78 | mps 1.02s |
+| `Qwen3-Reranker-0.6B` | v2-fewshot | 0.399 | 11/45 | 0.346 | 0.46 | mps 1.69s |
+| `Qwen2.5-0.5B-Instruct` | v2-fewshot-only | 0.462 | 15/45 | 0.086 | 0.40 | mps 1.08s |
+| `Qwen2.5-0.5B-Instruct` | v2-fewshot | 0.379 | 6/45 | 0.157 | 0.66 | mps 1.36s |
+| `Qwen2.5-0.5B-Instruct` | v2-zeroshot | 0.374 | 6/45 | 0.148 | 0.54 | mps 1.37s |
+| `Qwen2.5-0.5B-Instruct` | v2-contrastive | 0.359 | 5/45 | 0.138 | 0.51 | mps 1.88s |
+
+For reference on the same 45 alarms: Jev zero-shot 0.766 (29/45), Strands zero-shot 0.720 (31/45), rule baseline v2 0.691 (33/45), plain ModernBERT 0.684 (31/45), logistic regression 0.670 (33/45). Full table with Brier and escalation columns: [`results/qwen_report_45.md`](../results/qwen_report_45.md).
+
+### Cascades and councils
+
+| Config | Score | Actions | Note |
+|---|---|---|---|
+| `council(0.5B+3B+Qwen3-Reranker)` zero-shot | **0.624** | 24/45 | Named in the 8-alarm results (0.727 there) and carried over unchanged. Best Qwen-family score on 45, but only +0.026 over 3B alone (CI [−0.003, +0.055], p = 0.10) |
+| `council(3B+Qwen3-Reranker)` few-shot | 0.623 | 22/45 | Selected in-sample |
+| `cascade(1.5B→3B, τ=0.6)` zero-shot | 0.597 | 26/45 | Defers 24/45 alarms; −0.002 vs 3B alone (p = 0.93) |
+| `cascade(1.5B→3B, τ=0.6)` few-shot | 0.563 | 23/45 | The 8-alarm headline (0.792 there); −0.028 vs 3B few-shot alone (p = 0.27) |
+
+- **The cascade no longer helps.** On the 8 alarms, 1.5B→3B at τ = 0.6 few-shot was the best Qwen configuration (0.792). On the 45 alarms the same cascade is 0.563. The best in-sample τ for 1.5B→3B zero-shot is 0.70, which defers all 45 alarms, so it is just 3B. Across all 12 cascades into 3B, no τ beats running 3B on every alarm by more than 0.006. With τ chosen leave-one-alarm-out, 8 of 12 fall below 3B alone, 3 tie and 1 gains +0.006. Under leave-one-alarm-out selection of τ the 1.5B→3B zero-shot cascade scores 0.566, below 3B alone (0.599).
+- **Small-model confidence does not separate right from wrong.** 3B zero-shot has a confidence AUROC of 0.25 on the action question: its confident answers are more often wrong than right. That is why a confidence-gated cascade or escalation gate cannot help much. Single Qwen models can auto-resolve at most 5 of 45 alarms at ≥ 75% accuracy (1.5B contrastive, τ = 0.7); 3B cannot auto-resolve any at that accuracy.
+- **Councils improve calibration more than accuracy.** Averaging models cuts ECE (3B zero-shot 0.336 → council with 0.5B and the reranker 0.108), but the score gain is not significant.
+
+### What changed from the 8 alarms
+
+- **Qwen is clearly behind the leaders now.** Jev beats every Qwen-family run, and the carried-over council and cascade, by 0.14–0.41 (all Holm-adjusted p < 0.01, [`results/significance_45.md`](../results/significance_45.md)). Qwen 3B zero-shot also loses to Strands zero-shot (−0.121), rule baseline v2 (−0.093), plain ModernBERT (−0.085) and logistic regression (−0.071), all significant after Holm correction. On 8 alarms none of these gaps were detectable.
+- **Size matters up to 1.5B, then flattens.** 1.5B beats 0.5B by +0.188 (p < 0.001). 3B beats 1.5B by only +0.037 (CI [−0.022, +0.099], p = 0.25).
+- **Few-shot is not uniformly worse.** Few-shot hurts 1.5B (−0.031, p < 0.001). It is neutral for 3B (−0.008, p = 0.45) and 0.5B. Few-shot-only (examples without decision rules) is the one prompt that clearly helps 0.5B (+0.088, p = 0.001). Contrastive pairs hurt 1.5B badly (−0.121, p < 0.001).
+- **Leakage explains the 8-alarm optimism.** On 8 alarms the few-shot examples were the test answers. 3B few-shot went from 0.752 there to 0.591 here.
+
+### Cross-team council on 45 alarms
+
+`src/evaluation/team_council.py --all` averages the saved probabilities of 11 team backends on the same 45 alarms. The councils were declared before scoring (rule in the script), and the full table is in [`results/team_council_45_vs_jev.md`](../results/team_council_45_vs_jev.md).
+
+- **Strands zero-shot + Jev is the best pre-registered council.** It scores 0.794 with **35/45 actions**, more correct actions than any single backend (rules and logistic regression get 33/45). The +0.028 over Jev alone is not significant (CI [−0.009, +0.067], p = 0.16).
+- **The leave-one-out selected council scores 0.784** (p = 0.54 vs Jev). The in-sample best is 0.801, so the selection optimism is about 0.017.
+- **Adding Qwen 3B lowers every pre-registered council it is added to.** For example, Jev + Qwen 3B scores 0.673 vs Jev's 0.766 (p = 0.006).
+
+## Results on the legacy 8 alarms
 
 Same 8 real triage alarms, ground truths, prompts and scoring weights as the Strands v2 / Kev evals (`results/strands_v2_results.json`, `results/kev_all_variants_results.json`). For reference: strands few-shot 0.858, strands zero-shot 0.766, kev few-shot-only 0.748, laya 0.505. Full auto-generated table with calibration and escalation-gate columns: [`results/qwen_report.md`](../results/qwen_report.md).
 
@@ -182,7 +254,7 @@ Latencies were measured on a 16 GB M-series Mac with ~19 GB of swap in use by ot
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.5)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 | `cascade(Qwen2.5-0.5B→Qwen2.5-1.5B,τ=0.6)|v2-fewshot-only|debias4` | 0.708 | 5/8 | 8/8 | 5.3s |
 
-The **1.5B→3B cascade at τ=0.6 scores 0.792**, the highest of the Qwen configurations here, and keeps that score under leave-one-out threshold selection (see *Statistical significance*). Pros: the 3B model runs only on uncertain alarms. Cons: deferred alarms pay for both models, and the gain over 3B alone (0.752) is within the noise at n = 8. It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right.
+The **1.5B→3B cascade at τ=0.6 scores 0.792**, the highest of the Qwen configurations here, and keeps that score under leave-one-out threshold selection (see *Statistical significance*). Pros: the 3B model runs only on uncertain alarms. Cons: deferred alarms pay for both models, and the gain over 3B alone (0.752) is within the noise at n = 8. It is better than either model alone: the 1.5B model resolves its confident alarms, and on the alarms it is unsure about, the 3B model is more often right. **This did not hold on the 45-alarm test set** (0.563, no better than 3B alone; see above).
 
 ### Ablations: permutation debiasing and contextual calibration
 
@@ -234,7 +306,7 @@ The **1.5B→3B cascade at τ=0.6 scores 0.792**, the highest of the Qwen config
 
 ## Limitations
 
-- **8 alarms only.** Every score, ECE and escalation figure comes from 8 alarms (48 decisions). A single alarm can move the average score by up to 0.125, and AUROC values such as 1.00 on zero-shot rest on one correct action.
-- **MPS latency.** All numbers were measured on a memory-constrained 16 GB Apple Silicon Mac (MPS), from about 1.3 s/alarm (0.5B) to 4 s (1.5B) and 8 s (3B zero-shot); the 3B few-shot runs were swap-bound. That is far from the ~100 ms Strands reports on GPU. CUDA numbers have not been measured yet.
+- **Sample size.** The legacy section rests on 8 alarms (48 decisions), where one alarm moves the mean by up to 0.125. The 45-alarm section (270 decisions) has mean-score CIs of about ±0.05 and supersedes it; treat the 8-alarm numbers as historical.
+- **Latency mixes hardware.** On the 45 alarms, 1.5B/3B ran on an NVIDIA L4 (0.3–0.8 s/alarm) and 0.5B, the reranker and NLI on a 16 GB M4 Mac (MPS ~1–2.6 s/alarm; NLI on CPU ~20+ s). The 8-alarm runs were all on a memory-constrained Mac. Compare latency within a device, not across.
 - **Yes/No threshold.** `covered_by_wo` and `same_root_cause` use a fixed P(yes) ≥ 0.5. The threshold has not been tuned per question or per model.
-- **Not yet measured or incomplete:** Qwen3-4B-Instruct-2507, Granite-4.0-micro and Phi-4-mini are wired up (`hf:<model-id>`) but did not finish under memory pressure before the deadline. The same goes for 3B few-shot-only, NLI few-shot and the 1.5B calibrated few-shot variants. Councils and cascades are post-hoc only. Rerun `qwen_eval.py` on a GPU box to fill these in.
+- **Not yet measured or incomplete:** Qwen3-4B-Instruct-2507, Granite-4.0-micro and Phi-4-mini are wired up (`hf:<model-id>`) but have not been run. On the 45 alarms, NLI was run zero-shot only, and contextual calibration / no-debias ablations were not repeated (they were 8-alarm ablations). Councils and cascades are post-hoc only.

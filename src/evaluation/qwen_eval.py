@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Evaluate open LLMs (Qwen family + others) as typed decision models.
 
-Uses the exact Strands v2 benchmark (same 8 alarms, ground truths, state
+Uses the exact Strands v2 benchmark (same alarms, ground truths, state
 engineering, question wording and scoring weights) so results are directly
-comparable with ``strands``, ``kev`` and ``laya`` in ``results/``.
+comparable with ``strands``, ``kev`` and ``laya`` in ``results/``.  By default
+it runs the legacy 8 alarms; ``--all`` runs the 45-alarm test set and writes
+``results/qwen_eval_results_45.json`` instead.
 
 Usage::
 
@@ -11,6 +13,7 @@ Usage::
     python src/evaluation/qwen_eval.py --models Qwen/Qwen2.5-0.5B-Instruct Qwen/Qwen2.5-3B-Instruct
     python src/evaluation/qwen_eval.py --perms 1 --tag nodebias          # ablation: no permutation debiasing
     python src/evaluation/qwen_eval.py --calibrate --tag calib           # contextual calibration
+    python src/evaluation/qwen_eval.py --all --models Qwen/Qwen2.5-0.5B-Instruct   # 45-alarm test set
 
 Writes ``results/qwen_eval_results.json`` (merged across runs, keyed by
 ``<model>|<variant>|<tag>``) including full per-question probabilities so
@@ -46,7 +49,9 @@ ALARMS = _DATASET["alarms"]
 GROUND_TRUTHS = _DATASET["ground_truths"]
 
 VARIANTS = ["v2-zeroshot", "v2-fewshot", "v2-contrastive"]
+ALL_VARIANTS = VARIANTS + ["v2-fewshot-only"]
 OUT_PATH = ROOT / "results/qwen_eval_results.json"
+OUT_PATH_45 = ROOT / "results/qwen_eval_results_45.json"
 
 
 def make_requests(alarm_id: str, alarm: dict, variant: str) -> list[DecisionRequest]:
@@ -135,19 +140,24 @@ async def evaluate(backend: QwenDecisionBackend, variant: str, key: str, meta: d
 async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["Qwen/Qwen2.5-1.5B-Instruct"])
-    ap.add_argument("--variants", nargs="+", default=VARIANTS, choices=VARIANTS)
+    ap.add_argument("--variants", nargs="+", default=VARIANTS, choices=ALL_VARIANTS)
     ap.add_argument("--perms", type=int, default=4, help="cyclic option permutations (1 = off)")
     ap.add_argument("--calibrate", action="store_true", help="contextual calibration")
     ap.add_argument("--tag", default="debias4")
     ap.add_argument("--device", default=None)
     ap.add_argument("--all", action="store_true", help="Use full 45-alarm set instead of legacy 8")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="results file (default: qwen_eval_results.json, or qwen_eval_results_45.json with --all)")
     args = ap.parse_args()
 
+    global _DATASET, ALARMS, GROUND_TRUTHS, OUT_PATH
     if args.all:
-        global _DATASET, ALARMS, GROUND_TRUTHS
         _DATASET = load_triage_dataset(legacy_only=False)
         ALARMS = _DATASET["alarms"]
         GROUND_TRUTHS = _DATASET["ground_truths"]
+        OUT_PATH = OUT_PATH_45
+    if args.out is not None:
+        OUT_PATH = args.out
 
     OUT_PATH.parent.mkdir(exist_ok=True)
     output = json.loads(OUT_PATH.read_text()) if OUT_PATH.exists() else {}
