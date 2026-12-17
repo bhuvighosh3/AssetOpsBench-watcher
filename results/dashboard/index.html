@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Watcher — Experiment Tracking Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root { --navy: #0f2b46; --accent: #006EB8; --light: #dceef9; --bg: #f8fafc; --card: #fff; --muted: #64748b; --green: #16a34a; --red: #dc2626; --purple: #7c3aed; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: #1e293b; line-height: 1.5; }
+  .header { background: linear-gradient(135deg, var(--navy), var(--accent)); color: white; padding: 2rem 2rem 1.5rem; }
+  .header h1 { font-size: 1.8rem; font-weight: 700; }
+  .header p { opacity: 0.85; margin-top: 0.3rem; font-size: 0.95rem; }
+  .tags { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+  .tag { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; }
+  .tag.baseline { background: rgba(255,200,0,0.3); }
+  .tag.optimized { background: rgba(0,255,150,0.25); }
+  .container { max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  @media (max-width: 900px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .card h2 { font-size: 1.1rem; color: var(--navy); margin-bottom: 0.8rem; border-bottom: 2px solid var(--light); padding-bottom: 0.5rem; }
+  .card h3 { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .stat-card { text-align: center; padding: 1.2rem; }
+  .stat-card .value { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .stat-card .label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  .stat-card .detail { font-size: 0.7rem; color: var(--muted); margin-top: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th { background: var(--navy); color: white; padding: 8px 10px; text-align: left; font-weight: 600; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
+  tr:hover td { background: #f1f5f9; }
+  tr.highlight td { background: #dbeafe; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; }
+  .badge-baseline { background: #fef3c7; color: #92400e; }
+  .badge-optimized { background: #d1fae5; color: #065f46; }
+  .badge-failed { background: #fee2e2; color: #991b1b; }
+  .badge-api { background: #e0e7ff; color: #3730a3; }
+  .badge-local { background: #f0fdf4; color: #166534; }
+  .section-title { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin: 2rem 0 1rem; padding-left: 12px; border-left: 4px solid var(--accent); }
+  .chart-container { position: relative; height: 350px; }
+  .chart-container-sm { position: relative; height: 280px; }
+  .config-table td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; width: 180px; }
+  .note { background: #fffbeb; border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.82rem; margin-top: 1rem; }
+  .explainer { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 14px 18px; font-size: 0.85rem; line-height: 1.65; color: #334155; margin-bottom: 1rem; }
+  .explainer b { color: var(--navy); }
+  .explainer code { background: #e0ecf5; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
+  .term { display: inline-block; background: var(--light); padding: 2px 8px; border-radius: 4px; font-weight: 600; color: var(--navy); font-size: 0.8rem; margin-right: 4px; }
+  .glossary { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 0.84rem; line-height: 1.5; margin-top: 0.8rem; }
+  .glossary dt { font-weight: 600; color: var(--navy); }
+  .glossary dd { color: #475569; margin: 0; }
+  .footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .filter-btn { padding: 5px 14px; border: 1px solid #cbd5e1; border-radius: 20px; background: white; cursor: pointer; font-size: 0.78rem; transition: all 0.2s; }
+  .filter-btn:hover, .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>The Watcher — Experiment Tracking Dashboard</h1>
+  <p>Fast Alarm Triage with Typed Decision Models | HPML Fall 2026 | Team 4</p>
+  <div class="tags">
+    <span class="tag">45 alarms</span>
+    <span class="tag">270 questions</span>
+    <span class="tag">25 backends</span>
+    <span class="tag">6 equipment types</span>
+    <span class="tag baseline">Baseline: Rule v2 (0.691)</span>
+    <span class="tag optimized">Best: Council Strands+Jev (0.794)</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- Project Overview -->
+<div class="card" style="margin-top:1.5rem">
+  <h2>What is this dashboard?</h2>
+  <div class="explainer">
+    <b>The Watcher</b> is a fast alarm triage system for industrial plants. Instead of routing every alarm to an expensive LLM agent (the "Investigator," costing $0.10–$0.50 per alarm and taking 5–30 seconds), the Watcher uses <b>typed decision models</b> — lightweight models that answer structured questions without generating text — to triage alarms in under 1 second at near-zero cost. It only escalates to the full LLM when it is uncertain.
+  </div>
+  <div class="explainer">
+    This dashboard tracks all experiment runs across <b>25 different backends</b> evaluated on the same <b>45-alarm benchmark</b>. Each alarm is scored on 6 structured questions (action, failure mode, failure code, urgency, work order coverage, root cause) with weighted scoring. The <b>baseline</b> is a deterministic rule-based system (Rule v2, score 0.691); the <b>optimized</b> result is a post-hoc council ensemble (Strands+Jev, score 0.794). All results are reproducible from the scripts in this repository.
+  </div>
+  <div class="glossary">
+    <dt>Weighted Score</dt><dd>Composite metric (0–1) across all 6 triage questions, weighted by importance: action 25%, failure mode 20%, failure code 15%, urgency 15%, WO 15%, root cause 10%.</dd>
+    <dt>Action Accuracy</dt><dd>How many of the 45 alarms got the correct triage action (ignore / keep_watching / wake_investigator / alert_human). This is the most intuitive metric.</dd>
+    <dt>Council</dt><dd>Post-hoc ensemble that averages saved probability distributions from multiple backends. Zero extra inference cost — just math on saved outputs.</dd>
+    <dt>Typed Decision</dt><dd>Models that use a pointer-head (pick from options) rather than generating text. Much faster and cheaper than text-generating LLMs.</dd>
+    <dt>Confidence Margin</dt><dd>P(top choice) − P(second choice). High margin = the model is confident. Low margin = uncertain, should escalate to the Investigator.</dd>
+    <dt>ECE</dt><dd>Expected Calibration Error — measures whether a model's confidence matches its actual accuracy. 0 = perfectly calibrated.</dd>
+  </div>
+</div>
+
+<!-- KPI Stats -->
+<div class="grid-4" style="margin-top:1.5rem">
+  <div class="card stat-card">
+    <div class="value">0.794</div>
+    <div class="label">Best Weighted Score</div>
+    <div class="detail">Council: Strands + Jev</div>
+  </div>
+  <div class="card stat-card">
+    <div class="value">84.4%</div>
+    <div class="label">Best Action Accuracy</div>
+    <div class="detail">38/45 — Council: S+J+K</div>
+  </div>
+  <div class="card stat-card">
+    <div class="value">6.3x</div>
+    <div class="label">KV-Cache Speedup</div>
+    <div class="detail">11.5s → 1.8s (Qwen 0.5B)</div>
+  </div>
+  <div class="card stat-card">
+    <div class="value" style="color:var(--green)">p=0.001</div>
+    <div class="label">Statistical Significance</div>
+    <div class="detail">Council vs best single backend</div>
+  </div>
+</div>
+
+<!-- Section 1: Run Configuration -->
+<div class="section-title">1. Model & Run Configuration</div>
+<div class="explainer">
+  Every run uses the same evaluation protocol: each backend receives identical alarm data, answers the same 6 structured questions per alarm, and is scored against the same hand-labeled ground truths. Temperature is set to 0 (deterministic) so results are reproducible. The hardware varies by backend — some run on GPU, some on CPU, some via API — which is why latency comparisons should be interpreted with that context.
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Hardware & Environment</h2>
+    <table class="config-table">
+      <tr><td>Primary GPU</td><td>NVIDIA L4 22GB (GCE asia-northeast3)</td></tr>
+      <tr><td>Secondary</td><td>Apple M-series (Kev via MLX), Colab T4/CPU</td></tr>
+      <tr><td>CUDA</td><td>12.x</td></tr>
+      <tr><td>Framework</td><td>PyTorch 2.x, HuggingFace Transformers</td></tr>
+      <tr><td>Also used</td><td>OpenVINO (jevos), scikit-learn (classical)</td></tr>
+      <tr><td>Python</td><td>3.12+</td></tr>
+      <tr><td>Package manager</td><td>uv (lockfile: uv.lock)</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Evaluation Configuration</h2>
+    <table class="config-table">
+      <tr><td>Dataset</td><td>45 alarms, 6 equipment types, 270 questions</td></tr>
+      <tr><td>Test categories</td><td>A: severity-action, B: ambiguous, C: WO, D: cross-equip</td></tr>
+      <tr><td>Scoring weights</td><td>action 25%, failure_mode 20%, failure_code 15%, urgency 15%, WO 15%, root_cause 10%</td></tr>
+      <tr><td>Temperature</td><td>0 (deterministic) for all backends</td></tr>
+      <tr><td>Significance</td><td>Bootstrap CIs (10k), Monte Carlo sign-flip (100k)</td></tr>
+      <tr><td>Few-shot pool</td><td>8 dedicated examples (never scored)</td></tr>
+      <tr><td>Warm-up</td><td>1 alarm discarded before timing (GPU)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Section 2: Full Leaderboard -->
+<div class="section-title">2. Full Leaderboard — All 25 Backends (45 Alarms)</div>
+<div class="explainer">
+  The leaderboard ranks every backend by <b>weighted score</b> — a composite of all 6 question types. Note that <b>action accuracy and weighted score don't always agree</b>: Rule v2 gets more actions right (33/45) than Jev (29/45), but Jev scores higher overall (0.766 vs 0.691) because it also answers the 5 diagnostic questions (failure mode, failure code, urgency, WO coverage, root cause) that rules score near-zero on. Use the filter buttons to compare backend categories. <span class="term">optimized</span> = intentional improvement over baseline. <span class="term">baseline</span> = deterministic anchor. <span class="term">failed</span> = optimization that did not work. <span class="term">degraded</span> = few-shot hurt performance.
+</div>
+<div class="card">
+  <h2>Weighted Score &amp; Action Accuracy</h2>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterTable('all')">All</button>
+    <button class="filter-btn" onclick="filterTable('council')">Councils</button>
+    <button class="filter-btn" onclick="filterTable('typed')">Typed Decision</button>
+    <button class="filter-btn" onclick="filterTable('classical')">Classical/Rules</button>
+    <button class="filter-btn" onclick="filterTable('llm')">Off-the-shelf LLM</button>
+    <button class="filter-btn" onclick="filterTable('finetuned')">Fine-tuned</button>
+  </div>
+  <table id="leaderboard">
+    <thead>
+      <tr><th>#</th><th>Backend</th><th>Type</th><th>Score</th><th>Actions</th><th>Action %</th><th>Latency</th><th>Cost</th><th>Tag</th></tr>
+    </thead>
+    <tbody>
+      <tr class="highlight" data-cat="council"><td>1</td><td>Council: Strands+Jev</td><td>Post-hoc ensemble</td><td><b>0.794</b></td><td>35/45</td><td>77.8%</td><td>~0.2s</td><td>API</td><td><span class="badge badge-optimized">optimized</span></td></tr>
+      <tr class="highlight" data-cat="council"><td>2</td><td>Council: Strands+Jev+Kev</td><td>Post-hoc ensemble</td><td>0.792</td><td><b>38/45</b></td><td><b>84.4%</b></td><td>~4s</td><td>API</td><td><span class="badge badge-optimized">optimized</span></td></tr>
+      <tr data-cat="typed"><td>3</td><td>Jev zero-shot</td><td>Hosted typed API</td><td>0.766</td><td>29/45</td><td>64.4%</td><td>0.098s</td><td><span class="badge badge-api">API</span></td><td><span class="badge badge-optimized">optimized</span></td></tr>
+      <tr data-cat="typed"><td>4</td><td>Strands zero-shot</td><td>2B pointer-head</td><td>0.720</td><td>31/45</td><td>68.9%</td><td>~100ms</td><td><span class="badge badge-local">$0</span></td><td><span class="badge badge-optimized">optimized</span></td></tr>
+      <tr data-cat="typed"><td>5</td><td>Strands few-shot</td><td>2B + examples</td><td>0.720</td><td>31/45</td><td>68.9%</td><td>~100ms</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="classical"><td>6</td><td>Rule baseline v2</td><td>Deterministic rules</td><td>0.691</td><td>33/45</td><td>73.3%</td><td>&lt;1ms</td><td><span class="badge badge-local">$0</span></td><td><span class="badge badge-baseline">baseline</span></td></tr>
+      <tr data-cat="finetuned"><td>7</td><td>BERT (plain ModernBERT)</td><td>395M, 6 fixed heads</td><td>0.684</td><td>31/45</td><td>68.9%</td><td>~90ms</td><td><span class="badge badge-local">$0</span></td><td><span class="badge badge-optimized">optimized</span></td></tr>
+      <tr data-cat="classical"><td>8</td><td>Logistic regression</td><td>Hand-built features</td><td>0.670</td><td>33/45</td><td>73.3%</td><td>~2ms</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="typed"><td>9</td><td>Strands contrastive</td><td>2B + contrastive pairs</td><td>0.665</td><td>33/45</td><td>73.3%</td><td>~100ms</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="classical"><td>10</td><td>Gradient boosting</td><td>Hand-built features</td><td>0.660</td><td>33/45</td><td>73.3%</td><td>~130ms</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="typed"><td>11</td><td>jevos zero-shot</td><td>OpenVINO int8 CPU</td><td>0.654</td><td>20/45</td><td>44.4%</td><td>~21s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="classical"><td>12</td><td>Rule baseline v1</td><td>Severity only</td><td>0.647</td><td>25/45</td><td>55.6%</td><td>&lt;1ms</td><td><span class="badge badge-local">$0</span></td><td><span class="badge badge-baseline">baseline</span></td></tr>
+      <tr data-cat="classical"><td>13</td><td>Rule baseline v3</td><td>Full heuristics</td><td>0.631</td><td>33/45</td><td>73.3%</td><td>&lt;1ms</td><td><span class="badge badge-local">$0</span></td><td><span class="badge badge-baseline">baseline</span></td></tr>
+      <tr data-cat="llm"><td>14</td><td>Qwen 3B zero-shot</td><td>Log-prob scoring</td><td>0.599</td><td>25/45</td><td>55.6%</td><td>~0.6s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="llm"><td>15</td><td>Qwen 3B few-shot</td><td>Log-prob + examples</td><td>0.591</td><td>22/45</td><td>48.9%</td><td>~0.6s</td><td><span class="badge badge-local">$0</span></td><td><span class="badge badge-failed">degraded</span></td></tr>
+      <tr data-cat="typed"><td>16</td><td>Kev zero-shot</td><td>0.8B decision model</td><td>0.583</td><td>17/45</td><td>37.8%</td><td>~4s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="llm"><td>17</td><td>Qwen 3B few-shot-only</td><td>Log-prob + examples only</td><td>0.580</td><td>16/45</td><td>35.6%</td><td>~0.6s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="typed"><td>18</td><td>Kev few-shot</td><td>0.8B + examples</td><td>0.573</td><td>16/45</td><td>35.6%</td><td>~3.4s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="llm"><td>19</td><td>Qwen 3B contrastive</td><td>Log-prob + contrastive</td><td>0.563</td><td>20/45</td><td>44.4%</td><td>~0.6s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="llm"><td>20</td><td>Qwen 1.5B zero-shot</td><td>Log-prob scoring</td><td>0.562</td><td>25/45</td><td>55.6%</td><td>~0.3s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="llm"><td>21</td><td>Qwen 1.5B few-shot-only</td><td>Log-prob + examples only</td><td>0.562</td><td>16/45</td><td>35.6%</td><td>~0.3s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="typed"><td>22</td><td>Kev few-shot-only</td><td>0.8B + examples only</td><td>0.544</td><td>12/45</td><td>26.7%</td><td>~1.6s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="llm"><td>23</td><td>Qwen 1.5B few-shot</td><td>Log-prob + examples</td><td>0.531</td><td>22/45</td><td>48.9%</td><td>~0.3s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="llm"><td>24</td><td>Qwen 1.5B contrastive</td><td>Log-prob + contrastive</td><td>0.441</td><td>19/45</td><td>42.2%</td><td>~0.3s</td><td><span class="badge badge-local">$0</span></td><td></td></tr>
+      <tr data-cat="finetuned"><td>25</td><td>Laya (fine-tuned 421M)</td><td>ModernBERT, 3 heads</td><td>0.421</td><td>15/45</td><td>33.3%</td><td>~0.3s</td><td><span class="badge badge-local">$0</span></td><td><span class="badge badge-failed">failed</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Section 3: Score Comparison Chart -->
+<div class="section-title">3. Baseline vs Optimized — Score Comparison</div>
+<div class="explainer">
+  These charts show the top 12 backends side by side. <b style="color:#16a34a">Green bars</b> = council ensembles (our best results). <b style="color:#006EB8">Blue bars</b> = typed decision models (the core Watcher backends). <b style="color:#f59e0b">Yellow bars</b> = rule baselines (deterministic anchors — no model involved). <b style="color:#64748b">Gray bars</b> = classical ML or other approaches. The dashed yellow line on the score chart marks the Rule v2 baseline (0.691) — everything above it represents genuine improvement from our optimizations.
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Weighted Score by Backend (Top 12)</h2>
+    <div class="chart-container"><canvas id="scoreChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Action Accuracy by Backend (Top 12)</h2>
+    <div class="chart-container"><canvas id="actionChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Section 4: Training Curves -->
+<div class="section-title">4. Training & Validation Curves — Laya (ModernBERT 421M)</div>
+<div class="explainer">
+  <b>Laya</b> is our fine-tuned ModernBERT-large encoder (421M parameters) with 3 classification heads: <b>MC</b> (multiple-choice — handles action, failure mode, and failure code), <b>Rating</b> (ordinal urgency 1–5), and <b>Yes/No</b> (work order coverage, same root cause). Training uses a <b>freeze-then-unfreeze</b> strategy: the encoder is frozen for 2 epochs (only heads train), then unfrozen at 1/10th learning rate for the remaining 8 epochs. The <b>validation loss</b> chart shows the sharp drop at epoch 3 when the encoder starts learning. The <b>per-head accuracy</b> chart shows how each head improves — MC (blue) reaches 88.7%, while Rating (orange) is hardest at 59.6%. Despite strong synthetic metrics, Laya failed on real alarms due to synthetic-to-real domain gap.
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Validation Loss by Epoch</h2>
+    <div class="chart-container"><canvas id="lossChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Per-Head Accuracy by Epoch</h2>
+    <div class="chart-container"><canvas id="accChart"></canvas></div>
+  </div>
+</div>
+<div class="card" style="margin-top:1rem">
+  <h2>Laya Training Configuration</h2>
+  <div class="grid-3">
+    <div>
+      <h3>Model</h3>
+      <table class="config-table">
+        <tr><td>Encoder</td><td>ModernBERT-large (1024-dim)</td></tr>
+        <tr><td>Params</td><td>421M</td></tr>
+        <tr><td>Heads</td><td>MC (16 classes), Rating (5), YN (2)</td></tr>
+        <tr><td>Precision</td><td>FP32</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Training</h3>
+      <table class="config-table">
+        <tr><td>Epochs</td><td>10 (freeze 2, unfreeze 8)</td></tr>
+        <tr><td>Batch size</td><td>8</td></tr>
+        <tr><td>LR</td><td>5e-6 (1/10th for encoder)</td></tr>
+        <tr><td>Scheduler</td><td>Cosine annealing + warmup</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Data</h3>
+      <table class="config-table">
+        <tr><td>Training</td><td>24,000 synthetic examples</td></tr>
+        <tr><td>Validation</td><td>3,000 synthetic</td></tr>
+        <tr><td>Test</td><td>3,000 synthetic + 45 real</td></tr>
+        <tr><td>Source</td><td>8 real alarms → parametric gen</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">
+    <b>Key finding:</b> Despite reaching 83.2% weighted accuracy on synthetic validation, Laya scores only 33.3% action accuracy on the 45 real alarms — a classic synthetic-to-real domain gap. Strands zero-shot (0.720) outperforms without any training data.
+  </div>
+</div>
+
+<!-- Section 5: System Metrics -->
+<div class="section-title">5. System Metrics — GPU Memory, Latency, Throughput</div>
+<div class="explainer">
+  <b>Latency</b> is wall-clock time per alarm averaged over 45 alarms (1 warm-up alarm discarded for GPU backends). <b>Peak GPU memory</b> is the maximum VRAM allocated during inference. <b>Throughput</b> is estimated alarms per second for sequential processing. Note that hardware differs across backends — Strands and Laya run on an L4 GPU, Kev on Apple Silicon via MLX, jevos on CPU via OpenVINO, and Jev is a hosted API — so latency comparisons reflect end-to-end deployment cost, not raw model efficiency. The chart uses a <b>log scale</b> because latencies span 4 orders of magnitude (1ms to 21s).
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Latency per Alarm (log scale)</h2>
+    <div class="chart-container"><canvas id="latencyChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>GPU Memory &amp; Compute Profile</h2>
+    <table>
+      <thead><tr><th>Backend</th><th>Peak GPU Mem</th><th>Latency/alarm</th><th>Throughput</th><th>Hardware</th></tr></thead>
+      <tbody>
+        <tr><td>Rule baselines</td><td>0 (CPU)</td><td>&lt;1 ms</td><td>>1000 alarms/s</td><td>Any CPU</td></tr>
+        <tr><td>Logistic regression</td><td>0 (CPU)</td><td>~2 ms</td><td>~500 alarms/s</td><td>Any CPU</td></tr>
+        <tr><td>Gradient boosting</td><td>0 (CPU)</td><td>~130 ms</td><td>~8 alarms/s</td><td>CPU</td></tr>
+        <tr><td>BERT (ModernBERT)</td><td>~2 GB</td><td>~90 ms</td><td>~11 alarms/s</td><td>Colab T4</td></tr>
+        <tr><td>Strands 2B</td><td>~4 GB</td><td>~100 ms</td><td>~10 alarms/s</td><td>L4 24GB</td></tr>
+        <tr><td>Laya 421M</td><td>~2 GB</td><td>~300 ms</td><td>~3 alarms/s</td><td>L4 24GB</td></tr>
+        <tr><td>Jev (API)</td><td>N/A</td><td>98 ms</td><td>~10 alarms/s</td><td>Hosted API</td></tr>
+        <tr><td>Qwen 0.5B</td><td>~2 GB</td><td>1.8s (cached)</td><td>~0.6 alarms/s</td><td>Apple MPS</td></tr>
+        <tr><td>Qwen 3B</td><td>~8 GB</td><td>~600 ms</td><td>~1.7 alarms/s</td><td>L4 24GB</td></tr>
+        <tr><td>Kev 0.8B</td><td>~2 GB</td><td>~4s</td><td>~0.25 alarms/s</td><td>Apple MLX</td></tr>
+        <tr><td>jevos (OpenVINO)</td><td>0 (CPU)</td><td>~21s</td><td>~0.05 alarms/s</td><td>CPU (2 threads)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Section 6: KV-Cache Optimization -->
+<div class="section-title">6. Optimization: Shared-Prefix KV Cache (Qwen)</div>
+<div class="explainer">
+  <b>The problem:</b> For each alarm, the Qwen backend must score 6 questions × 4 permutation orders = 24 forward passes. The alarm context (~1,700 tokens) is identical across all 24 — only the question suffix (~87 tokens) changes. <b>Naive approach:</b> re-encode the full prompt 24 times. <b>Optimized approach:</b> encode the alarm context once into the KV cache, then run all 24 suffixes as a single batch over the cached prefix. This is a standard <b>shared-prefix batching</b> optimization. The result is <b>6.3x faster</b> with <b>numerically identical</b> outputs (argmax agreement = 100%, max logprob diff = 0.0). This is a pure inference optimization — no model changes, no accuracy trade-off.
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Before vs After KV-Cache Batching</h2>
+    <div class="chart-container-sm"><canvas id="kvChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>KV-Cache Benchmark Details</h2>
+    <table class="config-table">
+      <tr><td>Model</td><td>Qwen2.5-0.5B-Instruct</td></tr>
+      <tr><td>Device</td><td>Apple MPS (M-series)</td></tr>
+      <tr><td>Variants/alarm</td><td>17 (6 questions × 4 permutations, deduped)</td></tr>
+      <tr><td>Prefix tokens</td><td>1,669</td></tr>
+      <tr><td>Mean suffix tokens</td><td>87</td></tr>
+      <tr><td>Naive latency</td><td>11.516 s/alarm</td></tr>
+      <tr><td>Cached latency</td><td>1.818 s/alarm</td></tr>
+      <tr><td><b>Speedup</b></td><td><b>6.33x</b></td></tr>
+      <tr><td>Argmax agreement</td><td>100% (identical decisions)</td></tr>
+      <tr><td>Max logprob diff</td><td>0.0 (numerically exact)</td></tr>
+    </table>
+    <div class="note">
+      The alarm context (~1.7k tokens) is encoded once into the KV cache. All 6 questions × 4 permutation orders reuse the cached prefix, with batch size adapting to the KV-memory budget.
+    </div>
+  </div>
+</div>
+
+<!-- Section 7: Permutation Debiasing -->
+<div class="section-title">7. Optimization: Permutation Debiasing</div>
+<div class="explainer">
+  <b>Position bias</b> is a well-known problem in LLMs: when given a multiple-choice question, smaller models disproportionately pick the first option (often "A") regardless of content. For triage, this means the model might always pick "ignore" just because it appears first. <b>Permutation debiasing</b> fixes this by presenting the same options in 4 cyclic orders (ABCD, BCDA, CDAB, DABC), collecting the probability distribution for each order, then averaging them back in <b>label space</b> (not position space). This cancels out position bias while preserving genuine option preferences. The improvement is dramatic on smaller models — Qwen 0.5B gains +0.150 in weighted score, and its calibration error (ECE) drops from 0.29 to 0.18.
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Effect on Qwen Scores (45 alarms)</h2>
+    <div class="chart-container-sm"><canvas id="debiasChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>How It Works</h2>
+    <p style="font-size:0.88rem;line-height:1.6;margin-bottom:1rem">Small LLMs exhibit strong position bias — the first option is chosen disproportionately. We show each question's options in <b>4 cyclic orders</b> and average the resulting probability distributions back in <b>label space</b>.</p>
+    <table>
+      <thead><tr><th>Model</th><th>Variant</th><th>Before</th><th>After</th><th>Gain</th></tr></thead>
+      <tbody>
+        <tr><td>Qwen 1.5B</td><td>zero-shot</td><td>0.584</td><td>0.653</td><td>+0.069</td></tr>
+        <tr><td>Qwen 1.5B</td><td>few-shot-only</td><td>0.652</td><td>0.708</td><td>+0.056</td></tr>
+        <tr><td>Qwen 0.5B</td><td>few-shot-only</td><td>0.497</td><td>0.647</td><td>+0.150</td></tr>
+      </tbody>
+    </table>
+    <div class="note">ECE (calibration error) drops from 0.29 to 0.18 on Qwen 0.5B — the model is not only more accurate but better calibrated.</div>
+  </div>
+</div>
+
+<!-- Section 8: Council Ensembles -->
+<div class="section-title">8. Post-Hoc Council Ensembles</div>
+<div class="explainer">
+  A <b>council</b> is a post-hoc ensemble: each backend saves its per-question probability distributions during evaluation. To form a council, we simply average these saved distributions (equal weights) and pick the highest-probability option. This requires <b>zero extra inference</b> — just arithmetic on saved JSON files. The <b>W/T/L</b> column shows how many of the 45 alarms the council won, tied, or lost versus the reference (Strands few-shot). The <b>p-value</b> comes from a Monte Carlo sign-flip test (100k samples) — values below 0.05 mean the improvement is statistically significant. Adding more backends doesn't always help: Qwen 3B hurts the council because its errors are correlated with Strands' errors rather than being complementary.
+</div>
+<div class="card">
+  <h2>Council Results — Zero Extra Inference Cost</h2>
+  <table>
+    <thead><tr><th>Council</th><th>Score</th><th>Actions</th><th>Δ vs Strands</th><th>p-value</th><th>W/T/L</th></tr></thead>
+    <tbody>
+      <tr class="highlight"><td><b>Strands + Jev</b></td><td><b>0.794</b></td><td>35/45 (77.8%)</td><td>+0.073</td><td><b>0.001</b></td><td>20/20/5</td></tr>
+      <tr class="highlight"><td><b>Strands + Jev + Kev</b></td><td>0.792</td><td><b>38/45 (84.4%)</b></td><td>+0.071</td><td>0.002</td><td>22/17/6</td></tr>
+      <tr><td>Strands + Jev + BERT</td><td>0.771</td><td>34/45 (75.6%)</td><td>+0.050</td><td>0.037</td><td>30/5/10</td></tr>
+      <tr><td>Jev + BERT</td><td>0.760</td><td>35/45 (77.8%)</td><td>+0.039</td><td>0.171</td><td>29/4/12</td></tr>
+      <tr><td>Strands + Jev + Qwen 3B</td><td>0.718</td><td>31/45 (68.9%)</td><td>-0.003</td><td>0.922</td><td>19/9/17</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Councils average saved per-question probability distributions (equal weights, P(yes) ≥ 0.5). No extra inference required — all probabilities are saved during individual backend runs.</div>
+</div>
+
+<!-- Section 9: Selective Automation -->
+<div class="section-title">9. Selective Automation — Confidence Gating</div>
+<div class="explainer">
+  <b>Selective automation</b> is the core business case for the Watcher: instead of sending every alarm to the expensive LLM Investigator, only send the ones the Watcher is uncertain about. The <b>confidence margin</b> is the gap between the top two probabilities — a large gap means the model is sure, a small gap means it's guessing. By setting a <b>margin threshold</b>, we control the trade-off: a high threshold means the Watcher only resolves "easy" alarms (low error rate but low coverage), while a low threshold resolves more alarms but with more errors. <b>Coverage</b> = percentage of alarms resolved by the Watcher without escalation. <b>Error rate</b> = percentage of those resolved alarms where the Watcher got the wrong action.
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Jev Selective Analysis</h2>
+    <div class="chart-container-sm"><canvas id="selectiveChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Coverage vs Error Rate</h2>
+    <table>
+      <thead><tr><th>Margin ≥</th><th>Coverage</th><th>Accepted</th><th>Deferred</th><th>Errors</th><th>Error Rate</th></tr></thead>
+      <tbody>
+        <tr><td>0.00 (all)</td><td>100.0%</td><td>45</td><td>0</td><td>16</td><td>35.6%</td></tr>
+        <tr><td>0.10</td><td>86.7%</td><td>39</td><td>6</td><td>12</td><td>30.8%</td></tr>
+        <tr><td>0.20</td><td>75.6%</td><td>34</td><td>11</td><td>8</td><td>23.5%</td></tr>
+        <tr class="highlight"><td><b>0.50</b></td><td><b>51.1%</b></td><td>23</td><td>22</td><td>4</td><td><b>17.4%</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note">At margin ≥ 0.50, the Watcher resolves 51% of alarms with 17.4% error (down from 35.6%). Not yet validated for production — these are exploratory results on Jev's probability distributions.</div>
+  </div>
+</div>
+
+<!-- Section 10: Calibration -->
+<div class="section-title">10. Calibration — ECE &amp; Confidence Quality</div>
+<div class="explainer">
+  <b>Calibration</b> measures whether a model's confidence matches reality. If a model says "I'm 80% sure this is wake_investigator," it should be right about 80% of the time. <b>ECE (Expected Calibration Error)</b> quantifies this: 0 = perfectly calibrated, 1 = maximally miscalibrated. <b>Brier score</b> combines accuracy and calibration into a single metric (lower is better). Good calibration is critical for the Watcher because the <b>confidence-gated escalation</b> (Section 9) depends on the model's confidence being meaningful. A model that is confidently wrong will resolve alarms it shouldn't. The key finding: fine-tuned models (BERT, Laya) have excellent calibration on synthetic data but poor calibration on real alarms — the synthetic-to-real gap affects confidence as much as accuracy.
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Expected Calibration Error (ECE) on 45 Real Alarms</h2>
+    <div class="chart-container-sm"><canvas id="eceChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Calibration Summary</h2>
+    <table>
+      <thead><tr><th>Backend</th><th>ECE (real)</th><th>Brier</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td>jevos</td><td><b>0.078</b></td><td>0.49</td><td>Best calibrated; never escalates</td></tr>
+        <tr><td>Strands</td><td>~0.15</td><td>—</td><td>Predicts urgency 2 on all alarms</td></tr>
+        <tr><td>BERT</td><td>0.261</td><td>—</td><td>0.007 on synthetic, 0.261 on real</td></tr>
+        <tr><td>Laya</td><td>~0.30</td><td>—</td><td>Over-escalates; poor real calibration</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Calibration on the 45 real alarms is much worse than on synthetic data for all fine-tuned models. jevos has the best calibration but worst action accuracy (20/45) — it chose keep_watching 40 times.</div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>The Watcher — HPML Fall 2026 Final Project | Team 4 | Columbia University</p>
+  <p>Generated from results in <code>results/*.json</code> | All 25 backends evaluated on 45 alarms (270 questions)</p>
+  <p style="margin-top:0.5rem"><a href="https://github.com/bhuvighosh3/AssetOpsBench-watcher" style="color:var(--accent)">github.com/bhuvighosh3/AssetOpsBench-watcher</a></p>
+</div>
+
+<script>
+const COLORS = {
+  accent: '#006EB8', navy: '#0f2b46', green: '#16a34a', red: '#dc2626',
+  purple: '#7c3aed', orange: '#ea580c', teal: '#0d9488', pink: '#db2777',
+  light: 'rgba(0,110,184,0.15)', gridLine: 'rgba(0,0,0,0.06)'
+};
+
+// --- Score Chart ---
+new Chart(document.getElementById('scoreChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Council\nS+J','Council\nS+J+K','Jev','Strands\nzero','Strands\nfew','Rule v2','BERT','Logreg','Strands\ncontr','GBoost','jevos','Rule v1'],
+    datasets: [{
+      label: 'Weighted Score',
+      data: [0.794,0.792,0.766,0.720,0.720,0.691,0.684,0.670,0.665,0.660,0.654,0.647],
+      backgroundColor: ['#16a34a','#16a34a','#006EB8','#006EB8','#006EB8','#f59e0b','#006EB8','#64748b','#006EB8','#64748b','#64748b','#f59e0b'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      annotation: { annotations: { baseline: { type: 'line', yMin: 0.691, yMax: 0.691, borderColor: '#f59e0b', borderWidth: 2, borderDash: [6,3] }}}
+    },
+    scales: { y: { beginAtZero: false, min: 0.5, max: 0.85, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- Action Chart ---
+new Chart(document.getElementById('actionChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Council\nS+J','Council\nS+J+K','Rule v2','Logreg','Strands\ncontr','GBoost','Rule v3','Strands\nzero','BERT','Jev','Rule v1','jevos'],
+    datasets: [{
+      label: 'Actions Correct (/45)',
+      data: [35,38,33,33,33,33,33,31,31,29,25,20],
+      backgroundColor: ['#16a34a','#16a34a','#f59e0b','#64748b','#006EB8','#64748b','#f59e0b','#006EB8','#006EB8','#006EB8','#f59e0b','#64748b'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: false, min: 10, max: 45, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- Laya Loss Chart ---
+new Chart(document.getElementById('lossChart'), {
+  type: 'line',
+  data: {
+    labels: ['1','2','3','4','5','6','7','8','9','10'],
+    datasets: [{
+      label: 'Val Loss',
+      data: [2.4717,2.3859,1.5343,1.2240,1.1643,1.0904,0.9386,0.8175,0.7901,0.7884],
+      borderColor: COLORS.accent, backgroundColor: COLORS.light,
+      fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: COLORS.accent
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      annotation: { annotations: {
+        freeze: { type: 'box', xMin: -0.5, xMax: 1.5, backgroundColor: 'rgba(249,115,22,0.08)', label: { content: 'Encoder frozen', display: true, position: 'start', font: { size: 10 } } }
+      }}
+    },
+    scales: { x: { title: { display: true, text: 'Epoch' } }, y: { title: { display: true, text: 'Validation Loss' }, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- Laya Accuracy Chart ---
+new Chart(document.getElementById('accChart'), {
+  type: 'line',
+  data: {
+    labels: ['1','2','3','4','5','6','7','8','9','10'],
+    datasets: [
+      { label: 'MC (action/FM/FC)', data: [34.8,38.3,70.4,80.6,81.7,82.1,85.8,88.5,88.8,88.7], borderColor: COLORS.accent, tension: 0.3, pointRadius: 4 },
+      { label: 'Rating (urgency)', data: [24.0,21.5,27.7,26.3,22.7,40.8,52.7,58.3,59.0,59.6], borderColor: COLORS.orange, tension: 0.3, pointRadius: 4 },
+      { label: 'Yes/No (WO, root)', data: [63.7,63.7,83.0,82.9,84.5,82.2,84.3,84.2,84.1,84.1], borderColor: COLORS.green, tension: 0.3, pointRadius: 4 },
+      { label: 'Weighted', data: [40.4,42.1,67.2,73.0,73.5,76.0,80.4,82.9,83.1,83.2], borderColor: COLORS.purple, borderDash: [5,3], tension: 0.3, pointRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+    scales: { x: { title: { display: true, text: 'Epoch' } }, y: { title: { display: true, text: 'Accuracy (%)' }, min: 0, max: 100, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- Latency Chart ---
+new Chart(document.getElementById('latencyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Rules','Logreg','BERT','Jev API','Strands 2B','Laya','Qwen 3B','Kev 0.8B','jevos'],
+    datasets: [{
+      label: 'Latency (ms)',
+      data: [1,2,90,98,100,300,600,4000,21000],
+      backgroundColor: ['#f59e0b','#64748b','#006EB8','#006EB8','#006EB8','#dc2626','#64748b','#64748b','#64748b'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { x: { type: 'logarithmic', title: { display: true, text: 'Latency per alarm (ms, log scale)' }, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- KV Cache Chart ---
+new Chart(document.getElementById('kvChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Naive (separate passes)', 'Shared-prefix KV cache'],
+    datasets: [{
+      label: 'Seconds per alarm',
+      data: [11.516, 1.818],
+      backgroundColor: [COLORS.red, COLORS.green],
+      borderRadius: 6, barThickness: 60
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { title: { display: true, text: 'Seconds / alarm' }, beginAtZero: true, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- Debiasing Chart ---
+new Chart(document.getElementById('debiasChart'), {
+  type: 'bar',
+  data: {
+    labels: ['1.5B zero-shot', '1.5B few-shot-only', '0.5B few-shot-only'],
+    datasets: [
+      { label: 'Before debiasing', data: [0.584, 0.652, 0.497], backgroundColor: 'rgba(220,38,38,0.6)', borderRadius: 4 },
+      { label: 'After debiasing', data: [0.653, 0.708, 0.647], backgroundColor: 'rgba(22,163,74,0.7)', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+    scales: { y: { beginAtZero: false, min: 0.3, max: 0.8, title: { display: true, text: 'Weighted Score' }, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- Selective Chart ---
+new Chart(document.getElementById('selectiveChart'), {
+  type: 'line',
+  data: {
+    labels: ['0.00','0.10','0.20','0.50'],
+    datasets: [
+      { label: 'Coverage (%)', data: [100,86.7,75.6,51.1], borderColor: COLORS.accent, tension: 0.3, pointRadius: 5, yAxisID: 'y' },
+      { label: 'Error Rate (%)', data: [35.6,30.8,23.5,17.4], borderColor: COLORS.red, tension: 0.3, pointRadius: 5, yAxisID: 'y' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { title: { display: true, text: 'Confidence Margin Threshold' } },
+      y: { title: { display: true, text: '%' }, min: 0, max: 110, grid: { color: COLORS.gridLine } }
+    }
+  }
+});
+
+// --- ECE Chart ---
+new Chart(document.getElementById('eceChart'), {
+  type: 'bar',
+  data: {
+    labels: ['jevos', 'Strands', 'BERT', 'Laya'],
+    datasets: [{
+      label: 'ECE (lower is better)',
+      data: [0.078, 0.15, 0.261, 0.30],
+      backgroundColor: ['#16a34a', '#006EB8', '#ea580c', '#dc2626'],
+      borderRadius: 4, barThickness: 50
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, max: 0.4, title: { display: true, text: 'ECE (Expected Calibration Error)' }, grid: { color: COLORS.gridLine } } }
+  }
+});
+
+// --- Table Filter ---
+function filterTable(cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('#leaderboard tbody tr').forEach(row => {
+    if (cat === 'all') { row.style.display = ''; return; }
+    row.style.display = row.dataset.cat === cat ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
