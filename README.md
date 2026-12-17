@@ -36,6 +36,7 @@
 | Final report | [`deliverables/Team4_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/presentation.pdf`](deliverables/presentation.pdf) |
 | Interactive results report | [Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) |
+| Blog post | [Does Every Industrial Alarm Need an LLM?](https://medium.com/@seidova.gultaj/does-every-industrial-alarm-need-an-llm-3ebede86d6fb) |
 
 The report and presentation in `deliverables/` are the same files uploaded to CourseWorks.
 
