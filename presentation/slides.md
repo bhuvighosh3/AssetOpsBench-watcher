@@ -874,7 +874,7 @@ Strands: **0.858** (8 alarms) → **0.720** (45 alarms) after train/test split. 
 
 # Experiment Tracking
 
-## Static dashboard — no W&B needed, all results in `results/`
+## Static dashboard — all results in `results/`
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px">
 
