@@ -216,3 +216,4 @@ data/bert_baseline/
 
 # Observability artifacts (OTLP-JSON traces + per-run trajectory JSON).
 traces/
+node_modules/

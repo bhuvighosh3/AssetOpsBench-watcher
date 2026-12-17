@@ -1,0 +1,20 @@
+{
+  "name": "presentation",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "export-pdf": "slidev export --format pdf",
+    "export-pptx": "slidev export --format pptx"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@slidev/cli": "^53.2.1",
+    "@slidev/theme-default": "^0.25.0",
+    "@slidev/theme-seriph": "^0.25.0"
+  },
+  "devDependencies": {
+    "@slidev/addon-comark": "^53.5.0",
+    "playwright-chromium": "^1.65.2"
+  }
+}

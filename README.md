@@ -34,7 +34,7 @@
 | GitHub repository | https://github.com/bhuvighosh3/AssetOpsBench-watcher |
 | Experiment-tracking dashboard (static) | [`results/`](results/) — JSON results for all backends, Markdown reports |
 | Final report | [`deliverables/Team4_HPML_Final_Report.pdf`](deliverables/) |
-| Final presentation | [`deliverables/Team4_HPML_Final_Presentation.pptx`](deliverables/) |
+| Final presentation | [`deliverables/presentation.pdf`](deliverables/presentation.pdf) |
 | Interactive results report | [Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) |
 
 The report and presentation in `deliverables/` are the same files uploaded to CourseWorks.
