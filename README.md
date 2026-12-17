@@ -32,7 +32,7 @@
 | Item | Link |
 | --- | --- |
 | GitHub repository | https://github.com/bhuvighosh3/AssetOpsBench-watcher |
-| Experiment-tracking dashboard (static) | [`results/dashboard/index.html`](results/dashboard/index.html) — interactive charts, leaderboard, training curves, system metrics |
+| Experiment-tracking dashboard (static) | [Live Dashboard](https://bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/index.html) — interactive charts, leaderboard, training curves, system metrics |
 | Final report | [`deliverables/Team4_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/presentation.pdf`](deliverables/presentation.pdf) |
 | Interactive results report | [Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) |
