@@ -25,7 +25,7 @@ const { $page } = useSlideContext()
   align-items: flex-end;
   gap: 1.2rem;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.5rem;
+  font-size: 0.56rem;
   color: #8a96a3;
   letter-spacing: 0.04em;
   pointer-events: none;
