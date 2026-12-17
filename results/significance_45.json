@@ -78,6 +78,14 @@
   },
   "notes": [
     "'strands zero-shot' and 'strands few-shot' have identical per-alarm scores and actions on all 45 alarms; they are one data point, not two.",
+    "'qwen Qwen2.5-1.5B zero-shot [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
+    "'qwen Qwen2.5-1.5B few-shot [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
+    "'qwen Qwen2.5-1.5B few-shot-only [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
+    "'qwen Qwen2.5-1.5B contrastive [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
+    "'qwen Qwen2.5-1.5B zero-shot [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
+    "'qwen Qwen2.5-1.5B few-shot [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
+    "'qwen Qwen2.5-1.5B few-shot-only [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
+    "'qwen Qwen2.5-1.5B contrastive [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.",
     "The in-sample best Qwen council on the 45 alarms is the 8-alarm headline council (council(Qwen2.5-0.5B+Qwen2.5-3B+Qwen3-Reranker-0.6B) zero-shot), so it is listed once, under its headline name."
   ],
   "sanity": [
@@ -271,6 +279,102 @@
       "backend": "nli ModernBERT-large-zeroshot-v2.0 zero-shot",
       "recomputed": 0.4686,
       "summary": 0.4686,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B zero-shot [nodebias]",
+      "recomputed": 0.2681,
+      "summary": 0.2681,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot [nodebias]",
+      "recomputed": 0.2625,
+      "summary": 0.2625,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot-only [nodebias]",
+      "recomputed": 0.2706,
+      "summary": 0.2706,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B contrastive [nodebias]",
+      "recomputed": 0.2714,
+      "summary": 0.2714,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B zero-shot [debias4-calib]",
+      "recomputed": 0.4836,
+      "summary": 0.4836,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot [debias4-calib]",
+      "recomputed": 0.4456,
+      "summary": 0.4456,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot-only [debias4-calib]",
+      "recomputed": 0.4581,
+      "summary": 0.4581,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B contrastive [debias4-calib]",
+      "recomputed": 0.3589,
+      "summary": 0.3589,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B zero-shot [nodebias]",
+      "recomputed": 0.5797,
+      "summary": 0.5797,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B few-shot [nodebias]",
+      "recomputed": 0.5878,
+      "summary": 0.5878,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B few-shot-only [nodebias]",
+      "recomputed": 0.5578,
+      "summary": 0.5578,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B contrastive [nodebias]",
+      "recomputed": 0.5311,
+      "summary": 0.5311,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B zero-shot [debias4-calib]",
+      "recomputed": 0.5583,
+      "summary": 0.5583,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B few-shot [debias4-calib]",
+      "recomputed": 0.5572,
+      "summary": 0.5572,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B few-shot-only [debias4-calib]",
+      "recomputed": 0.5292,
+      "summary": 0.5292,
+      "match": true
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B contrastive [debias4-calib]",
+      "recomputed": 0.5375,
+      "summary": 0.5375,
       "match": true
     }
   ],
@@ -1281,6 +1385,73 @@
       }
     },
     {
+      "backend": "qwen Qwen2.5-1.5B few-shot [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-fewshot|nodebias",
+      "mean_score": 0.5877777777777777,
+      "score_ci95": [
+        0.5247222222222222,
+        0.6491666666666667
+      ],
+      "action_correct": 21,
+      "action_acc": 0.4666666666666667,
+      "action_ci95": [
+        0.3333333333333333,
+        0.6222222222222222
+      ],
+      "action_ci95_clopper_pearson": [
+        0.3166008229974234,
+        0.6212799839125356
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.5625,
+        "ALR-AHU2-C03": 0.5625,
+        "ALR-AHU2-D05": 0.5375,
+        "ALR-AHU2-D08": 0.4375,
+        "ALR-CH6-001": 0.8125,
+        "ALR-CH6-002": 0.3375,
+        "ALR-CH6-003": 0.6875,
+        "ALR-CH6-004": 0.5625,
+        "ALR-CH6-A03": 0.3625,
+        "ALR-CH6-A03b": 0.5375,
+        "ALR-CH6-A07": 0.3875,
+        "ALR-CH6-B04": 0.5125,
+        "ALR-CH6-B04b": 0.225,
+        "ALR-CH6-B04c": 0.7125,
+        "ALR-CH6-C05": 0.075,
+        "ALR-CH6-D01": 0.5625,
+        "ALR-CH6-D03": 0.3375,
+        "ALR-HYD1-A01": 0.525,
+        "ALR-HYD1-A08": 0.9625,
+        "ALR-HYD1-B01": 0.8125,
+        "ALR-HYD1-B06": 0.6375,
+        "ALR-HYD1-C01": 0.9625,
+        "ALR-HYD1-C08": 0.9625,
+        "ALR-HYD1-D06": 0.4875,
+        "ALR-MOT1-A02": 0.1375,
+        "ALR-MOT1-B02": 0.625,
+        "ALR-MOT1-B07": 0.7625,
+        "ALR-MOT1-C04": 0.475,
+        "ALR-MOT1-D02": 0.925,
+        "ALR-MP1-001": 0.7625,
+        "ALR-MP1-002": 0.675,
+        "ALR-MP1-A05": 0.6875,
+        "ALR-MP1-B03": 0.7625,
+        "ALR-MP1-B08": 0.475,
+        "ALR-MP1-C06": 0.325,
+        "ALR-MP1-D04": 0.55,
+        "ALR-P3-001": 0.475,
+        "ALR-P3-002": 0.6375,
+        "ALR-P3-A06": 0.75,
+        "ALR-P3-A06b": 0.575,
+        "ALR-P3-B02": 0.725,
+        "ALR-P3-B05": 0.725,
+        "ALR-P3-C02": 0.925,
+        "ALR-P3-C07": 0.2875,
+        "ALR-P3-D07": 0.625
+      }
+    },
+    {
       "backend": "kev zero-shot",
       "kind": "single",
       "source": "kev_eval_results.json:kev-v2-zeroshot",
@@ -1412,6 +1583,73 @@
         "ALR-P3-C02": 0.675,
         "ALR-P3-C07": 0.775,
         "ALR-P3-D07": 0.425
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B zero-shot [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-zeroshot|nodebias",
+      "mean_score": 0.5797222222222221,
+      "score_ci95": [
+        0.5186111111111111,
+        0.6388888888888888
+      ],
+      "action_correct": 22,
+      "action_acc": 0.4888888888888889,
+      "action_ci95": [
+        0.3333333333333333,
+        0.6227777777777697
+      ],
+      "action_ci95_clopper_pearson": [
+        0.3370337483927933,
+        0.6422596143299697
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.6,
+        "ALR-AHU2-C03": 0.6,
+        "ALR-AHU2-D05": 0.5375,
+        "ALR-AHU2-D08": 0.475,
+        "ALR-CH6-001": 0.8125,
+        "ALR-CH6-002": 0.375,
+        "ALR-CH6-003": 0.6875,
+        "ALR-CH6-004": 0.5625,
+        "ALR-CH6-A03": 0.6125,
+        "ALR-CH6-A03b": 0.5375,
+        "ALR-CH6-A07": 0.4875,
+        "ALR-CH6-B04": 0.5125,
+        "ALR-CH6-B04b": 0.225,
+        "ALR-CH6-B04c": 0.8125,
+        "ALR-CH6-C05": 0.075,
+        "ALR-CH6-D01": 0.5625,
+        "ALR-CH6-D03": 0.3375,
+        "ALR-HYD1-A01": 0.525,
+        "ALR-HYD1-A08": 0.6125,
+        "ALR-HYD1-B01": 0.8125,
+        "ALR-HYD1-B06": 0.675,
+        "ALR-HYD1-C01": 0.9625,
+        "ALR-HYD1-C08": 0.8625,
+        "ALR-HYD1-D06": 0.525,
+        "ALR-MOT1-A02": 0.1375,
+        "ALR-MOT1-B02": 0.6625,
+        "ALR-MOT1-B07": 0.7625,
+        "ALR-MOT1-C04": 0.375,
+        "ALR-MOT1-D02": 0.925,
+        "ALR-MP1-001": 0.6625,
+        "ALR-MP1-002": 0.575,
+        "ALR-MP1-A05": 0.6875,
+        "ALR-MP1-B03": 0.7625,
+        "ALR-MP1-B08": 0.325,
+        "ALR-MP1-C06": 0.325,
+        "ALR-MP1-D04": 0.55,
+        "ALR-P3-001": 0.475,
+        "ALR-P3-002": 0.525,
+        "ALR-P3-A06": 0.75,
+        "ALR-P3-A06b": 0.575,
+        "ALR-P3-B02": 0.725,
+        "ALR-P3-B05": 0.7625,
+        "ALR-P3-C02": 0.925,
+        "ALR-P3-C07": 0.1875,
+        "ALR-P3-D07": 0.625
       }
     },
     {
@@ -1817,6 +2055,207 @@
       }
     },
     {
+      "backend": "qwen Qwen2.5-1.5B zero-shot [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4-calib",
+      "mean_score": 0.5583333333333333,
+      "score_ci95": [
+        0.5063888888888889,
+        0.6091666666666667
+      ],
+      "action_correct": 18,
+      "action_acc": 0.4,
+      "action_ci95": [
+        0.26666666666666666,
+        0.5555555555555556
+      ],
+      "action_ci95_clopper_pearson": [
+        0.2569758951926312,
+        0.5566864875209978
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.5625,
+        "ALR-AHU2-C03": 0.6,
+        "ALR-AHU2-D05": 0.2875,
+        "ALR-AHU2-D08": 0.4875,
+        "ALR-CH6-001": 0.8125,
+        "ALR-CH6-002": 0.375,
+        "ALR-CH6-003": 0.5125,
+        "ALR-CH6-004": 0.5625,
+        "ALR-CH6-A03": 0.6125,
+        "ALR-CH6-A03b": 0.2875,
+        "ALR-CH6-A07": 0.4875,
+        "ALR-CH6-B04": 0.6125,
+        "ALR-CH6-B04b": 0.325,
+        "ALR-CH6-B04c": 0.8125,
+        "ALR-CH6-C05": 0.175,
+        "ALR-CH6-D01": 0.5625,
+        "ALR-CH6-D03": 0.4375,
+        "ALR-HYD1-A01": 0.375,
+        "ALR-HYD1-A08": 0.725,
+        "ALR-HYD1-B01": 0.6125,
+        "ALR-HYD1-B06": 0.4375,
+        "ALR-HYD1-C01": 0.8125,
+        "ALR-HYD1-C08": 0.7125,
+        "ALR-HYD1-D06": 0.2375,
+        "ALR-MOT1-A02": 0.4875,
+        "ALR-MOT1-B02": 0.625,
+        "ALR-MOT1-B07": 0.8,
+        "ALR-MOT1-C04": 0.475,
+        "ALR-MOT1-D02": 0.925,
+        "ALR-MP1-001": 0.5125,
+        "ALR-MP1-002": 0.425,
+        "ALR-MP1-A05": 0.325,
+        "ALR-MP1-B03": 0.6125,
+        "ALR-MP1-B08": 0.475,
+        "ALR-MP1-C06": 0.525,
+        "ALR-MP1-D04": 0.6,
+        "ALR-P3-001": 0.475,
+        "ALR-P3-002": 0.4875,
+        "ALR-P3-A06": 0.75,
+        "ALR-P3-A06b": 0.775,
+        "ALR-P3-B02": 0.725,
+        "ALR-P3-B05": 0.6125,
+        "ALR-P3-C02": 0.925,
+        "ALR-P3-C07": 0.4875,
+        "ALR-P3-D07": 0.675
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B few-shot-only [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-fewshot-only|nodebias",
+      "mean_score": 0.5577777777777778,
+      "score_ci95": [
+        0.5016666666666667,
+        0.6155555555555555
+      ],
+      "action_correct": 16,
+      "action_acc": 0.35555555555555557,
+      "action_ci95": [
+        0.2222222222222222,
+        0.4888888888888889
+      ],
+      "action_ci95_clopper_pearson": [
+        0.2186840107355857,
+        0.5121989948518539
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.5625,
+        "ALR-AHU2-C03": 0.5625,
+        "ALR-AHU2-D05": 0.25,
+        "ALR-AHU2-D08": 0.7375,
+        "ALR-CH6-001": 0.525,
+        "ALR-CH6-002": 0.8875,
+        "ALR-CH6-003": 0.4,
+        "ALR-CH6-004": 0.7125,
+        "ALR-CH6-A03": 0.325,
+        "ALR-CH6-A03b": 0.25,
+        "ALR-CH6-A07": 0.7375,
+        "ALR-CH6-B04": 0.325,
+        "ALR-CH6-B04b": 0.5375,
+        "ALR-CH6-B04c": 0.525,
+        "ALR-CH6-C05": 0.3875,
+        "ALR-CH6-D01": 0.7125,
+        "ALR-CH6-D03": 0.3,
+        "ALR-HYD1-A01": 0.625,
+        "ALR-HYD1-A08": 0.325,
+        "ALR-HYD1-B01": 0.325,
+        "ALR-HYD1-B06": 0.6875,
+        "ALR-HYD1-C01": 0.525,
+        "ALR-HYD1-C08": 0.525,
+        "ALR-HYD1-D06": 0.7375,
+        "ALR-MOT1-A02": 0.7375,
+        "ALR-MOT1-B02": 0.675,
+        "ALR-MOT1-B07": 0.475,
+        "ALR-MOT1-C04": 0.575,
+        "ALR-MOT1-D02": 0.675,
+        "ALR-MP1-001": 0.325,
+        "ALR-MP1-002": 0.7375,
+        "ALR-MP1-A05": 0.25,
+        "ALR-MP1-B03": 0.325,
+        "ALR-MP1-B08": 0.6875,
+        "ALR-MP1-C06": 0.925,
+        "ALR-MP1-D04": 0.6,
+        "ALR-P3-001": 0.725,
+        "ALR-P3-002": 0.8875,
+        "ALR-P3-A06": 0.75,
+        "ALR-P3-A06b": 0.325,
+        "ALR-P3-B02": 0.475,
+        "ALR-P3-B05": 0.325,
+        "ALR-P3-C02": 0.675,
+        "ALR-P3-C07": 0.8875,
+        "ALR-P3-D07": 0.575
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B few-shot [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-fewshot|debias4-calib",
+      "mean_score": 0.5572222222222222,
+      "score_ci95": [
+        0.5038888888888889,
+        0.6108333333333333
+      ],
+      "action_correct": 18,
+      "action_acc": 0.4,
+      "action_ci95": [
+        0.26666666666666666,
+        0.5555555555555556
+      ],
+      "action_ci95_clopper_pearson": [
+        0.2569758951926312,
+        0.5566864875209978
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.5625,
+        "ALR-AHU2-C03": 0.5625,
+        "ALR-AHU2-D05": 0.2875,
+        "ALR-AHU2-D08": 0.5375,
+        "ALR-CH6-001": 0.7125,
+        "ALR-CH6-002": 0.3375,
+        "ALR-CH6-003": 0.5125,
+        "ALR-CH6-004": 0.5625,
+        "ALR-CH6-A03": 0.6125,
+        "ALR-CH6-A03b": 0.3625,
+        "ALR-CH6-A07": 0.4875,
+        "ALR-CH6-B04": 0.575,
+        "ALR-CH6-B04b": 0.2875,
+        "ALR-CH6-B04c": 0.775,
+        "ALR-CH6-C05": 0.1375,
+        "ALR-CH6-D01": 0.5625,
+        "ALR-CH6-D03": 0.55,
+        "ALR-HYD1-A01": 0.375,
+        "ALR-HYD1-A08": 0.725,
+        "ALR-HYD1-B01": 0.575,
+        "ALR-HYD1-B06": 0.4375,
+        "ALR-HYD1-C01": 0.775,
+        "ALR-HYD1-C08": 0.7125,
+        "ALR-HYD1-D06": 0.2375,
+        "ALR-MOT1-A02": 0.4875,
+        "ALR-MOT1-B02": 0.625,
+        "ALR-MOT1-B07": 0.725,
+        "ALR-MOT1-C04": 0.375,
+        "ALR-MOT1-D02": 0.925,
+        "ALR-MP1-001": 0.475,
+        "ALR-MP1-002": 0.425,
+        "ALR-MP1-A05": 0.325,
+        "ALR-MP1-B03": 0.575,
+        "ALR-MP1-B08": 0.475,
+        "ALR-MP1-C06": 0.525,
+        "ALR-MP1-D04": 0.5,
+        "ALR-P3-001": 0.475,
+        "ALR-P3-002": 0.6375,
+        "ALR-P3-A06": 0.75,
+        "ALR-P3-A06b": 0.775,
+        "ALR-P3-B02": 0.925,
+        "ALR-P3-B05": 0.575,
+        "ALR-P3-C02": 0.925,
+        "ALR-P3-C07": 0.4875,
+        "ALR-P3-D07": 0.825
+      }
+    },
+    {
       "backend": "kev few-shot-only",
       "kind": "single",
       "source": "kev_eval_results.json:kev-v2-fewshot-only",
@@ -1884,6 +2323,140 @@
       }
     },
     {
+      "backend": "qwen Qwen2.5-1.5B contrastive [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-contrastive|debias4-calib",
+      "mean_score": 0.5375,
+      "score_ci95": [
+        0.48666666666666664,
+        0.5888888888888889
+      ],
+      "action_correct": 20,
+      "action_acc": 0.4444444444444444,
+      "action_ci95": [
+        0.3111111111111111,
+        0.5783333333333252
+      ],
+      "action_ci95_clopper_pearson": [
+        0.29644392386585816,
+        0.6000265035963213
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.5625,
+        "ALR-AHU2-C03": 0.6,
+        "ALR-AHU2-D05": 0.2875,
+        "ALR-AHU2-D08": 0.525,
+        "ALR-CH6-001": 0.8125,
+        "ALR-CH6-002": 0.3375,
+        "ALR-CH6-003": 0.4125,
+        "ALR-CH6-004": 0.5625,
+        "ALR-CH6-A03": 0.475,
+        "ALR-CH6-A03b": 0.5125,
+        "ALR-CH6-A07": 0.3875,
+        "ALR-CH6-B04": 0.5125,
+        "ALR-CH6-B04b": 0.225,
+        "ALR-CH6-B04c": 0.7125,
+        "ALR-CH6-C05": 0.275,
+        "ALR-CH6-D01": 0.5625,
+        "ALR-CH6-D03": 0.3375,
+        "ALR-HYD1-A01": 0.275,
+        "ALR-HYD1-A08": 0.625,
+        "ALR-HYD1-B01": 0.5125,
+        "ALR-HYD1-B06": 0.3375,
+        "ALR-HYD1-C01": 0.8125,
+        "ALR-HYD1-C08": 0.8125,
+        "ALR-HYD1-D06": 0.3375,
+        "ALR-MOT1-A02": 0.4875,
+        "ALR-MOT1-B02": 0.7625,
+        "ALR-MOT1-B07": 0.8625,
+        "ALR-MOT1-C04": 0.475,
+        "ALR-MOT1-D02": 0.925,
+        "ALR-MP1-001": 0.6125,
+        "ALR-MP1-002": 0.525,
+        "ALR-MP1-A05": 0.5375,
+        "ALR-MP1-B03": 0.5125,
+        "ALR-MP1-B08": 0.375,
+        "ALR-MP1-C06": 0.4625,
+        "ALR-MP1-D04": 0.6,
+        "ALR-P3-001": 0.375,
+        "ALR-P3-002": 0.525,
+        "ALR-P3-A06": 0.65,
+        "ALR-P3-A06b": 0.5125,
+        "ALR-P3-B02": 0.725,
+        "ALR-P3-B05": 0.6625,
+        "ALR-P3-C02": 0.825,
+        "ALR-P3-C07": 0.2875,
+        "ALR-P3-D07": 0.675
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B contrastive [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-contrastive|nodebias",
+      "mean_score": 0.5311111111111111,
+      "score_ci95": [
+        0.46805555555555556,
+        0.5925
+      ],
+      "action_correct": 17,
+      "action_acc": 0.37777777777777777,
+      "action_ci95": [
+        0.24444444444444444,
+        0.5111111111111111
+      ],
+      "action_ci95_clopper_pearson": [
+        0.23767824472779814,
+        0.5345898873536272
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.5625,
+        "ALR-AHU2-C03": 0.5625,
+        "ALR-AHU2-D05": 0.2875,
+        "ALR-AHU2-D08": 0.2875,
+        "ALR-CH6-001": 0.775,
+        "ALR-CH6-002": 0.3375,
+        "ALR-CH6-003": 0.3375,
+        "ALR-CH6-004": 0.5625,
+        "ALR-CH6-A03": 0.2625,
+        "ALR-CH6-A03b": 0.1875,
+        "ALR-CH6-A07": 0.3875,
+        "ALR-CH6-B04": 0.475,
+        "ALR-CH6-B04b": 0.1875,
+        "ALR-CH6-B04c": 0.675,
+        "ALR-CH6-C05": 0.0375,
+        "ALR-CH6-D01": 0.5625,
+        "ALR-CH6-D03": 0.3375,
+        "ALR-HYD1-A01": 0.525,
+        "ALR-HYD1-A08": 0.925,
+        "ALR-HYD1-B01": 0.575,
+        "ALR-HYD1-B06": 0.5375,
+        "ALR-HYD1-C01": 0.725,
+        "ALR-HYD1-C08": 0.9625,
+        "ALR-HYD1-D06": 0.4875,
+        "ALR-MOT1-A02": 0.2875,
+        "ALR-MOT1-B02": 0.6625,
+        "ALR-MOT1-B07": 0.725,
+        "ALR-MOT1-C04": 0.375,
+        "ALR-MOT1-D02": 0.825,
+        "ALR-MP1-001": 0.725,
+        "ALR-MP1-002": 0.675,
+        "ALR-MP1-A05": 0.4375,
+        "ALR-MP1-B03": 0.725,
+        "ALR-MP1-B08": 0.475,
+        "ALR-MP1-C06": 0.3625,
+        "ALR-MP1-D04": 0.55,
+        "ALR-P3-001": 0.325,
+        "ALR-P3-002": 0.4875,
+        "ALR-P3-A06": 0.75,
+        "ALR-P3-A06b": 0.575,
+        "ALR-P3-B02": 0.725,
+        "ALR-P3-B05": 0.7625,
+        "ALR-P3-C02": 0.925,
+        "ALR-P3-C07": 0.2875,
+        "ALR-P3-D07": 0.675
+      }
+    },
+    {
       "backend": "qwen Qwen2.5-1.5B few-shot",
       "kind": "single",
       "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-fewshot|debias4",
@@ -1948,6 +2521,140 @@
         "ALR-P3-C02": 0.675,
         "ALR-P3-C07": 0.4375,
         "ALR-P3-D07": 0.625
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-1.5B few-shot-only [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-1.5B-Instruct|v2-fewshot-only|debias4-calib",
+      "mean_score": 0.5291666666666667,
+      "score_ci95": [
+        0.47333333333333333,
+        0.5858333333333333
+      ],
+      "action_correct": 6,
+      "action_acc": 0.13333333333333333,
+      "action_ci95": [
+        0.044444444444444446,
+        0.24444444444444444
+      ],
+      "action_ci95_clopper_pearson": [
+        0.050542375913326165,
+        0.26792495409344796
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.85,
+        "ALR-AHU2-C03": 0.7,
+        "ALR-AHU2-D05": 0.2875,
+        "ALR-AHU2-D08": 0.675,
+        "ALR-CH6-001": 0.7125,
+        "ALR-CH6-002": 0.675,
+        "ALR-CH6-003": 0.4375,
+        "ALR-CH6-004": 0.85,
+        "ALR-CH6-A03": 0.3625,
+        "ALR-CH6-A03b": 0.475,
+        "ALR-CH6-A07": 0.425,
+        "ALR-CH6-B04": 0.3625,
+        "ALR-CH6-B04b": 0.475,
+        "ALR-CH6-B04c": 0.7125,
+        "ALR-CH6-C05": 0.375,
+        "ALR-CH6-D01": 1.0,
+        "ALR-CH6-D03": 0.1875,
+        "ALR-HYD1-A01": 0.5625,
+        "ALR-HYD1-A08": 0.3625,
+        "ALR-HYD1-B01": 0.3625,
+        "ALR-HYD1-B06": 0.325,
+        "ALR-HYD1-C01": 0.4125,
+        "ALR-HYD1-C08": 0.5625,
+        "ALR-HYD1-D06": 0.525,
+        "ALR-MOT1-A02": 0.325,
+        "ALR-MOT1-B02": 0.5125,
+        "ALR-MOT1-B07": 0.7125,
+        "ALR-MOT1-C04": 0.3625,
+        "ALR-MOT1-D02": 0.7125,
+        "ALR-MP1-001": 0.3625,
+        "ALR-MP1-002": 0.525,
+        "ALR-MP1-A05": 0.325,
+        "ALR-MP1-B03": 0.3625,
+        "ALR-MP1-B08": 0.325,
+        "ALR-MP1-C06": 0.5125,
+        "ALR-MP1-D04": 0.8125,
+        "ALR-P3-001": 0.4125,
+        "ALR-P3-002": 0.675,
+        "ALR-P3-A06": 0.9625,
+        "ALR-P3-A06b": 0.3625,
+        "ALR-P3-B02": 0.5125,
+        "ALR-P3-B05": 0.3625,
+        "ALR-P3-C02": 0.7125,
+        "ALR-P3-C07": 0.675,
+        "ALR-P3-D07": 0.6125
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B zero-shot [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4-calib",
+      "mean_score": 0.4836111111111111,
+      "score_ci95": [
+        0.4197222222222222,
+        0.5458333333333333
+      ],
+      "action_correct": 16,
+      "action_acc": 0.35555555555555557,
+      "action_ci95": [
+        0.2222222222222222,
+        0.4888888888888889
+      ],
+      "action_ci95_clopper_pearson": [
+        0.2186840107355857,
+        0.5121989948518539
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.5375,
+        "ALR-AHU2-C03": 0.5375,
+        "ALR-AHU2-D05": 0.5125,
+        "ALR-AHU2-D08": 0.5,
+        "ALR-CH6-001": 0.675,
+        "ALR-CH6-002": 0.9625,
+        "ALR-CH6-003": 0.55,
+        "ALR-CH6-004": 0.4875,
+        "ALR-CH6-A03": 0.225,
+        "ALR-CH6-A03b": 0.7,
+        "ALR-CH6-A07": 0.8625,
+        "ALR-CH6-B04": 0.225,
+        "ALR-CH6-B04b": 0.6625,
+        "ALR-CH6-B04c": 0.3625,
+        "ALR-CH6-C05": 0.6625,
+        "ALR-CH6-D01": 0.6375,
+        "ALR-CH6-D03": 0.8,
+        "ALR-HYD1-A01": 0.5625,
+        "ALR-HYD1-A08": 0.325,
+        "ALR-HYD1-B01": 0.225,
+        "ALR-HYD1-B06": 0.5125,
+        "ALR-HYD1-C01": 0.425,
+        "ALR-HYD1-C08": 0.525,
+        "ALR-HYD1-D06": 0.6125,
+        "ALR-MOT1-A02": 0.3625,
+        "ALR-MOT1-B02": 0.325,
+        "ALR-MOT1-B07": 0.575,
+        "ALR-MOT1-C04": 0.325,
+        "ALR-MOT1-D02": 0.675,
+        "ALR-MP1-001": 0.325,
+        "ALR-MP1-002": 0.8125,
+        "ALR-MP1-A05": 0.3625,
+        "ALR-MP1-B03": 0.225,
+        "ALR-MP1-B08": 0.5125,
+        "ALR-MP1-C06": 0.1125,
+        "ALR-MP1-D04": 0.35,
+        "ALR-P3-001": 0.075,
+        "ALR-P3-002": 0.8125,
+        "ALR-P3-A06": 0.15,
+        "ALR-P3-A06b": 0.375,
+        "ALR-P3-B02": 0.225,
+        "ALR-P3-B05": 0.2625,
+        "ALR-P3-C02": 0.425,
+        "ALR-P3-C07": 0.9625,
+        "ALR-P3-D07": 0.425
       }
     },
     {
@@ -2216,6 +2923,140 @@
         "ALR-P3-C02": 0.675,
         "ALR-P3-C07": 0.6125,
         "ALR-P3-D07": 0.225
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot-only [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4-calib",
+      "mean_score": 0.45805555555555555,
+      "score_ci95": [
+        0.41138888888888886,
+        0.5066736111111111
+      ],
+      "action_correct": 11,
+      "action_acc": 0.24444444444444444,
+      "action_ci95": [
+        0.13333333333333333,
+        0.37777777777777777
+      ],
+      "action_ci95_clopper_pearson": [
+        0.12882281460350803,
+        0.3953709287598267
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.3125,
+        "ALR-AHU2-C03": 0.3125,
+        "ALR-AHU2-D05": 0.375,
+        "ALR-AHU2-D08": 0.475,
+        "ALR-CH6-001": 0.45,
+        "ALR-CH6-002": 0.5625,
+        "ALR-CH6-003": 0.3375,
+        "ALR-CH6-004": 0.5625,
+        "ALR-CH6-A03": 0.55,
+        "ALR-CH6-A03b": 0.225,
+        "ALR-CH6-A07": 0.675,
+        "ALR-CH6-B04": 0.3,
+        "ALR-CH6-B04b": 0.6625,
+        "ALR-CH6-B04c": 0.5,
+        "ALR-CH6-C05": 0.3625,
+        "ALR-CH6-D01": 0.6,
+        "ALR-CH6-D03": 0.225,
+        "ALR-HYD1-A01": 0.45,
+        "ALR-HYD1-A08": 0.4125,
+        "ALR-HYD1-B01": 0.1125,
+        "ALR-HYD1-B06": 0.625,
+        "ALR-HYD1-C01": 0.4625,
+        "ALR-HYD1-C08": 0.45,
+        "ALR-HYD1-D06": 0.5625,
+        "ALR-MOT1-A02": 0.325,
+        "ALR-MOT1-B02": 0.4,
+        "ALR-MOT1-B07": 0.65,
+        "ALR-MOT1-C04": 0.6125,
+        "ALR-MOT1-D02": 0.6,
+        "ALR-MP1-001": 0.2125,
+        "ALR-MP1-002": 0.6625,
+        "ALR-MP1-A05": 0.225,
+        "ALR-MP1-B03": 0.3,
+        "ALR-MP1-B08": 0.6625,
+        "ALR-MP1-C06": 0.5125,
+        "ALR-MP1-D04": 0.375,
+        "ALR-P3-001": 0.45,
+        "ALR-P3-002": 0.9625,
+        "ALR-P3-A06": 0.675,
+        "ALR-P3-A06b": 0.3,
+        "ALR-P3-B02": 0.4,
+        "ALR-P3-B05": 0.3,
+        "ALR-P3-C02": 0.5,
+        "ALR-P3-C07": 0.475,
+        "ALR-P3-D07": 0.45
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-fewshot|debias4-calib",
+      "mean_score": 0.4455555555555556,
+      "score_ci95": [
+        0.3905486111111111,
+        0.5030555555555556
+      ],
+      "action_correct": 15,
+      "action_acc": 0.3333333333333333,
+      "action_ci95": [
+        0.2,
+        0.4666666666666667
+      ],
+      "action_ci95_clopper_pearson": [
+        0.2000056880106949,
+        0.4895036378583614
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.3875,
+        "ALR-AHU2-C03": 0.3875,
+        "ALR-AHU2-D05": 0.55,
+        "ALR-AHU2-D08": 0.6125,
+        "ALR-CH6-001": 0.375,
+        "ALR-CH6-002": 0.8125,
+        "ALR-CH6-003": 0.4,
+        "ALR-CH6-004": 0.4875,
+        "ALR-CH6-A03": 0.225,
+        "ALR-CH6-A03b": 0.55,
+        "ALR-CH6-A07": 0.8625,
+        "ALR-CH6-B04": 0.225,
+        "ALR-CH6-B04b": 0.5125,
+        "ALR-CH6-B04c": 0.425,
+        "ALR-CH6-C05": 0.4125,
+        "ALR-CH6-D01": 0.4875,
+        "ALR-CH6-D03": 0.3,
+        "ALR-HYD1-A01": 0.675,
+        "ALR-HYD1-A08": 0.225,
+        "ALR-HYD1-B01": 0.225,
+        "ALR-HYD1-B06": 0.5125,
+        "ALR-HYD1-C01": 0.275,
+        "ALR-HYD1-C08": 0.525,
+        "ALR-HYD1-D06": 0.6125,
+        "ALR-MOT1-A02": 0.6625,
+        "ALR-MOT1-B02": 0.175,
+        "ALR-MOT1-B07": 0.575,
+        "ALR-MOT1-C04": 0.325,
+        "ALR-MOT1-D02": 0.525,
+        "ALR-MP1-001": 0.175,
+        "ALR-MP1-002": 0.8125,
+        "ALR-MP1-A05": 0.55,
+        "ALR-MP1-B03": 0.225,
+        "ALR-MP1-B08": 0.5125,
+        "ALR-MP1-C06": 0.375,
+        "ALR-MP1-D04": 0.3,
+        "ALR-P3-001": 0.475,
+        "ALR-P3-002": 0.5625,
+        "ALR-P3-A06": 0.15,
+        "ALR-P3-A06b": 0.375,
+        "ALR-P3-B02": 0.325,
+        "ALR-P3-B05": 0.075,
+        "ALR-P3-C02": 0.425,
+        "ALR-P3-C07": 0.9625,
+        "ALR-P3-D07": 0.425
       }
     },
     {
@@ -2752,6 +3593,341 @@
         "ALR-P3-C02": 0.3125,
         "ALR-P3-C07": 0.4,
         "ALR-P3-D07": 0.3
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B contrastive [debias4-calib]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-contrastive|debias4-calib",
+      "mean_score": 0.35888888888888887,
+      "score_ci95": [
+        0.30083333333333334,
+        0.4172222222222222
+      ],
+      "action_correct": 10,
+      "action_acc": 0.2222222222222222,
+      "action_ci95": [
+        0.1111111111111111,
+        0.35555555555555557
+      ],
+      "action_ci95_clopper_pearson": [
+        0.11204593887713493,
+        0.370887552599488
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.4875,
+        "ALR-AHU2-C03": 0.4875,
+        "ALR-AHU2-D05": 0.5,
+        "ALR-AHU2-D08": 0.4625,
+        "ALR-CH6-001": 0.525,
+        "ALR-CH6-002": 0.7125,
+        "ALR-CH6-003": 0.5,
+        "ALR-CH6-004": 0.4875,
+        "ALR-CH6-A03": 0.325,
+        "ALR-CH6-A03b": 0.4,
+        "ALR-CH6-A07": 0.6375,
+        "ALR-CH6-B04": 0.575,
+        "ALR-CH6-B04b": 0.3625,
+        "ALR-CH6-B04c": 0.575,
+        "ALR-CH6-C05": 0.5125,
+        "ALR-CH6-D01": 0.6375,
+        "ALR-CH6-D03": 0.0,
+        "ALR-HYD1-A01": 0.775,
+        "ALR-HYD1-A08": 0.175,
+        "ALR-HYD1-B01": 0.075,
+        "ALR-HYD1-B06": 0.2875,
+        "ALR-HYD1-C01": 0.275,
+        "ALR-HYD1-C08": 0.375,
+        "ALR-HYD1-D06": 0.2625,
+        "ALR-MOT1-A02": 0.6125,
+        "ALR-MOT1-B02": 0.075,
+        "ALR-MOT1-B07": 0.175,
+        "ALR-MOT1-C04": 0.075,
+        "ALR-MOT1-D02": 0.275,
+        "ALR-MP1-001": 0.075,
+        "ALR-MP1-002": 0.3125,
+        "ALR-MP1-A05": 0.25,
+        "ALR-MP1-B03": 0.075,
+        "ALR-MP1-B08": 0.1125,
+        "ALR-MP1-C06": 0.575,
+        "ALR-MP1-D04": 0.1,
+        "ALR-P3-001": 0.325,
+        "ALR-P3-002": 0.4625,
+        "ALR-P3-A06": 0.3,
+        "ALR-P3-A06b": 0.325,
+        "ALR-P3-B02": 0.075,
+        "ALR-P3-B05": 0.175,
+        "ALR-P3-C02": 0.375,
+        "ALR-P3-C07": 0.4625,
+        "ALR-P3-D07": 0.525
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B contrastive [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-contrastive|nodebias",
+      "mean_score": 0.2713888888888889,
+      "score_ci95": [
+        0.2302777777777778,
+        0.3130555555555556
+      ],
+      "action_correct": 5,
+      "action_acc": 0.1111111111111111,
+      "action_ci95": [
+        0.022222222222222223,
+        0.2
+      ],
+      "action_ci95_clopper_pearson": [
+        0.037076661307191394,
+        0.2405358084955141
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.2375,
+        "ALR-AHU2-C03": 0.2375,
+        "ALR-AHU2-D05": 0.3625,
+        "ALR-AHU2-D08": 0.4,
+        "ALR-CH6-001": 0.45,
+        "ALR-CH6-002": 0.5625,
+        "ALR-CH6-003": 0.3625,
+        "ALR-CH6-004": 0.4875,
+        "ALR-CH6-A03": 0.075,
+        "ALR-CH6-A03b": 0.4,
+        "ALR-CH6-A07": 0.4625,
+        "ALR-CH6-B04": 0.075,
+        "ALR-CH6-B04b": 0.1125,
+        "ALR-CH6-B04c": 0.1125,
+        "ALR-CH6-C05": 0.2625,
+        "ALR-CH6-D01": 0.3375,
+        "ALR-CH6-D03": 0.3625,
+        "ALR-HYD1-A01": 0.425,
+        "ALR-HYD1-A08": 0.075,
+        "ALR-HYD1-B01": 0.1125,
+        "ALR-HYD1-B06": 0.15,
+        "ALR-HYD1-C01": 0.3125,
+        "ALR-HYD1-C08": 0.45,
+        "ALR-HYD1-D06": 0.4,
+        "ALR-MOT1-A02": 0.2625,
+        "ALR-MOT1-B02": 0.2125,
+        "ALR-MOT1-B07": 0.075,
+        "ALR-MOT1-C04": 0.175,
+        "ALR-MOT1-D02": 0.2125,
+        "ALR-MP1-001": 0.175,
+        "ALR-MP1-002": 0.4125,
+        "ALR-MP1-A05": 0.3625,
+        "ALR-MP1-B03": 0.1125,
+        "ALR-MP1-B08": 0.15,
+        "ALR-MP1-C06": 0.2625,
+        "ALR-MP1-D04": 0.1375,
+        "ALR-P3-001": 0.2625,
+        "ALR-P3-002": 0.6,
+        "ALR-P3-A06": 0.2,
+        "ALR-P3-A06b": 0.075,
+        "ALR-P3-B02": 0.175,
+        "ALR-P3-B05": 0.1125,
+        "ALR-P3-C02": 0.3125,
+        "ALR-P3-C07": 0.4,
+        "ALR-P3-D07": 0.3
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot-only [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-fewshot-only|nodebias",
+      "mean_score": 0.27055555555555555,
+      "score_ci95": [
+        0.2294375,
+        0.3119444444444444
+      ],
+      "action_correct": 5,
+      "action_acc": 0.1111111111111111,
+      "action_ci95": [
+        0.022222222222222223,
+        0.2
+      ],
+      "action_ci95_clopper_pearson": [
+        0.037076661307191394,
+        0.2405358084955141
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.2375,
+        "ALR-AHU2-C03": 0.2375,
+        "ALR-AHU2-D05": 0.4,
+        "ALR-AHU2-D08": 0.4,
+        "ALR-CH6-001": 0.375,
+        "ALR-CH6-002": 0.5625,
+        "ALR-CH6-003": 0.4,
+        "ALR-CH6-004": 0.4875,
+        "ALR-CH6-A03": 0.075,
+        "ALR-CH6-A03b": 0.4,
+        "ALR-CH6-A07": 0.4625,
+        "ALR-CH6-B04": 0.075,
+        "ALR-CH6-B04b": 0.1125,
+        "ALR-CH6-B04c": 0.075,
+        "ALR-CH6-C05": 0.2625,
+        "ALR-CH6-D01": 0.3375,
+        "ALR-CH6-D03": 0.4,
+        "ALR-HYD1-A01": 0.4625,
+        "ALR-HYD1-A08": 0.075,
+        "ALR-HYD1-B01": 0.075,
+        "ALR-HYD1-B06": 0.1125,
+        "ALR-HYD1-C01": 0.275,
+        "ALR-HYD1-C08": 0.375,
+        "ALR-HYD1-D06": 0.3625,
+        "ALR-MOT1-A02": 0.2625,
+        "ALR-MOT1-B02": 0.175,
+        "ALR-MOT1-B07": 0.275,
+        "ALR-MOT1-C04": 0.175,
+        "ALR-MOT1-D02": 0.375,
+        "ALR-MP1-001": 0.175,
+        "ALR-MP1-002": 0.4125,
+        "ALR-MP1-A05": 0.4,
+        "ALR-MP1-B03": 0.075,
+        "ALR-MP1-B08": 0.1125,
+        "ALR-MP1-C06": 0.225,
+        "ALR-MP1-D04": 0.3,
+        "ALR-P3-001": 0.225,
+        "ALR-P3-002": 0.5625,
+        "ALR-P3-A06": 0.2,
+        "ALR-P3-A06b": 0.075,
+        "ALR-P3-B02": 0.175,
+        "ALR-P3-B05": 0.075,
+        "ALR-P3-C02": 0.275,
+        "ALR-P3-C07": 0.3625,
+        "ALR-P3-D07": 0.225
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B zero-shot [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-zeroshot|nodebias",
+      "mean_score": 0.26805555555555555,
+      "score_ci95": [
+        0.22805555555555554,
+        0.30833333333333335
+      ],
+      "action_correct": 5,
+      "action_acc": 0.1111111111111111,
+      "action_ci95": [
+        0.022222222222222223,
+        0.2
+      ],
+      "action_ci95_clopper_pearson": [
+        0.037076661307191394,
+        0.2405358084955141
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.2375,
+        "ALR-AHU2-C03": 0.2375,
+        "ALR-AHU2-D05": 0.3625,
+        "ALR-AHU2-D08": 0.4,
+        "ALR-CH6-001": 0.375,
+        "ALR-CH6-002": 0.5625,
+        "ALR-CH6-003": 0.3625,
+        "ALR-CH6-004": 0.4875,
+        "ALR-CH6-A03": 0.075,
+        "ALR-CH6-A03b": 0.3625,
+        "ALR-CH6-A07": 0.5,
+        "ALR-CH6-B04": 0.1125,
+        "ALR-CH6-B04b": 0.1125,
+        "ALR-CH6-B04c": 0.1125,
+        "ALR-CH6-C05": 0.2625,
+        "ALR-CH6-D01": 0.3375,
+        "ALR-CH6-D03": 0.3625,
+        "ALR-HYD1-A01": 0.2625,
+        "ALR-HYD1-A08": 0.075,
+        "ALR-HYD1-B01": 0.275,
+        "ALR-HYD1-B06": 0.15,
+        "ALR-HYD1-C01": 0.3125,
+        "ALR-HYD1-C08": 0.4125,
+        "ALR-HYD1-D06": 0.4,
+        "ALR-MOT1-A02": 0.2625,
+        "ALR-MOT1-B02": 0.2125,
+        "ALR-MOT1-B07": 0.075,
+        "ALR-MOT1-C04": 0.175,
+        "ALR-MOT1-D02": 0.2125,
+        "ALR-MP1-001": 0.175,
+        "ALR-MP1-002": 0.4125,
+        "ALR-MP1-A05": 0.3625,
+        "ALR-MP1-B03": 0.075,
+        "ALR-MP1-B08": 0.1125,
+        "ALR-MP1-C06": 0.2625,
+        "ALR-MP1-D04": 0.1375,
+        "ALR-P3-001": 0.2625,
+        "ALR-P3-002": 0.6,
+        "ALR-P3-A06": 0.2375,
+        "ALR-P3-A06b": 0.075,
+        "ALR-P3-B02": 0.175,
+        "ALR-P3-B05": 0.1125,
+        "ALR-P3-C02": 0.3125,
+        "ALR-P3-C07": 0.4,
+        "ALR-P3-D07": 0.2625
+      }
+    },
+    {
+      "backend": "qwen Qwen2.5-0.5B few-shot [nodebias]",
+      "kind": "ablation",
+      "source": "qwen_eval_results_45.json:Qwen2.5-0.5B-Instruct|v2-fewshot|nodebias",
+      "mean_score": 0.2625,
+      "score_ci95": [
+        0.22194444444444447,
+        0.3044444444444444
+      ],
+      "action_correct": 5,
+      "action_acc": 0.1111111111111111,
+      "action_ci95": [
+        0.022222222222222223,
+        0.2
+      ],
+      "action_ci95_clopper_pearson": [
+        0.037076661307191394,
+        0.2405358084955141
+      ],
+      "per_alarm_scores": {
+        "ALR-AHU2-A04": 0.2375,
+        "ALR-AHU2-C03": 0.2375,
+        "ALR-AHU2-D05": 0.3625,
+        "ALR-AHU2-D08": 0.4,
+        "ALR-CH6-001": 0.4125,
+        "ALR-CH6-002": 0.6,
+        "ALR-CH6-003": 0.3625,
+        "ALR-CH6-004": 0.525,
+        "ALR-CH6-A03": 0.075,
+        "ALR-CH6-A03b": 0.3625,
+        "ALR-CH6-A07": 0.5,
+        "ALR-CH6-B04": 0.1125,
+        "ALR-CH6-B04b": 0.1125,
+        "ALR-CH6-B04c": 0.1125,
+        "ALR-CH6-C05": 0.2625,
+        "ALR-CH6-D01": 0.3375,
+        "ALR-CH6-D03": 0.3625,
+        "ALR-HYD1-A01": 0.2625,
+        "ALR-HYD1-A08": 0.075,
+        "ALR-HYD1-B01": 0.275,
+        "ALR-HYD1-B06": 0.15,
+        "ALR-HYD1-C01": 0.1125,
+        "ALR-HYD1-C08": 0.175,
+        "ALR-HYD1-D06": 0.4,
+        "ALR-MOT1-A02": 0.3,
+        "ALR-MOT1-B02": 0.2125,
+        "ALR-MOT1-B07": 0.075,
+        "ALR-MOT1-C04": 0.175,
+        "ALR-MOT1-D02": 0.2125,
+        "ALR-MP1-001": 0.175,
+        "ALR-MP1-002": 0.4125,
+        "ALR-MP1-A05": 0.3625,
+        "ALR-MP1-B03": 0.075,
+        "ALR-MP1-B08": 0.15,
+        "ALR-MP1-C06": 0.2625,
+        "ALR-MP1-D04": 0.1375,
+        "ALR-P3-001": 0.2625,
+        "ALR-P3-002": 0.6,
+        "ALR-P3-A06": 0.2,
+        "ALR-P3-A06b": 0.075,
+        "ALR-P3-B02": 0.2125,
+        "ALR-P3-B05": 0.1125,
+        "ALR-P3-C02": 0.3125,
+        "ALR-P3-C07": 0.4,
+        "ALR-P3-D07": 0.2625
       }
     }
   ],
@@ -3457,6 +4633,294 @@
       ],
       "action_diff": -0.11111111111111116,
       "p_holm_within_family": 0.29534912109375
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-0.5B zero-shot [nodebias]",
+      "b": "qwen Qwen2.5-0.5B zero-shot",
+      "diff": -0.10555555555555556,
+      "ci95": [
+        -0.16111111111111112,
+        -0.05111111111111111
+      ],
+      "p_signflip_exact": 0.0006971553038965794,
+      "wins_ties_losses": [
+        12,
+        4,
+        29
+      ],
+      "action_diff": -0.022222222222222227,
+      "p_holm_within_family": 0.003485776519482897
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-0.5B few-shot [nodebias]",
+      "b": "qwen Qwen2.5-0.5B few-shot",
+      "diff": -0.11666666666666667,
+      "ci95": [
+        -0.1733611111111111,
+        -0.060000000000000005
+      ],
+      "p_signflip_exact": 0.0003334923876536777,
+      "wins_ties_losses": [
+        12,
+        5,
+        28
+      ],
+      "action_diff": -0.022222222222222227,
+      "p_holm_within_family": 0.002334446713575744
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-0.5B few-shot-only [nodebias]",
+      "b": "qwen Qwen2.5-0.5B few-shot-only",
+      "diff": -0.1911111111111111,
+      "ci95": [
+        -0.2388888888888889,
+        -0.1433333333333333
+      ],
+      "p_signflip_exact": 5.795300239697099e-09,
+      "wins_ties_losses": [
+        5,
+        4,
+        36
+      ],
+      "action_diff": -0.2222222222222222,
+      "p_holm_within_family": 4.636240191757679e-08
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-0.5B contrastive [nodebias]",
+      "b": "qwen Qwen2.5-0.5B contrastive",
+      "diff": -0.08777777777777779,
+      "ci95": [
+        -0.1322222222222222,
+        -0.044444444444444446
+      ],
+      "p_signflip_exact": 0.000388886546716094,
+      "wins_ties_losses": [
+        9,
+        10,
+        26
+      ],
+      "action_diff": 0.0,
+      "p_holm_within_family": 0.002334446713575744
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-1.5B zero-shot [nodebias]",
+      "b": "qwen Qwen2.5-1.5B zero-shot",
+      "diff": 0.018055555555555554,
+      "ci95": [
+        -0.02861805555555555,
+        0.06555555555555555
+      ],
+      "p_signflip_exact": 0.46484681402216665,
+      "wins_ties_losses": [
+        20,
+        8,
+        17
+      ],
+      "action_diff": -0.06666666666666671,
+      "p_holm_within_family": 0.9296936280443333
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-1.5B few-shot [nodebias]",
+      "b": "qwen Qwen2.5-1.5B few-shot",
+      "diff": 0.05694444444444444,
+      "ci95": [
+        0.014166666666666666,
+        0.10166666666666666
+      ],
+      "p_signflip_exact": 0.01632357097696513,
+      "wins_ties_losses": [
+        22,
+        11,
+        12
+      ],
+      "action_diff": -0.0222222222222222,
+      "p_holm_within_family": 0.04897071293089539
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-1.5B few-shot-only [nodebias]",
+      "b": "qwen Qwen2.5-1.5B few-shot-only",
+      "diff": -0.004444444444444438,
+      "ci95": [
+        -0.029999999999999995,
+        0.021111111111111115
+      ],
+      "p_signflip_exact": 0.8002777099609375,
+      "wins_ties_losses": [
+        9,
+        26,
+        10
+      ],
+      "action_diff": 0.0,
+      "p_holm_within_family": 0.9296936280443333
+    },
+    {
+      "family": "qwen ablation: nodebias vs debias4",
+      "a": "qwen Qwen2.5-1.5B contrastive [nodebias]",
+      "b": "qwen Qwen2.5-1.5B contrastive",
+      "diff": 0.09000000000000001,
+      "ci95": [
+        0.0338888888888889,
+        0.14527777777777778
+      ],
+      "p_signflip_exact": 0.0036280900835663488,
+      "wins_ties_losses": [
+        28,
+        2,
+        15
+      ],
+      "action_diff": -0.04444444444444445,
+      "p_holm_within_family": 0.014512360334265395
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-0.5B zero-shot [debias4-calib]",
+      "b": "qwen Qwen2.5-0.5B zero-shot",
+      "diff": 0.11,
+      "ci95": [
+        0.03999305555555555,
+        0.17972916666666658
+      ],
+      "p_signflip_exact": 0.004154911235673353,
+      "wins_ties_losses": [
+        23,
+        8,
+        14
+      ],
+      "action_diff": 0.22222222222222224,
+      "p_holm_within_family": 0.02908437864971347
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-0.5B few-shot [debias4-calib]",
+      "b": "qwen Qwen2.5-0.5B few-shot",
+      "diff": 0.0663888888888889,
+      "ci95": [
+        -0.006388888888888885,
+        0.1388888888888889
+      ],
+      "p_signflip_exact": 0.08468237592205696,
+      "wins_ties_losses": [
+        23,
+        5,
+        17
+      ],
+      "action_diff": 0.19999999999999998,
+      "p_holm_within_family": 0.5080942555323418
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-0.5B few-shot-only [debias4-calib]",
+      "b": "qwen Qwen2.5-0.5B few-shot-only",
+      "diff": -0.003611111111111109,
+      "ci95": [
+        -0.035840277777777776,
+        0.030277777777777775
+      ],
+      "p_signflip_exact": 0.8442023265469061,
+      "wins_ties_losses": [
+        18,
+        1,
+        26
+      ],
+      "action_diff": -0.08888888888888888,
+      "p_holm_within_family": 1.0
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-0.5B contrastive [debias4-calib]",
+      "b": "qwen Qwen2.5-0.5B contrastive",
+      "diff": -0.00027777777777777924,
+      "ci95": [
+        -0.0625,
+        0.0636111111111111
+      ],
+      "p_signflip_exact": 1.0,
+      "wins_ties_losses": [
+        20,
+        0,
+        25
+      ],
+      "action_diff": 0.1111111111111111,
+      "p_holm_within_family": 1.0
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-1.5B zero-shot [debias4-calib]",
+      "b": "qwen Qwen2.5-1.5B zero-shot",
+      "diff": -0.0033333333333333314,
+      "ci95": [
+        -0.05305555555555556,
+        0.04694444444444446
+      ],
+      "p_signflip_exact": 0.9056331215956561,
+      "wins_ties_losses": [
+        22,
+        3,
+        20
+      ],
+      "action_diff": -0.15555555555555556,
+      "p_holm_within_family": 1.0
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-1.5B few-shot [debias4-calib]",
+      "b": "qwen Qwen2.5-1.5B few-shot",
+      "diff": 0.026388888888888885,
+      "ci95": [
+        -0.02055555555555556,
+        0.07333333333333333
+      ],
+      "p_signflip_exact": 0.28587962302390224,
+      "wins_ties_losses": [
+        25,
+        3,
+        17
+      ],
+      "action_diff": -0.08888888888888885,
+      "p_holm_within_family": 1.0
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-1.5B few-shot-only [debias4-calib]",
+      "b": "qwen Qwen2.5-1.5B few-shot-only",
+      "diff": -0.03305555555555555,
+      "ci95": [
+        -0.09277777777777778,
+        0.02472222222222222
+      ],
+      "p_signflip_exact": 0.2843721532490804,
+      "wins_ties_losses": [
+        28,
+        0,
+        17
+      ],
+      "action_diff": -0.22222222222222224,
+      "p_holm_within_family": 1.0
+    },
+    {
+      "family": "qwen ablation: debias4-calib vs debias4",
+      "a": "qwen Qwen2.5-1.5B contrastive [debias4-calib]",
+      "b": "qwen Qwen2.5-1.5B contrastive",
+      "diff": 0.0963888888888889,
+      "ci95": [
+        0.04972222222222223,
+        0.14055555555555557
+      ],
+      "p_signflip_exact": 0.00025220003203685337,
+      "wins_ties_losses": [
+        32,
+        2,
+        11
+      ],
+      "action_diff": 0.0222222222222222,
+      "p_holm_within_family": 0.002017600256294827
     },
     {
       "family": "qwen model size (zero-shot)",

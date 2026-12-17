@@ -146,7 +146,7 @@ uv run pytest src/jev/tests/test_qwen_backend.py -v   # stub scorer, no model do
 
 ## Results on the 45-alarm test set
 
-The team expanded the benchmark from 8 to 45 test alarms, including rule-breaking categories A–D, with a separate 8-alarm few-shot pool so the few-shot examples are no longer the test answers (`src/couchdb/scenarios_data/shared/alert/split.json`). Every Qwen-family model and prompt variant was re-run on the 45 alarms (the 8-alarm calibration and no-debias ablations were not repeated), and every post-hoc analysis (councils, cascades, calibration, escalation gate, cross-team council, significance) was regenerated:
+The team expanded the benchmark from 8 to 45 test alarms, including rule-breaking categories A–D, with a separate 8-alarm few-shot pool so the few-shot examples are no longer the test answers (`src/couchdb/scenarios_data/shared/alert/split.json`). Every Qwen-family model and prompt variant was re-run on the 45 alarms, the no-debias and calibration ablations were repeated for 0.5B and 1.5B ([below](#ablations-on-45-alarms-debiasing-and-calibration)), and every post-hoc analysis (councils, cascades, calibration, escalation gate, cross-team council, significance) was regenerated:
 
 - **On a GPU:** Qwen2.5-1.5B and 3B (NVIDIA L4, CUDA).
 - **On a 16 GB M4 Mac:** Qwen2.5-0.5B, Qwen3-Reranker-0.6B (MPS) and the ModernBERT NLI model (CPU). These runs used a memory watchdog and capped threads.
@@ -198,7 +198,7 @@ For reference on the same 45 alarms: Jev zero-shot 0.766 (29/45), Strands zero-s
 | `cascade(1.5B→3B, τ=0.6)` few-shot | 0.563 | 23/45 | The 8-alarm headline (0.792 there); −0.028 vs 3B few-shot alone (p = 0.27) |
 
 - **The cascade no longer helps.** On the 8 alarms, 1.5B→3B at τ = 0.6 few-shot was the best Qwen configuration (0.792). On the 45 alarms the same cascade is 0.563. The best in-sample τ for 1.5B→3B zero-shot is 0.70, which defers all 45 alarms, so it is just 3B. Across all 12 cascades into 3B, no τ beats running 3B on every alarm by more than 0.006. With τ chosen leave-one-alarm-out, 8 of 12 fall below 3B alone, 3 tie and 1 gains +0.006. Under leave-one-alarm-out selection of τ the 1.5B→3B zero-shot cascade scores 0.566, below 3B alone (0.599).
-- **Small-model confidence does not separate right from wrong.** 3B zero-shot has a confidence AUROC of 0.25 on the action question: its confident answers are more often wrong than right. That is why a confidence-gated cascade or escalation gate cannot help much. Single Qwen models can auto-resolve at most 5 of 45 alarms at ≥ 75% accuracy (1.5B contrastive, τ = 0.7); 3B cannot auto-resolve any at that accuracy.
+- **Small-model confidence does not separate right from wrong.** 3B zero-shot has a confidence AUROC of 0.25 on the action question: its confident answers are more often wrong than right. That is why a confidence-gated cascade or escalation gate cannot help much. Single Qwen models with the standard debias ×4 setup can auto-resolve at most 5 of 45 alarms at ≥ 75% accuracy (1.5B contrastive, τ = 0.7); 3B cannot auto-resolve any at that accuracy. The one exception is an ablation run, 1.5B few-shot without debiasing, which auto-resolves 11/45 at 82% accuracy (τ = 0.85, confidence AUROC 0.81), with τ picked on the same 45 alarms.
 - **Councils improve calibration more than accuracy.** Averaging models cuts ECE (3B zero-shot 0.336 → council with 0.5B and the reranker 0.108), but the score gain is not significant.
 
 ### What changed from the 8 alarms
@@ -207,6 +207,31 @@ For reference on the same 45 alarms: Jev zero-shot 0.766 (29/45), Strands zero-s
 - **Size matters up to 1.5B, then flattens.** 1.5B beats 0.5B by +0.188 (p < 0.001). 3B beats 1.5B by only +0.037 (CI [−0.022, +0.099], p = 0.25).
 - **Few-shot is not uniformly worse.** Few-shot hurts 1.5B (−0.031, p < 0.001). It is neutral for 3B (−0.008, p = 0.45) and 0.5B. Few-shot-only (examples without decision rules) is the one prompt that clearly helps 0.5B (+0.088, p = 0.001). Contrastive pairs hurt 1.5B badly (−0.121, p < 0.001).
 - **Leakage explains the 8-alarm optimism.** On 8 alarms the few-shot examples were the test answers. 3B few-shot went from 0.752 there to 0.591 here.
+
+### Ablations on 45 alarms: debiasing and calibration
+
+The 8-alarm ablations, repeated on the 45 alarms for every prompt variant. "No debias" scores each choice question in one option order (`--perms 1 --tag nodebias`). "+ calib" adds contextual calibration on top of the 4-permutation debiasing (`--calibrate --tag debias4-calib`). All 16 ablation runs were made on the 16 GB Mac (MPS). Δ is against the debias ×4 run of the same model and prompt; ✱ marks a difference that survives Holm correction across the 8 comparisons of its ablation family (exact paired sign-flip test, [`results/significance_45.md`](../results/significance_45.md)).
+
+| Model | Variant | Debias ×4 | No debias (Δ) | Debias ×4 + calib (Δ) |
+|---|---|---|---|---|
+| 0.5B | zero-shot | 0.374, 6/45 | 0.268, 5/45 (−0.106 ✱) | **0.484, 16/45** (+0.110 ✱) |
+| 0.5B | few-shot | 0.379, 6/45 | 0.263, 5/45 (−0.117 ✱) | 0.446, 15/45 (+0.066) |
+| 0.5B | few-shot-only | 0.462, 15/45 | 0.271, 5/45 (−0.191 ✱) | 0.458, 11/45 (−0.004) |
+| 0.5B | contrastive | 0.359, 5/45 | 0.271, 5/45 (−0.088 ✱) | 0.359, 10/45 (−0.000) |
+| 1.5B | zero-shot | 0.562, 25/45 | 0.580, 22/45 (+0.018) | 0.558, 18/45 (−0.003) |
+| 1.5B | few-shot | 0.531, 22/45 | **0.588, 21/45** (+0.057 ✱) | 0.557, 18/45 (+0.026) |
+| 1.5B | few-shot-only | 0.562, 16/45 | 0.558, 16/45 (−0.004) | 0.529, 6/45 (−0.033) |
+| 1.5B | contrastive | 0.441, 19/45 | 0.531, 17/45 (+0.090 ✱) | 0.538, 20/45 (+0.096 ✱) |
+
+```bash
+python src/evaluation/qwen_eval.py --all --models Qwen/Qwen2.5-0.5B-Instruct Qwen/Qwen2.5-1.5B-Instruct --variants v2-zeroshot v2-fewshot v2-fewshot-only v2-contrastive --perms 1 --tag nodebias
+python src/evaluation/qwen_eval.py --all --models Qwen/Qwen2.5-0.5B-Instruct Qwen/Qwen2.5-1.5B-Instruct --variants v2-zeroshot v2-fewshot v2-fewshot-only v2-contrastive --calibrate --tag debias4-calib
+```
+
+- **0.5B is dominated by its default answer, and calibration is what breaks it.** Without debiasing, 0.5B answers `ignore` on all 45 alarms in every prompt (5/45 actions). With debiasing alone it still gives one action for every alarm in zero-shot (`alert_human`, 6/45). Contextual calibration is the only change that makes it discriminate: zero-shot goes from 6/45 to 16/45 actions and from 0.374 to 0.484 (Holm p = 0.03), and ECE falls from 0.148 to 0.069.
+- **For 1.5B, debiasing no longer pays on 45 alarms.** On 8 alarms it added +0.04 to +0.07. Here, no-debias is higher in three prompts, significantly so for few-shot (+0.057) and contrastive (+0.090). In those two prompts the gain comes mostly from the two yes/no questions (+0.034 and +0.076 of score), while action accuracy is equal or lower in every prompt (by up to 3 alarms). A likely reason is that averaging the two yes/no orders moves P(yes) closer to the fixed 0.5 threshold, so more answers flip; a tuned yes/no threshold would test this. Device caveat: the 1.5B ablations ran on MPS and their debias ×4 baselines on the L4; on the same device (MPS) 1.5B zero-shot is 0.555 with debiasing and 0.580 without.
+- **Calibration fixes confidence more reliably than accuracy.** It cuts ECE in three of four 1.5B prompts (zero-shot 0.214 → 0.107; few-shot-only is flat, 0.242 → 0.252), cuts zero-shot Brier from 0.775 to 0.580, and raises 1.5B zero-shot confidence AUROC from 0.58 to 0.79. But it lowers 1.5B action accuracy in three of four prompts (zero-shot 25 → 18), it doubles the scoring work, and only two of eight score changes are significant.
+- **Nothing here changes the ranking.** The best ablation run, 1.5B few-shot without debiasing (0.588), is still below 3B zero-shot (0.599) and well below Jev (0.766). These ablations were chosen on the 8 alarms, not on the 45, so they are not selected in-sample; the per-cell comparisons are still 16 tests on 45 alarms, so read single ✱ cells with care.
 
 ### Cross-team council on 45 alarms
 
@@ -309,4 +334,4 @@ The **1.5B→3B cascade at τ=0.6 scores 0.792**, the highest of the Qwen config
 - **Sample size.** The legacy section rests on 8 alarms (48 decisions), where one alarm moves the mean by up to 0.125. The 45-alarm section (270 decisions) has mean-score CIs of about ±0.05 and supersedes it; treat the 8-alarm numbers as historical.
 - **Latency mixes hardware.** On the 45 alarms, 1.5B/3B ran on an NVIDIA L4 (0.3–0.8 s/alarm) and 0.5B, the reranker and NLI on a 16 GB M4 Mac (MPS ~1–2.6 s/alarm; NLI on CPU ~20+ s). The 8-alarm runs were all on a memory-constrained Mac. Compare latency within a device, not across.
 - **Yes/No threshold.** `covered_by_wo` and `same_root_cause` use a fixed P(yes) ≥ 0.5. The threshold has not been tuned per question or per model.
-- **Not yet measured or incomplete:** Qwen3-4B-Instruct-2507, Granite-4.0-micro and Phi-4-mini are wired up (`hf:<model-id>`) but have not been run. On the 45 alarms, NLI was run zero-shot only, and contextual calibration / no-debias ablations were not repeated (they were 8-alarm ablations). Councils and cascades are post-hoc only.
+- **Not yet measured or incomplete:** Qwen3-4B-Instruct-2507, Granite-4.0-micro and Phi-4-mini are wired up (`hf:<model-id>`) but have not been run. On the 45 alarms, NLI was run zero-shot only, and the no-debias / calibration ablations cover 0.5B and 1.5B but not 3B (its baselines ran on an L4; 3B does not fit comfortably on the 16 GB Mac with calibration's extra pass). Councils and cascades are post-hoc only.

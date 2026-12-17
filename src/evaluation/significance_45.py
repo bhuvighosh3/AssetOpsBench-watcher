@@ -42,6 +42,7 @@ SEED = 20261215
 N_BOOT = 10_000
 TAUS = [round(0.30 + 0.05 * i, 2) for i in range(13)]  # 0.30 .. 0.90
 YES_T = 0.5
+ABLATION_TAGS = ("nodebias", "debias4-calib")
 
 GROUND_TRUTHS = load_triage_dataset(split="test")["ground_truths"]
 ALARMS = sorted(GROUND_TRUTHS)
@@ -135,8 +136,12 @@ def load_backends():
             label = f"reranker {model} {VAR_LABEL[var]}"
         else:
             label = f"qwen {_short(model)} {VAR_LABEL[var]}" + ("" if tag == "debias4" else f" [{tag}]")
-        rows[label] = _row(v["results"], v["summary"]["avg_weighted_score"], "qwen_eval_results_45.json:" + key, "single")
+        # nodebias / calibration runs are ablations of a debias4 run, not separate backends:
+        # they get their own test family and stay out of the "every other backend" family.
+        kind = "ablation" if tag in ABLATION_TAGS else "single"
+        rows[label] = _row(v["results"], v["summary"]["avg_weighted_score"], "qwen_eval_results_45.json:" + key, kind)
         rows[label]["qwen_key"] = key
+        rows[label]["device"] = str(v["summary"].get("device", "?"))
         qres[key] = rescore(v["results"])
         params[key] = v["summary"].get("params_b", 0.0)
     return rows, qres, params
@@ -214,6 +219,13 @@ def main() -> None:
         if rows[a]["scores"] == rows[b]["scores"] and rows[a]["action"] == rows[b]["action"]:
             notes.append(f"'{a}' and '{b}' have identical per-alarm scores and actions on all {N} alarms; "
                          "they are one data point, not two.")
+    for label, r in rows.items():
+        if r["kind"] == "ablation":
+            base = rows.get(label.rsplit(" [", 1)[0])
+            if base and base.get("device") != r.get("device"):
+                notes.append(f"'{label}' ran on {r['device']} but its debias4 baseline ran on {base.get('device')}; "
+                             "a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the "
+                             "device effect is small but not zero.")
 
     # Qwen causal-LM runs (debias4) grouped by variant, for councils and cascades.
     groups: dict[str, list[str]] = {}
@@ -330,6 +342,12 @@ def main() -> None:
             a, b = f"qwen Qwen2.5-{m} {v}", f"qwen Qwen2.5-{m} zero-shot"
             if a in rows and b in rows:
                 pairs.append(("qwen prompt variant vs zero-shot", a, b))
+    for tag in ABLATION_TAGS:
+        for m in ("0.5B", "1.5B", "3B"):
+            for v in ("zero-shot", "few-shot", "few-shot-only", "contrastive"):
+                a, b = f"qwen Qwen2.5-{m} {v} [{tag}]", f"qwen Qwen2.5-{m} {v}"
+                if a in rows and b in rows:
+                    pairs.append((f"qwen ablation: {tag} vs debias4", a, b))
     for m_small, m_big in (("0.5B", "1.5B"), ("1.5B", "3B"), ("0.5B", "3B")):
         a, b = f"qwen Qwen2.5-{m_big} zero-shot", f"qwen Qwen2.5-{m_small} zero-shot"
         if a in rows and b in rows:
