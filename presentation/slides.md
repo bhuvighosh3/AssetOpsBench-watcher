@@ -872,6 +872,68 @@ Strands: **0.858** (8 alarms) → **0.720** (45 alarms) after train/test split. 
 
 ---
 
+# Experiment Tracking
+
+## Static dashboard — no W&B needed, all results in `results/`
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px">
+
+<div>
+
+<div style="padding:10px 14px;background:#e0ecf5;border-radius:8px;border-left:4px solid #006EB8;margin-bottom:8px">
+<div style="font-size:0.75rem;font-weight:700;color:#0f2b46;margin-bottom:4px">Dashboard</div>
+<div style="font-size:0.6rem;line-height:1.4">
+
+Interactive HTML dashboard at `results/dashboard/index.html` — open in any browser, no server needed. Includes leaderboard, training curves, system metrics, optimization benchmarks, and calibration charts.
+
+</div>
+</div>
+
+<div style="padding:10px 14px;background:#dceef9;border-radius:8px;border-left:4px solid #1565a8;margin-bottom:8px">
+<div style="font-size:0.75rem;font-weight:700;color:#0f2b46;margin-bottom:4px">What we log per run</div>
+<div style="font-size:0.58rem;line-height:1.5">
+
+- **Model config:** backend type, model size, prompting variant
+- **Training curves:** val loss, per-head accuracy by epoch (Laya)
+- **System metrics:** GPU memory, latency/alarm, throughput
+- **Scores:** weighted score, action accuracy, per-field breakdown
+- **Calibration:** ECE, Brier score, confidence distributions
+- **Significance:** bootstrap CIs, paired sign-flip p-values
+
+</div>
+</div>
+
+</div>
+
+<div>
+
+<div style="padding:10px 14px;background:#0f2b46;border-radius:8px;margin-bottom:8px">
+<div style="font-size:0.75rem;font-weight:700;color:white;margin-bottom:4px">Run tags</div>
+<div style="font-size:0.58rem;line-height:1.5;color:#c5dced">
+
+<span style="background:#065f46;color:#d1fae5;padding:2px 8px;border-radius:10px;font-weight:600">optimized</span> Councils, typed decision models<br/>
+<span style="background:#92400e;color:#fef3c7;padding:2px 8px;border-radius:10px;font-weight:600;margin-top:4px;display:inline-block">baseline</span> Rule baselines (deterministic anchors)<br/>
+<span style="background:#991b1b;color:#fee2e2;padding:2px 8px;border-radius:10px;font-weight:600;margin-top:4px;display:inline-block">failed</span> Laya fine-tuning (domain gap)<br/>
+<span style="background:#3730a3;color:#e0e7ff;padding:2px 8px;border-radius:10px;font-weight:600;margin-top:4px;display:inline-block">degraded</span> Few-shot hurt performance
+
+</div>
+</div>
+
+<div style="padding:10px 14px;background:#f1f5f9;border-radius:8px;border-left:4px solid #94a3b8">
+<div style="font-size:0.75rem;font-weight:700;color:#0f2b46;margin-bottom:4px">Result files</div>
+<div style="font-size:0.55rem;line-height:1.5">
+
+Each eval script writes structured JSON to `results/` — per-alarm predictions, probabilities, and scores. Files named by backend: `strands_v2_results_45.json`, `jev_eval_results.json`, `team_council_45.json`, etc. Markdown reports: `significance.md`, `qwen_report.md`, `team_council_45.md`.
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+---
+
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg, #0f2b46 0%, #1a4a6e 50%, #006EB8 100%);padding:2rem">
 
 <div style="font-size:2.5rem;font-weight:700;color:white;font-family:'Times New Roman',serif">Questions</div>
