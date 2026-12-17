@@ -2143,6 +2143,2020 @@
       "confidence_auroc": 0.628
     }
   },
+  "Qwen2.5-0.5B-Instruct|v2-zeroshot|nodebias": {
+    "avg_weighted_score": 0.2681,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.3111,
+      "failure_code": 0.0,
+      "urgency": 0.6611,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.816,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2,
+      "mean_confidence": 0.6275,
+      "ece": 0.4275,
+      "brier": 0.9813
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 38,
+          "auto_accuracy": 0.132,
+          "system_action_accuracy": 0.267,
+          "cost_per_alarm": 0.047
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 21,
+          "auto_accuracy": 0.19,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.16
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 8,
+          "auto_accuracy": 0.125,
+          "system_action_accuracy": 0.844,
+          "cost_per_alarm": 0.247
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.65
+    }
+  },
+  "Qwen2.5-0.5B-Instruct|v2-fewshot|nodebias": {
+    "avg_weighted_score": 0.2625,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.2667,
+      "failure_code": 0.0,
+      "urgency": 0.6833,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.812,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2037,
+      "mean_confidence": 0.6313,
+      "ece": 0.4276,
+      "brier": 0.9726
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.122,
+          "system_action_accuracy": 0.2,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 22,
+          "auto_accuracy": 0.182,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.153
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.911,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.708
+    }
+  },
+  "Qwen2.5-0.5B-Instruct|v2-fewshot-only|nodebias": {
+    "avg_weighted_score": 0.2706,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.3778,
+      "failure_code": 0.0,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.557,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2111,
+      "mean_confidence": 0.6723,
+      "ece": 0.4612,
+      "brier": 1.0398
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.116,
+          "system_action_accuracy": 0.156,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 19,
+          "auto_accuracy": 0.211,
+          "system_action_accuracy": 0.667,
+          "cost_per_alarm": 0.173
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 4,
+          "auto_accuracy": 0.25,
+          "system_action_accuracy": 0.933,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.698
+    }
+  },
+  "Qwen2.5-0.5B-Instruct|v2-contrastive|nodebias": {
+    "avg_weighted_score": 0.2714,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.3111,
+      "failure_code": 0.0,
+      "urgency": 0.6833,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 1.196,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2148,
+      "mean_confidence": 0.627,
+      "ece": 0.4122,
+      "brier": 0.9988
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.114,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 26,
+          "auto_accuracy": 0.154,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.127
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.0,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.71
+    }
+  },
+  "Qwen2.5-0.5B-Instruct|v2-zeroshot|debias4-calib": {
+    "avg_weighted_score": 0.4836,
+    "action_correct": 16,
+    "per_field_avg": {
+      "action": 0.3556,
+      "failure_mode": 0.4222,
+      "failure_code": 0.3778,
+      "urgency": 0.5944,
+      "covered_by_wo": 0.8444,
+      "same_root_cause": 0.3778
+    },
+    "avg_latency_s": 2.552,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4111,
+      "mean_confidence": 0.4034,
+      "ece": 0.0688,
+      "brier": 0.6733
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.286,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.344
+    }
+  },
+  "Qwen2.5-0.5B-Instruct|v2-fewshot|debias4-calib": {
+    "avg_weighted_score": 0.4456,
+    "action_correct": 15,
+    "per_field_avg": {
+      "action": 0.3333,
+      "failure_mode": 0.4444,
+      "failure_code": 0.3778,
+      "urgency": 0.5778,
+      "covered_by_wo": 0.6444,
+      "same_root_cause": 0.3333
+    },
+    "avg_latency_s": 2.581,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.3741,
+      "mean_confidence": 0.4219,
+      "ece": 0.1359,
+      "brier": 0.6975
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 31,
+          "auto_accuracy": 0.29,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.093
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.418
+    }
+  },
+  "Qwen2.5-0.5B-Instruct|v2-fewshot-only|debias4-calib": {
+    "avg_weighted_score": 0.4581,
+    "action_correct": 11,
+    "per_field_avg": {
+      "action": 0.2444,
+      "failure_mode": 0.4222,
+      "failure_code": 0.4889,
+      "urgency": 0.7722,
+      "covered_by_wo": 0.5556,
+      "same_root_cause": 0.4
+    },
+    "avg_latency_s": 2.047,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4148,
+      "mean_confidence": 0.4611,
+      "ece": 0.0835,
+      "brier": 0.6586
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.244,
+          "system_action_accuracy": 0.244,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 38,
+          "auto_accuracy": 0.211,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.047
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.0,
+          "system_action_accuracy": 0.844,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 1,
+          "auto_accuracy": 0.0,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.484
+    }
+  },
+  "Qwen2.5-0.5B-Instruct|v2-contrastive|debias4-calib": {
+    "avg_weighted_score": 0.3589,
+    "action_correct": 10,
+    "per_field_avg": {
+      "action": 0.2222,
+      "failure_mode": 0.4,
+      "failure_code": 0.2667,
+      "urgency": 0.5333,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.6
+    },
+    "avg_latency_s": 3.847,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.3111,
+      "mean_confidence": 0.3886,
+      "ece": 0.1268,
+      "brier": 0.6895
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.222,
+          "system_action_accuracy": 0.222,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 1,
+          "auto_accuracy": 0.0,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.424
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-zeroshot|nodebias": {
+    "avg_weighted_score": 0.5753,
+    "action_correct": 22,
+    "per_field_avg": {
+      "action": 0.4889,
+      "failure_mode": 0.4,
+      "failure_code": 0.6222,
+      "urgency": 0.5833,
+      "covered_by_wo": 0.7778,
+      "same_root_cause": 0.7556
+    },
+    "avg_latency_s": 2.317,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5222,
+      "mean_confidence": 0.7722,
+      "ece": 0.2521,
+      "brier": 0.6935
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.489,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.489,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.477,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.488,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.533,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.538,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.583,
+          "system_action_accuracy": 0.667,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 33,
+          "auto_accuracy": 0.606,
+          "system_action_accuracy": 0.711,
+          "cost_per_alarm": 0.08
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 29,
+          "auto_accuracy": 0.655,
+          "system_action_accuracy": 0.778,
+          "cost_per_alarm": 0.107
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 25,
+          "auto_accuracy": 0.64,
+          "system_action_accuracy": 0.8,
+          "cost_per_alarm": 0.133
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 20,
+          "auto_accuracy": 0.7,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.167
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.857,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.8,
+        "auto_resolved": 7,
+        "auto_accuracy": 0.857,
+        "system_action_accuracy": 0.978,
+        "cost_per_alarm": 0.253
+      },
+      "confidence_auroc": 0.757
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-fewshot|nodebias": {
+    "avg_weighted_score": 0.5878,
+    "action_correct": 21,
+    "per_field_avg": {
+      "action": 0.4667,
+      "failure_mode": 0.4444,
+      "failure_code": 0.6667,
+      "urgency": 0.5333,
+      "covered_by_wo": 0.8,
+      "same_root_cause": 0.8222
+    },
+    "avg_latency_s": 2.377,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5407,
+      "mean_confidence": 0.7871,
+      "ece": 0.2463,
+      "brier": 0.7029
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.467,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.467,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.467,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.488,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.488,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.488,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.488,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.525,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 37,
+          "auto_accuracy": 0.568,
+          "system_action_accuracy": 0.644,
+          "cost_per_alarm": 0.053
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 33,
+          "auto_accuracy": 0.636,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.08
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.643,
+          "system_action_accuracy": 0.778,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 23,
+          "auto_accuracy": 0.652,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.147
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 11,
+          "auto_accuracy": 0.818,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.227
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 3,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.28
+        }
+      ],
+      "best": {
+        "tau": 0.85,
+        "auto_resolved": 11,
+        "auto_accuracy": 0.818,
+        "system_action_accuracy": 0.956,
+        "cost_per_alarm": 0.227
+      },
+      "confidence_auroc": 0.815
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-fewshot-only|nodebias": {
+    "avg_weighted_score": 0.5578,
+    "action_correct": 16,
+    "per_field_avg": {
+      "action": 0.3556,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4889,
+      "urgency": 0.4222,
+      "covered_by_wo": 0.8667,
+      "same_root_cause": 0.9556
+    },
+    "avg_latency_s": 1.607,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5407,
+      "mean_confidence": 0.9086,
+      "ece": 0.3678,
+      "brier": 0.7691
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.372,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.013
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.545
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-contrastive|nodebias": {
+    "avg_weighted_score": 0.5311,
+    "action_correct": 17,
+    "per_field_avg": {
+      "action": 0.3778,
+      "failure_mode": 0.4222,
+      "failure_code": 0.6889,
+      "urgency": 0.4889,
+      "covered_by_wo": 0.7111,
+      "same_root_cause": 0.6889
+    },
+    "avg_latency_s": 3.349,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4889,
+      "mean_confidence": 0.7884,
+      "ece": 0.3043,
+      "brier": 0.7432
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.386,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.415,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.472,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 31,
+          "auto_accuracy": 0.516,
+          "system_action_accuracy": 0.667,
+          "cost_per_alarm": 0.093
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 19,
+          "auto_accuracy": 0.579,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.173
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 4,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.8,
+        "auto_resolved": 4,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.273
+      },
+      "confidence_auroc": 0.806
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-zeroshot|debias4-calib": {
+    "avg_weighted_score": 0.5617,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4667,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.8667
+    },
+    "avg_latency_s": 7.612,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5148,
+      "mean_confidence": 0.6214,
+      "ece": 0.1066,
+      "brier": 0.5804
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.462,
+          "system_action_accuracy": 0.533,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.647,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.667,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.794
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-fewshot|debias4-calib": {
+    "avg_weighted_score": 0.5572,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5556,
+      "failure_code": 0.4667,
+      "urgency": 0.5222,
+      "covered_by_wo": 0.8,
+      "same_root_cause": 0.7778
+    },
+    "avg_latency_s": 7.335,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5111,
+      "mean_confidence": 0.6295,
+      "ece": 0.1183,
+      "brier": 0.5824
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.429,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.486,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 15,
+          "auto_accuracy": 0.6,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.2
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.7,
+        "auto_resolved": 1,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.293
+      },
+      "confidence_auroc": 0.78
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-fewshot-only|debias4-calib": {
+    "avg_weighted_score": 0.5292,
+    "action_correct": 6,
+    "per_field_avg": {
+      "action": 0.1333,
+      "failure_mode": 0.4889,
+      "failure_code": 0.4667,
+      "urgency": 0.6611,
+      "covered_by_wo": 0.9333,
+      "same_root_cause": 0.8889
+    },
+    "avg_latency_s": 5.668,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5,
+      "mean_confidence": 0.7515,
+      "ece": 0.2515,
+      "brier": 0.6255
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.14,
+          "system_action_accuracy": 0.178,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.171,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.353,
+          "system_action_accuracy": 0.756,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.897
+    }
+  },
+  "Qwen2.5-1.5B-Instruct|v2-contrastive|debias4-calib": {
+    "avg_weighted_score": 0.5383,
+    "action_correct": 20,
+    "per_field_avg": {
+      "action": 0.4444,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4889,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.4889
+    },
+    "avg_latency_s": 8.526,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4593,
+      "mean_confidence": 0.6102,
+      "ece": 0.1514,
+      "brier": 0.5983
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.419,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.439,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.436,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.472,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 18,
+          "auto_accuracy": 0.556,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.18
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.714,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 3,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.28
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.75,
+        "auto_resolved": 3,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.28
+      },
+      "confidence_auroc": 0.658
+    }
+  },
   "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-zeroshot|debias4": {
     "avg_weighted_score": 0.575,
     "action_correct": 25,
@@ -7747,6 +9761,1022 @@
       ],
       "best": null,
       "confidence_auroc": 0.681
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-zeroshot|nodebias": {
+    "avg_weighted_score": 0.5561,
+    "action_correct": 22,
+    "per_field_avg": {
+      "action": 0.4889,
+      "failure_mode": 0.4,
+      "failure_code": 0.6222,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.8667,
+      "same_root_cause": 0.4222
+    },
+    "avg_latency_s": 3.133,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4852,
+      "mean_confidence": 0.5351,
+      "ece": 0.174,
+      "brier": 0.6701
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.489,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.489,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.537,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 32,
+          "auto_accuracy": 0.625,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.087
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 23,
+          "auto_accuracy": 0.696,
+          "system_action_accuracy": 0.844,
+          "cost_per_alarm": 0.147
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 6,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 4,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 3,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.28
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 2,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.5,
+        "auto_resolved": 6,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.26
+      },
+      "confidence_auroc": 0.83
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-fewshot|nodebias": {
+    "avg_weighted_score": 0.5558,
+    "action_correct": 22,
+    "per_field_avg": {
+      "action": 0.4889,
+      "failure_mode": 0.4222,
+      "failure_code": 0.6444,
+      "urgency": 0.55,
+      "covered_by_wo": 0.8667,
+      "same_root_cause": 0.4
+    },
+    "avg_latency_s": 3.189,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4815,
+      "mean_confidence": 0.5519,
+      "ece": 0.1547,
+      "brier": 0.6774
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.489,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.489,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.489,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.537,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 32,
+          "auto_accuracy": 0.625,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.087
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 19,
+          "auto_accuracy": 0.789,
+          "system_action_accuracy": 0.911,
+          "cost_per_alarm": 0.173
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 4,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 4,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 4,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 2,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.5,
+        "auto_resolved": 19,
+        "auto_accuracy": 0.789,
+        "system_action_accuracy": 0.911,
+        "cost_per_alarm": 0.173
+      },
+      "confidence_auroc": 0.862
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-fewshot-only|nodebias": {
+    "avg_weighted_score": 0.5522,
+    "action_correct": 16,
+    "per_field_avg": {
+      "action": 0.3556,
+      "failure_mode": 0.5111,
+      "failure_code": 0.4889,
+      "urgency": 0.4444,
+      "covered_by_wo": 0.9556,
+      "same_root_cause": 0.7778
+    },
+    "avg_latency_s": 2.164,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5259,
+      "mean_confidence": 0.612,
+      "ece": 0.1588,
+      "brier": 0.6951
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.356,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.933,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.442
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-contrastive|nodebias": {
+    "avg_weighted_score": 0.5267,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.4222,
+      "failure_code": 0.6889,
+      "urgency": 0.4889,
+      "covered_by_wo": 0.8667,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 4.544,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.463,
+      "mean_confidence": 0.5544,
+      "ece": 0.1838,
+      "brier": 0.6961
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.419,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 37,
+          "auto_accuracy": 0.459,
+          "system_action_accuracy": 0.556,
+          "cost_per_alarm": 0.053
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 24,
+          "auto_accuracy": 0.458,
+          "system_action_accuracy": 0.711,
+          "cost_per_alarm": 0.14
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 4,
+          "auto_accuracy": 0.75,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.55,
+        "auto_resolved": 4,
+        "auto_accuracy": 0.75,
+        "system_action_accuracy": 0.978,
+        "cost_per_alarm": 0.273
+      },
+      "confidence_auroc": 0.679
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-zeroshot|debias4-calib": {
+    "avg_weighted_score": 0.5697,
+    "action_correct": 19,
+    "per_field_avg": {
+      "action": 0.4222,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4667,
+      "urgency": 0.5833,
+      "covered_by_wo": 0.7556,
+      "same_root_cause": 0.8667
+    },
+    "avg_latency_s": 10.164,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5259,
+      "mean_confidence": 0.4796,
+      "ece": 0.1151,
+      "brier": 0.5664
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.422,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.422,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.429,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 33,
+          "auto_accuracy": 0.515,
+          "system_action_accuracy": 0.644,
+          "cost_per_alarm": 0.08
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 9,
+          "auto_accuracy": 0.667,
+          "system_action_accuracy": 0.933,
+          "cost_per_alarm": 0.24
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.759
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-fewshot|debias4-calib": {
+    "avg_weighted_score": 0.5717,
+    "action_correct": 19,
+    "per_field_avg": {
+      "action": 0.4222,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4667,
+      "urgency": 0.5667,
+      "covered_by_wo": 0.8,
+      "same_root_cause": 0.8444
+    },
+    "avg_latency_s": 9.916,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5333,
+      "mean_confidence": 0.4823,
+      "ece": 0.1292,
+      "brier": 0.5706
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.422,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.422,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.429,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 32,
+          "auto_accuracy": 0.531,
+          "system_action_accuracy": 0.667,
+          "cost_per_alarm": 0.087
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.714,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.753
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-fewshot-only|debias4-calib": {
+    "avg_weighted_score": 0.5319,
+    "action_correct": 6,
+    "per_field_avg": {
+      "action": 0.1333,
+      "failure_mode": 0.4889,
+      "failure_code": 0.4889,
+      "urgency": 0.6722,
+      "covered_by_wo": 0.9333,
+      "same_root_cause": 0.8667
+    },
+    "avg_latency_s": 7.715,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5037,
+      "mean_confidence": 0.5874,
+      "ece": 0.1636,
+      "brier": 0.5805
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 30,
+          "auto_accuracy": 0.2,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.1
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 9,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.24
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.786
+    }
+  },
+  "council(Qwen2.5-0.5B+Qwen2.5-1.5B)|v2-contrastive|debias4-calib": {
+    "avg_weighted_score": 0.5297,
+    "action_correct": 19,
+    "per_field_avg": {
+      "action": 0.4222,
+      "failure_mode": 0.4889,
+      "failure_code": 0.4889,
+      "urgency": 0.5389,
+      "covered_by_wo": 0.7778,
+      "same_root_cause": 0.5556
+    },
+    "avg_latency_s": 12.373,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4741,
+      "mean_confidence": 0.4685,
+      "ece": 0.0949,
+      "brier": 0.5928
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.422,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.419,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.472,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 18,
+          "auto_accuracy": 0.556,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.18
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.5,
+        "auto_resolved": 1,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.293
+      },
+      "confidence_auroc": 0.67
     }
   },
   "cascade(Qwen2.5-1.5B\u2192Qwen2.5-3B,\u03c4=0.4)|v2-zeroshot|debias4": {
@@ -16880,5 +19910,3065 @@
       "confidence_auroc": 0.691
     },
     "deferred_to_big": 1
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-zeroshot|nodebias": {
+    "avg_weighted_score": 0.2681,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.3111,
+      "failure_code": 0.0,
+      "urgency": 0.6611,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.816,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2,
+      "mean_confidence": 0.6275,
+      "ece": 0.4275,
+      "brier": 0.9813
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 38,
+          "auto_accuracy": 0.132,
+          "system_action_accuracy": 0.267,
+          "cost_per_alarm": 0.047
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 21,
+          "auto_accuracy": 0.19,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.16
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 8,
+          "auto_accuracy": 0.125,
+          "system_action_accuracy": 0.844,
+          "cost_per_alarm": 0.247
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.65
+    },
+    "deferred_to_big": 0
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-zeroshot|nodebias": {
+    "avg_weighted_score": 0.2681,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.3111,
+      "failure_code": 0.0,
+      "urgency": 0.6611,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.816,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2,
+      "mean_confidence": 0.6275,
+      "ece": 0.4275,
+      "brier": 0.9813
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 38,
+          "auto_accuracy": 0.132,
+          "system_action_accuracy": 0.267,
+          "cost_per_alarm": 0.047
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 21,
+          "auto_accuracy": 0.19,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.16
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 8,
+          "auto_accuracy": 0.125,
+          "system_action_accuracy": 0.844,
+          "cost_per_alarm": 0.247
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.65
+    },
+    "deferred_to_big": 0
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-zeroshot|nodebias": {
+    "avg_weighted_score": 0.4286,
+    "action_correct": 15,
+    "per_field_avg": {
+      "action": 0.3333,
+      "failure_mode": 0.3778,
+      "failure_code": 0.3333,
+      "urgency": 0.6056,
+      "covered_by_wo": 0.4889,
+      "same_root_cause": 0.5556
+    },
+    "avg_latency_s": 2.064,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.3593,
+      "mean_confidence": 0.7081,
+      "ece": 0.3488,
+      "brier": 0.836
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.341,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.349,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.366,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.385,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 37,
+          "auto_accuracy": 0.405,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.053
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 23,
+          "auto_accuracy": 0.522,
+          "system_action_accuracy": 0.756,
+          "cost_per_alarm": 0.147
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 14,
+          "auto_accuracy": 0.786,
+          "system_action_accuracy": 0.933,
+          "cost_per_alarm": 0.207
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 11,
+          "auto_accuracy": 0.818,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.227
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 4,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.7,
+        "auto_resolved": 14,
+        "auto_accuracy": 0.786,
+        "system_action_accuracy": 0.933,
+        "cost_per_alarm": 0.207
+      },
+      "confidence_auroc": 0.862
+    },
+    "deferred_to_big": 24
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-fewshot|nodebias": {
+    "avg_weighted_score": 0.2625,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.2667,
+      "failure_code": 0.0,
+      "urgency": 0.6833,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.812,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2037,
+      "mean_confidence": 0.6313,
+      "ece": 0.4276,
+      "brier": 0.9726
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.122,
+          "system_action_accuracy": 0.2,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 22,
+          "auto_accuracy": 0.182,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.153
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.911,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.708
+    },
+    "deferred_to_big": 0
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-fewshot|nodebias": {
+    "avg_weighted_score": 0.2625,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.2667,
+      "failure_code": 0.0,
+      "urgency": 0.6833,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.812,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2037,
+      "mean_confidence": 0.6313,
+      "ece": 0.4276,
+      "brier": 0.9726
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.122,
+          "system_action_accuracy": 0.2,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 22,
+          "auto_accuracy": 0.182,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.153
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.911,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.708
+    },
+    "deferred_to_big": 0
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-fewshot|nodebias": {
+    "avg_weighted_score": 0.4314,
+    "action_correct": 14,
+    "per_field_avg": {
+      "action": 0.3111,
+      "failure_mode": 0.4,
+      "failure_code": 0.3556,
+      "urgency": 0.6167,
+      "covered_by_wo": 0.5111,
+      "same_root_cause": 0.5111
+    },
+    "avg_latency_s": 2.041,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.3667,
+      "mean_confidence": 0.7086,
+      "ece": 0.342,
+      "brier": 0.8387
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.311,
+          "system_action_accuracy": 0.311,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.311,
+          "system_action_accuracy": 0.311,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.311,
+          "system_action_accuracy": 0.311,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.318,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.318,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.318,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.318,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.326,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 25,
+          "auto_accuracy": 0.48,
+          "system_action_accuracy": 0.711,
+          "cost_per_alarm": 0.133
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.588,
+          "system_action_accuracy": 0.844,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 16,
+          "auto_accuracy": 0.625,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.193
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 13,
+          "auto_accuracy": 0.692,
+          "system_action_accuracy": 0.911,
+          "cost_per_alarm": 0.213
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.857,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.85,
+        "auto_resolved": 7,
+        "auto_accuracy": 0.857,
+        "system_action_accuracy": 0.978,
+        "cost_per_alarm": 0.253
+      },
+      "confidence_auroc": 0.812
+    },
+    "deferred_to_big": 23
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-fewshot-only|nodebias": {
+    "avg_weighted_score": 0.2706,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.3778,
+      "failure_code": 0.0,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 0.557,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2111,
+      "mean_confidence": 0.6723,
+      "ece": 0.4612,
+      "brier": 1.0398
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.116,
+          "system_action_accuracy": 0.156,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 19,
+          "auto_accuracy": 0.211,
+          "system_action_accuracy": 0.667,
+          "cost_per_alarm": 0.173
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 4,
+          "auto_accuracy": 0.25,
+          "system_action_accuracy": 0.933,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.698
+    },
+    "deferred_to_big": 0
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-fewshot-only|nodebias": {
+    "avg_weighted_score": 0.2797,
+    "action_correct": 6,
+    "per_field_avg": {
+      "action": 0.1333,
+      "failure_mode": 0.3778,
+      "failure_code": 0.0,
+      "urgency": 0.5833,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.4
+    },
+    "avg_latency_s": 0.629,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2222,
+      "mean_confidence": 0.6837,
+      "ece": 0.4615,
+      "brier": 1.0349
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 21,
+          "auto_accuracy": 0.238,
+          "system_action_accuracy": 0.644,
+          "cost_per_alarm": 0.16
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.911,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.716
+    },
+    "deferred_to_big": 2
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-fewshot-only|nodebias": {
+    "avg_weighted_score": 0.5375,
+    "action_correct": 15,
+    "per_field_avg": {
+      "action": 0.3333,
+      "failure_mode": 0.5111,
+      "failure_code": 0.4444,
+      "urgency": 0.45,
+      "covered_by_wo": 0.8444,
+      "same_root_cause": 0.9111
+    },
+    "avg_latency_s": 2.028,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5222,
+      "mean_confidence": 0.8889,
+      "ece": 0.3667,
+      "brier": 0.7877
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.333,
+          "system_action_accuracy": 0.333,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.341,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.341,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.341,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.341,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.341,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.359,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.04
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.564
+    },
+    "deferred_to_big": 41
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-contrastive|nodebias": {
+    "avg_weighted_score": 0.2714,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.3111,
+      "failure_code": 0.0,
+      "urgency": 0.6833,
+      "covered_by_wo": 0.2889,
+      "same_root_cause": 0.3556
+    },
+    "avg_latency_s": 1.196,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.2148,
+      "mean_confidence": 0.627,
+      "ece": 0.4122,
+      "brier": 0.9988
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.114,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 26,
+          "auto_accuracy": 0.154,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.127
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.0,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.71
+    },
+    "deferred_to_big": 0
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-contrastive|nodebias": {
+    "avg_weighted_score": 0.3669,
+    "action_correct": 11,
+    "per_field_avg": {
+      "action": 0.2444,
+      "failure_mode": 0.3333,
+      "failure_code": 0.2444,
+      "urgency": 0.5944,
+      "covered_by_wo": 0.4444,
+      "same_root_cause": 0.4667
+    },
+    "avg_latency_s": 2.602,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.3037,
+      "mean_confidence": 0.6995,
+      "ece": 0.3957,
+      "brier": 0.9236
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.244,
+          "system_action_accuracy": 0.244,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.244,
+          "system_action_accuracy": 0.244,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.244,
+          "system_action_accuracy": 0.244,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.244,
+          "system_action_accuracy": 0.244,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.244,
+          "system_action_accuracy": 0.244,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.25,
+          "system_action_accuracy": 0.267,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 19,
+          "auto_accuracy": 0.368,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.173
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.412,
+          "system_action_accuracy": 0.778,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 16,
+          "auto_accuracy": 0.438,
+          "system_action_accuracy": 0.8,
+          "cost_per_alarm": 0.193
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 13,
+          "auto_accuracy": 0.462,
+          "system_action_accuracy": 0.844,
+          "cost_per_alarm": 0.213
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 8,
+          "auto_accuracy": 0.625,
+          "system_action_accuracy": 0.933,
+          "cost_per_alarm": 0.247
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 2,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.8,
+        "auto_resolved": 2,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.287
+      },
+      "confidence_auroc": 0.769
+    },
+    "deferred_to_big": 19
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-contrastive|nodebias": {
+    "avg_weighted_score": 0.5311,
+    "action_correct": 17,
+    "per_field_avg": {
+      "action": 0.3778,
+      "failure_mode": 0.4222,
+      "failure_code": 0.6889,
+      "urgency": 0.4889,
+      "covered_by_wo": 0.7111,
+      "same_root_cause": 0.6889
+    },
+    "avg_latency_s": 4.544,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4889,
+      "mean_confidence": 0.7884,
+      "ece": 0.3043,
+      "brier": 0.7432
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.378,
+          "system_action_accuracy": 0.378,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.386,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.415,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.472,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 31,
+          "auto_accuracy": 0.516,
+          "system_action_accuracy": 0.667,
+          "cost_per_alarm": 0.093
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 19,
+          "auto_accuracy": 0.579,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.173
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 4,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.273
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.8,
+        "auto_resolved": 4,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.273
+      },
+      "confidence_auroc": 0.806
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-zeroshot|debias4-calib": {
+    "avg_weighted_score": 0.5617,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4667,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.8667
+    },
+    "avg_latency_s": 10.164,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5148,
+      "mean_confidence": 0.6214,
+      "ece": 0.1066,
+      "brier": 0.5804
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.462,
+          "system_action_accuracy": 0.533,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.647,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.667,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.794
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-zeroshot|debias4-calib": {
+    "avg_weighted_score": 0.5617,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4667,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.8667
+    },
+    "avg_latency_s": 10.164,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5148,
+      "mean_confidence": 0.6214,
+      "ece": 0.1066,
+      "brier": 0.5804
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.462,
+          "system_action_accuracy": 0.533,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.647,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.667,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.794
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-zeroshot|debias4-calib": {
+    "avg_weighted_score": 0.5617,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4667,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.8667
+    },
+    "avg_latency_s": 10.164,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5148,
+      "mean_confidence": 0.6214,
+      "ece": 0.1066,
+      "brier": 0.5804
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.462,
+          "system_action_accuracy": 0.533,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.647,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 6,
+          "auto_accuracy": 0.667,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.26
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.794
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-fewshot|debias4-calib": {
+    "avg_weighted_score": 0.5572,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5556,
+      "failure_code": 0.4667,
+      "urgency": 0.5222,
+      "covered_by_wo": 0.8,
+      "same_root_cause": 0.7778
+    },
+    "avg_latency_s": 9.916,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5111,
+      "mean_confidence": 0.6295,
+      "ece": 0.1183,
+      "brier": 0.5824
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.429,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.486,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 15,
+          "auto_accuracy": 0.6,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.2
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.7,
+        "auto_resolved": 1,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.293
+      },
+      "confidence_auroc": 0.78
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-fewshot|debias4-calib": {
+    "avg_weighted_score": 0.5572,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5556,
+      "failure_code": 0.4667,
+      "urgency": 0.5222,
+      "covered_by_wo": 0.8,
+      "same_root_cause": 0.7778
+    },
+    "avg_latency_s": 9.916,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5111,
+      "mean_confidence": 0.6295,
+      "ece": 0.1183,
+      "brier": 0.5824
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.429,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.486,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 15,
+          "auto_accuracy": 0.6,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.2
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.7,
+        "auto_resolved": 1,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.293
+      },
+      "confidence_auroc": 0.78
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-fewshot|debias4-calib": {
+    "avg_weighted_score": 0.5572,
+    "action_correct": 18,
+    "per_field_avg": {
+      "action": 0.4,
+      "failure_mode": 0.5556,
+      "failure_code": 0.4667,
+      "urgency": 0.5222,
+      "covered_by_wo": 0.8,
+      "same_root_cause": 0.7778
+    },
+    "avg_latency_s": 9.916,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5111,
+      "mean_confidence": 0.6295,
+      "ece": 0.1183,
+      "brier": 0.5824
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.4,
+          "system_action_accuracy": 0.4,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.409,
+          "system_action_accuracy": 0.422,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.429,
+          "system_action_accuracy": 0.467,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.486,
+          "system_action_accuracy": 0.6,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 28,
+          "auto_accuracy": 0.571,
+          "system_action_accuracy": 0.733,
+          "cost_per_alarm": 0.113
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 15,
+          "auto_accuracy": 0.6,
+          "system_action_accuracy": 0.867,
+          "cost_per_alarm": 0.2
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 1,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.293
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.7,
+        "auto_resolved": 1,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.293
+      },
+      "confidence_auroc": 0.78
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-fewshot-only|debias4-calib": {
+    "avg_weighted_score": 0.5172,
+    "action_correct": 5,
+    "per_field_avg": {
+      "action": 0.1111,
+      "failure_mode": 0.4889,
+      "failure_code": 0.4667,
+      "urgency": 0.6556,
+      "covered_by_wo": 0.9111,
+      "same_root_cause": 0.8667
+    },
+    "avg_latency_s": 7.592,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4852,
+      "mean_confidence": 0.746,
+      "ece": 0.2609,
+      "brier": 0.6292
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.111,
+          "system_action_accuracy": 0.111,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 44,
+          "auto_accuracy": 0.114,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.007
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 42,
+          "auto_accuracy": 0.119,
+          "system_action_accuracy": 0.178,
+          "cost_per_alarm": 0.02
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.147,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 16,
+          "auto_accuracy": 0.312,
+          "system_action_accuracy": 0.756,
+          "cost_per_alarm": 0.193
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.895
+    },
+    "deferred_to_big": 44
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-fewshot-only|debias4-calib": {
+    "avg_weighted_score": 0.5292,
+    "action_correct": 6,
+    "per_field_avg": {
+      "action": 0.1333,
+      "failure_mode": 0.4889,
+      "failure_code": 0.4667,
+      "urgency": 0.6611,
+      "covered_by_wo": 0.9333,
+      "same_root_cause": 0.8889
+    },
+    "avg_latency_s": 7.715,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5,
+      "mean_confidence": 0.7515,
+      "ece": 0.2515,
+      "brier": 0.6255
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.14,
+          "system_action_accuracy": 0.178,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.171,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.353,
+          "system_action_accuracy": 0.756,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.897
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-fewshot-only|debias4-calib": {
+    "avg_weighted_score": 0.5292,
+    "action_correct": 6,
+    "per_field_avg": {
+      "action": 0.1333,
+      "failure_mode": 0.4889,
+      "failure_code": 0.4667,
+      "urgency": 0.6611,
+      "covered_by_wo": 0.9333,
+      "same_root_cause": 0.8889
+    },
+    "avg_latency_s": 7.715,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.5,
+      "mean_confidence": 0.7515,
+      "ece": 0.2515,
+      "brier": 0.6255
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.133,
+          "system_action_accuracy": 0.133,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.14,
+          "system_action_accuracy": 0.178,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 35,
+          "auto_accuracy": 0.171,
+          "system_action_accuracy": 0.356,
+          "cost_per_alarm": 0.067
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 17,
+          "auto_accuracy": 0.353,
+          "system_action_accuracy": 0.756,
+          "cost_per_alarm": 0.187
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 2,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.978,
+          "cost_per_alarm": 0.287
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": null,
+      "confidence_auroc": 0.897
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.4)|v2-contrastive|debias4-calib": {
+    "avg_weighted_score": 0.5383,
+    "action_correct": 20,
+    "per_field_avg": {
+      "action": 0.4444,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4889,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.4889
+    },
+    "avg_latency_s": 12.373,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4593,
+      "mean_confidence": 0.6102,
+      "ece": 0.1514,
+      "brier": 0.5983
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.419,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.439,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.436,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.472,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 18,
+          "auto_accuracy": 0.556,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.18
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.714,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 3,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.28
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.75,
+        "auto_resolved": 3,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.28
+      },
+      "confidence_auroc": 0.658
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.5)|v2-contrastive|debias4-calib": {
+    "avg_weighted_score": 0.5383,
+    "action_correct": 20,
+    "per_field_avg": {
+      "action": 0.4444,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4889,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.4889
+    },
+    "avg_latency_s": 12.373,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4593,
+      "mean_confidence": 0.6102,
+      "ece": 0.1514,
+      "brier": 0.5983
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.419,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.439,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.436,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.472,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 18,
+          "auto_accuracy": 0.556,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.18
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.714,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 3,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.28
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.75,
+        "auto_resolved": 3,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.28
+      },
+      "confidence_auroc": 0.658
+    },
+    "deferred_to_big": 45
+  },
+  "cascade(Qwen2.5-0.5B\u2192Qwen2.5-1.5B,\u03c4=0.6)|v2-contrastive|debias4-calib": {
+    "avg_weighted_score": 0.5383,
+    "action_correct": 20,
+    "per_field_avg": {
+      "action": 0.4444,
+      "failure_mode": 0.5333,
+      "failure_code": 0.4889,
+      "urgency": 0.5889,
+      "covered_by_wo": 0.7333,
+      "same_root_cause": 0.4889
+    },
+    "avg_latency_s": 12.373,
+    "calibration": {
+      "n_decisions": 270,
+      "top1_accuracy": 0.4593,
+      "mean_confidence": 0.6102,
+      "ece": 0.1514,
+      "brier": 0.5983
+    },
+    "escalation": {
+      "curve": [
+        {
+          "tau": 0.25,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.3,
+          "auto_resolved": 45,
+          "auto_accuracy": 0.444,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.0
+        },
+        {
+          "tau": 0.35,
+          "auto_resolved": 43,
+          "auto_accuracy": 0.419,
+          "system_action_accuracy": 0.444,
+          "cost_per_alarm": 0.013
+        },
+        {
+          "tau": 0.4,
+          "auto_resolved": 41,
+          "auto_accuracy": 0.439,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.027
+        },
+        {
+          "tau": 0.45,
+          "auto_resolved": 40,
+          "auto_accuracy": 0.425,
+          "system_action_accuracy": 0.489,
+          "cost_per_alarm": 0.033
+        },
+        {
+          "tau": 0.5,
+          "auto_resolved": 39,
+          "auto_accuracy": 0.436,
+          "system_action_accuracy": 0.511,
+          "cost_per_alarm": 0.04
+        },
+        {
+          "tau": 0.55,
+          "auto_resolved": 36,
+          "auto_accuracy": 0.472,
+          "system_action_accuracy": 0.578,
+          "cost_per_alarm": 0.06
+        },
+        {
+          "tau": 0.6,
+          "auto_resolved": 34,
+          "auto_accuracy": 0.5,
+          "system_action_accuracy": 0.622,
+          "cost_per_alarm": 0.073
+        },
+        {
+          "tau": 0.65,
+          "auto_resolved": 18,
+          "auto_accuracy": 0.556,
+          "system_action_accuracy": 0.822,
+          "cost_per_alarm": 0.18
+        },
+        {
+          "tau": 0.7,
+          "auto_resolved": 7,
+          "auto_accuracy": 0.714,
+          "system_action_accuracy": 0.956,
+          "cost_per_alarm": 0.253
+        },
+        {
+          "tau": 0.75,
+          "auto_resolved": 3,
+          "auto_accuracy": 1.0,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.28
+        },
+        {
+          "tau": 0.8,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.85,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        },
+        {
+          "tau": 0.9,
+          "auto_resolved": 0,
+          "auto_accuracy": null,
+          "system_action_accuracy": 1.0,
+          "cost_per_alarm": 0.3
+        }
+      ],
+      "best": {
+        "tau": 0.75,
+        "auto_resolved": 3,
+        "auto_accuracy": 1.0,
+        "system_action_accuracy": 1.0,
+        "cost_per_alarm": 0.28
+      },
+      "confidence_auroc": 0.658
+    },
+    "deferred_to_big": 45
   }
 }

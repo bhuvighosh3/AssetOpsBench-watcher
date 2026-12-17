@@ -5,9 +5,17 @@ All backends were scored on the same 45 test alarms (few-shot examples come only
 **Data notes**
 
 - 'strands zero-shot' and 'strands few-shot' have identical per-alarm scores and actions on all 45 alarms; they are one data point, not two.
+- 'qwen Qwen2.5-1.5B zero-shot [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
+- 'qwen Qwen2.5-1.5B few-shot [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
+- 'qwen Qwen2.5-1.5B few-shot-only [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
+- 'qwen Qwen2.5-1.5B contrastive [nodebias]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
+- 'qwen Qwen2.5-1.5B zero-shot [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
+- 'qwen Qwen2.5-1.5B few-shot [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
+- 'qwen Qwen2.5-1.5B few-shot-only [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
+- 'qwen Qwen2.5-1.5B contrastive [debias4-calib]' ran on mps but its debias4 baseline ran on cuda; a 1.5B zero-shot re-run on MPS matched the L4 run on 266/270 decisions, so the device effect is small but not zero.
 - The in-sample best Qwen council on the 45 alarms is the 8-alarm headline council (council(Qwen2.5-0.5B+Qwen2.5-3B+Qwen3-Reranker-0.6B) zero-shot), so it is listed once, under its headline name.
 
-**Sanity check:** recomputed means match each file's `avg_weighted_score` to 4 dp for 32/32 rows.
+**Sanity check:** recomputed means match each file's `avg_weighted_score` to 4 dp for 48/48 rows.
 
 ## 1. Mean score and action accuracy with 95% CIs
 
@@ -28,20 +36,31 @@ All backends were scored on the same 45 test alarms (few-shot examples come only
 | qwen Qwen2.5-3B zero-shot | 0.5989 | [0.544, 0.654] | 25/45 | [0.400, 0.711] | [0.400, 0.704] |
 | qwen cascade 1.5B→3B τ=0.6 zero-shot | 0.5967 | [0.546, 0.647] | 26/45 | [0.422, 0.711] | [0.422, 0.723] |
 | qwen Qwen2.5-3B few-shot | 0.5906 | [0.534, 0.648] | 22/45 | [0.333, 0.644] | [0.337, 0.642] |
+| qwen Qwen2.5-1.5B few-shot [nodebias] | 0.5878 | [0.525, 0.649] | 21/45 | [0.333, 0.622] | [0.317, 0.621] |
 | kev zero-shot | 0.5828 | [0.531, 0.636] | 17/45 | [0.244, 0.511] | [0.238, 0.535] |
 | qwen Qwen2.5-3B few-shot-only | 0.5797 | [0.530, 0.628] | 16/45 | [0.222, 0.489] | [0.219, 0.512] |
+| qwen Qwen2.5-1.5B zero-shot [nodebias] | 0.5797 | [0.519, 0.639] | 22/45 | [0.333, 0.623] | [0.337, 0.642] |
 | qwen cascade 1.5B→3B τ=0.6 few-shot-only | 0.5797 | [0.530, 0.628] | 16/45 | [0.222, 0.489] | [0.219, 0.512] |
 | kev few-shot | 0.5728 | [0.520, 0.627] | 16/45 | [0.222, 0.489] | [0.219, 0.512] |
 | qwen Qwen2.5-3B contrastive | 0.5631 | [0.510, 0.617] | 20/45 | [0.311, 0.600] | [0.296, 0.600] |
 | qwen cascade 1.5B→3B τ=0.6 few-shot | 0.5625 | [0.512, 0.615] | 23/45 | [0.356, 0.667] | [0.358, 0.663] |
 | qwen Qwen2.5-1.5B few-shot-only | 0.5622 | [0.499, 0.625] | 16/45 | [0.222, 0.489] | [0.219, 0.512] |
 | qwen Qwen2.5-1.5B zero-shot | 0.5617 | [0.509, 0.615] | 25/45 | [0.400, 0.689] | [0.400, 0.704] |
+| qwen Qwen2.5-1.5B zero-shot [debias4-calib] | 0.5583 | [0.506, 0.609] | 18/45 | [0.267, 0.556] | [0.257, 0.557] |
+| qwen Qwen2.5-1.5B few-shot-only [nodebias] | 0.5578 | [0.502, 0.616] | 16/45 | [0.222, 0.489] | [0.219, 0.512] |
+| qwen Qwen2.5-1.5B few-shot [debias4-calib] | 0.5572 | [0.504, 0.611] | 18/45 | [0.267, 0.556] | [0.257, 0.557] |
 | kev few-shot-only | 0.5442 | [0.489, 0.598] | 12/45 | [0.156, 0.400] | [0.146, 0.419] |
+| qwen Qwen2.5-1.5B contrastive [debias4-calib] | 0.5375 | [0.487, 0.589] | 20/45 | [0.311, 0.578] | [0.296, 0.600] |
+| qwen Qwen2.5-1.5B contrastive [nodebias] | 0.5311 | [0.468, 0.593] | 17/45 | [0.244, 0.511] | [0.238, 0.535] |
 | qwen Qwen2.5-1.5B few-shot | 0.5308 | [0.482, 0.581] | 22/45 | [0.333, 0.623] | [0.337, 0.642] |
+| qwen Qwen2.5-1.5B few-shot-only [debias4-calib] | 0.5292 | [0.473, 0.586] | 6/45 | [0.044, 0.244] | [0.051, 0.268] |
+| qwen Qwen2.5-0.5B zero-shot [debias4-calib] | 0.4836 | [0.420, 0.546] | 16/45 | [0.222, 0.489] | [0.219, 0.512] |
 | qwen cascade 1.5B→3B τ=0.6 contrastive | 0.4761 | [0.429, 0.526] | 20/45 | [0.311, 0.578] | [0.296, 0.600] |
 | reranker Qwen3-Reranker-0.6B contrastive | 0.4758 | [0.417, 0.536] | 18/45 | [0.267, 0.556] | [0.257, 0.557] |
 | nli ModernBERT-large-zeroshot-v2.0 zero-shot | 0.4686 | [0.411, 0.527] | 18/45 | [0.267, 0.556] | [0.257, 0.557] |
 | qwen Qwen2.5-0.5B few-shot-only | 0.4617 | [0.419, 0.507] | 15/45 | [0.200, 0.467] | [0.200, 0.490] |
+| qwen Qwen2.5-0.5B few-shot-only [debias4-calib] | 0.4581 | [0.411, 0.507] | 11/45 | [0.133, 0.378] | [0.129, 0.395] |
+| qwen Qwen2.5-0.5B few-shot [debias4-calib] | 0.4456 | [0.391, 0.503] | 15/45 | [0.200, 0.467] | [0.200, 0.490] |
 | qwen Qwen2.5-1.5B contrastive | 0.4411 | [0.389, 0.493] | 19/45 | [0.289, 0.578] | [0.277, 0.578] |
 | reranker Qwen3-Reranker-0.6B zero-shot | 0.4369 | [0.387, 0.486] | 17/45 | [0.244, 0.511] | [0.238, 0.535] |
 | laya | 0.4211 | [0.379, 0.465] | 15/45 | [0.200, 0.467] | [0.200, 0.490] |
@@ -50,6 +69,11 @@ All backends were scored on the same 45 test alarms (few-shot examples come only
 | qwen Qwen2.5-0.5B few-shot | 0.3792 | [0.331, 0.429] | 6/45 | [0.044, 0.244] | [0.051, 0.268] |
 | qwen Qwen2.5-0.5B zero-shot | 0.3736 | [0.329, 0.420] | 6/45 | [0.044, 0.244] | [0.051, 0.268] |
 | qwen Qwen2.5-0.5B contrastive | 0.3592 | [0.316, 0.404] | 5/45 | [0.022, 0.222] | [0.037, 0.241] |
+| qwen Qwen2.5-0.5B contrastive [debias4-calib] | 0.3589 | [0.301, 0.417] | 10/45 | [0.111, 0.356] | [0.112, 0.371] |
+| qwen Qwen2.5-0.5B contrastive [nodebias] | 0.2714 | [0.230, 0.313] | 5/45 | [0.022, 0.200] | [0.037, 0.241] |
+| qwen Qwen2.5-0.5B few-shot-only [nodebias] | 0.2706 | [0.229, 0.312] | 5/45 | [0.022, 0.200] | [0.037, 0.241] |
+| qwen Qwen2.5-0.5B zero-shot [nodebias] | 0.2681 | [0.228, 0.308] | 5/45 | [0.022, 0.200] | [0.037, 0.241] |
+| qwen Qwen2.5-0.5B few-shot [nodebias] | 0.2625 | [0.222, 0.304] | 5/45 | [0.022, 0.200] | [0.037, 0.241] |
 
 ## 2. Paired tests (A − B, per-alarm weighted score)
 
@@ -94,6 +118,22 @@ All backends were scored on the same 45 test alarms (few-shot examples come only
 | qwen prompt variant vs zero-shot | qwen Qwen2.5-0.5B contrastive | qwen Qwen2.5-0.5B zero-shot | -0.0144 | [-0.048, 0.018] | 0.4152 | 1.0000 | 16/10/19 | -0.022 |
 | qwen prompt variant vs zero-shot | qwen Qwen2.5-1.5B contrastive | qwen Qwen2.5-1.5B zero-shot | -0.1206 | [-0.166, -0.077] | 0.0000 | 0.0000 | 4/8/33 | -0.133 |
 | qwen prompt variant vs zero-shot | qwen Qwen2.5-3B contrastive | qwen Qwen2.5-3B zero-shot | -0.0358 | [-0.071, -0.002] | 0.0492 | 0.2953 | 7/26/12 | -0.111 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-0.5B zero-shot [nodebias] | qwen Qwen2.5-0.5B zero-shot | -0.1056 | [-0.161, -0.051] | 0.0007 | 0.0035 | 12/4/29 | -0.022 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-0.5B few-shot [nodebias] | qwen Qwen2.5-0.5B few-shot | -0.1167 | [-0.173, -0.060] | 0.0003 | 0.0023 | 12/5/28 | -0.022 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-0.5B few-shot-only [nodebias] | qwen Qwen2.5-0.5B few-shot-only | -0.1911 | [-0.239, -0.143] | 0.0000 | 0.0000 | 5/4/36 | -0.222 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-0.5B contrastive [nodebias] | qwen Qwen2.5-0.5B contrastive | -0.0878 | [-0.132, -0.044] | 0.0004 | 0.0023 | 9/10/26 | +0.000 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-1.5B zero-shot [nodebias] | qwen Qwen2.5-1.5B zero-shot | +0.0181 | [-0.029, 0.066] | 0.4648 | 0.9297 | 20/8/17 | -0.067 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-1.5B few-shot [nodebias] | qwen Qwen2.5-1.5B few-shot | +0.0569 | [0.014, 0.102] | 0.0163 | 0.0490 | 22/11/12 | -0.022 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-1.5B few-shot-only [nodebias] | qwen Qwen2.5-1.5B few-shot-only | -0.0044 | [-0.030, 0.021] | 0.8003 | 0.9297 | 9/26/10 | +0.000 |
+| qwen ablation: nodebias vs debias4 | qwen Qwen2.5-1.5B contrastive [nodebias] | qwen Qwen2.5-1.5B contrastive | +0.0900 | [0.034, 0.145] | 0.0036 | 0.0145 | 28/2/15 | -0.044 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-0.5B zero-shot [debias4-calib] | qwen Qwen2.5-0.5B zero-shot | +0.1100 | [0.040, 0.180] | 0.0042 | 0.0291 | 23/8/14 | +0.222 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-0.5B few-shot [debias4-calib] | qwen Qwen2.5-0.5B few-shot | +0.0664 | [-0.006, 0.139] | 0.0847 | 0.5081 | 23/5/17 | +0.200 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-0.5B few-shot-only [debias4-calib] | qwen Qwen2.5-0.5B few-shot-only | -0.0036 | [-0.036, 0.030] | 0.8442 | 1.0000 | 18/1/26 | -0.089 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-0.5B contrastive [debias4-calib] | qwen Qwen2.5-0.5B contrastive | -0.0003 | [-0.062, 0.064] | 1.0000 | 1.0000 | 20/0/25 | +0.111 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-1.5B zero-shot [debias4-calib] | qwen Qwen2.5-1.5B zero-shot | -0.0033 | [-0.053, 0.047] | 0.9056 | 1.0000 | 22/3/20 | -0.156 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-1.5B few-shot [debias4-calib] | qwen Qwen2.5-1.5B few-shot | +0.0264 | [-0.021, 0.073] | 0.2859 | 1.0000 | 25/3/17 | -0.089 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-1.5B few-shot-only [debias4-calib] | qwen Qwen2.5-1.5B few-shot-only | -0.0331 | [-0.093, 0.025] | 0.2844 | 1.0000 | 28/0/17 | -0.222 |
+| qwen ablation: debias4-calib vs debias4 | qwen Qwen2.5-1.5B contrastive [debias4-calib] | qwen Qwen2.5-1.5B contrastive | +0.0964 | [0.050, 0.141] | 0.0003 | 0.0020 | 32/2/11 | +0.022 |
 | qwen model size (zero-shot) | qwen Qwen2.5-1.5B zero-shot | qwen Qwen2.5-0.5B zero-shot | +0.1881 | [0.129, 0.244] | 0.0000 | 0.0000 | 39/1/5 | +0.422 |
 | qwen model size (zero-shot) | qwen Qwen2.5-3B zero-shot | qwen Qwen2.5-1.5B zero-shot | +0.0372 | [-0.022, 0.099] | 0.2481 | 0.2481 | 25/1/19 | +0.000 |
 | qwen model size (zero-shot) | qwen Qwen2.5-3B zero-shot | qwen Qwen2.5-0.5B zero-shot | +0.2253 | [0.168, 0.283] | 0.0000 | 0.0000 | 38/0/7 | +0.422 |
@@ -157,4 +197,4 @@ All backends were scored on the same 45 test alarms (few-shot examples come only
 | contrastive | 11 | council(Qwen2.5-3B+Qwen3-Reranker-0.6B) contrastive | 0.5778 | 0.5778 | +0.0000 |
 | all variants | 44 | council(Qwen2.5-0.5B+Qwen2.5-3B+Qwen3-Reranker-0.6B) zero-shot | 0.6244 | 0.5928 | +0.0317 |
 
-Resolution: mean-score CIs here are 0.09–0.13 wide (vs 0.16–0.38 on the 8 alarms), and action accuracy moves in 1/45 steps.
+Resolution: mean-score CIs here are 0.08–0.13 wide (vs 0.16–0.38 on the 8 alarms), and action accuracy moves in 1/45 steps.
