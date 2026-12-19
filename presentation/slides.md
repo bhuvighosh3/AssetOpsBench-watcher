@@ -438,7 +438,6 @@ No open work orders · 1 alarm in 7 days
 
 </div>
 
-<div class="small" style="margin-top:10px">AI tools: Claude and GitHub Copilot for code and drafting; every experiment re-run and checked against ground truth (README §9).</div>
 
 ---
 
