@@ -1,0 +1,318 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{iftex}
+% Local XeTeX/Tectonic builds only: IEEE's Times is unavailable there, so use the
+% TeX Gyre Termes clone. pdfLaTeX (Overleaf) skips this and uses the IEEE default fonts.
+\ifXeTeX\usepackage{fontspec}\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{0F2B46}
+\definecolor{accent}{HTML}{1F5F9E}
+\definecolor{amber}{HTML}{B87A22}
+\definecolor{lightb}{HTML}{C5D3E3}
+\definecolor{gray}{HTML}{9AA5B1}
+
+\begin{document}
+
+\title{The Watcher: Sub-Second Industrial Alarm Triage\\with Typed Decision Models}
+
+\author{
+\IEEEauthorblockN{Nitish Ramaraj}
+\IEEEauthorblockA{nr3061\\Columbia University}
+\and
+\IEEEauthorblockN{Gultaj Seyid}
+\IEEEauthorblockA{gs3511\\Columbia University}
+\and
+\IEEEauthorblockN{Amy Nyemah}
+\IEEEauthorblockA{ahn2126\\Columbia University}
+\and
+\IEEEauthorblockN{Bhuvi Ghosh}
+\IEEEauthorblockA{bpg2131\\Columbia University}
+}
+
+\maketitle
+
+\begin{abstract}
+Industrial plants raise hundreds of alarms a day, and agentic maintenance systems route each one to a large language model (LLM) agent that takes an estimated 5--30\,s and \$0.10--0.50 per alarm. We present \emph{the Watcher}, an inference-time front end that answers six fixed triage questions per alarm with a \emph{typed decision model}: a model that returns a probability for each answer in a fixed set instead of generating text. Only alarms on which it is unsure are escalated to the agent. On a new 45-alarm benchmark built to break severity rules, we compare 11 backends from six model families that differ in where they run, whether they need training data, and how fast they are. A 2B open typed model (Strands) scores 0.720 at 0.46\,s per alarm on one GPU, and a post-hoc council of Strands and a hosted typed API (Jev) scores 0.794, $+0.10$ over the rule baseline (95\% CI $[0.04, 0.16]$, exact $p{=}0.002$). For off-the-shelf open LLMs, reusing the shared-prefix KV cache cuts scoring time $6.3\times$ (11.5\,s $\to$ 1.8\,s) with bit-identical log-probabilities, and permutation debiasing and contextual calibration are necessary at 0.5B but harmful or neutral at 1.5B. A confidence gate resolves 51\% of alarms without the agent at 17.4\% action error.
+\end{abstract}
+
+\vspace{2pt}
+\noindent\textbf{Team 4.} Code: \url{https://github.com/bhuvighosh3/AssetOpsBench-watcher}\\
+Dashboard: \url{https://bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/}
+
+\section{Introduction}
+
+Alarm floods are a long-standing problem in process plants: standards such as ANSI/ISA-18.2 and EEMUA~191 exist because operators cannot read every alarm~\cite{isa182,eemua191}. Recent agentic systems for asset operations, such as IBM's AssetOpsBench~\cite{assetopsbench}, let an LLM agent read sensors, work orders and failure history, then write a diagnosis. That is valuable for hard alarms but wasteful for routine ones. Under planning estimates of 200 alarms a day and 5--30\,s and \$0.10--0.50 per agent call, one site spends 17--100 minutes of agent time and \$20--100 a day, even though most alarms (a filter due for change, a sensor blip) need only a few structured answers.
+
+\textbf{Problem.} Can a sub-second model answer the operator's six questions well enough that only uncertain alarms reach the agent? The six questions are the \emph{action} (ignore, keep watching, wake the investigator, alert a human), \emph{failure mode}, \emph{failure code}, \emph{urgency} (1--5), whether an open \emph{work order} already covers the alarm, and whether it shares a \emph{root cause} with another alarm.
+
+\textbf{Scope.} We optimize \emph{inference only}: latency and cost per alarm, and the accuracy we keep at that cost. We train only two baselines (a fine-tuned encoder and classical models) to test whether training is needed at all.
+
+\textbf{Contributions.} (1)~A 45-alarm, 270-decision triage benchmark with four categories of rule-breaking alarms and a separate few-shot pool. (2)~A typed-decision interface with 11 interchangeable backends, from rules to on-prem LLMs to a hosted API, all scored identically. (3)~A shared-prefix KV-cache scorer that makes open LLMs usable as typed models, $6.3\times$ faster with identical outputs, plus ablations of permutation debiasing and contextual calibration. (4)~Free post-hoc councils and a confidence gate, validated with exact paired tests, bootstrap CIs and leave-one-alarm-out selection.
+
+\section{Literature Review}
+
+\textbf{LLM agents for operations.} AssetOpsBench~\cite{assetopsbench} evaluates multi-agent LLM systems on industrial maintenance tasks; we keep its agent as the escalation target and add a cheap front end, which it does not study.
+
+\textbf{LLMs as classifiers.} Scoring the log-probability of each candidate answer turns a generative model into a classifier without training, and few-shot examples can help~\cite{brown2020}. Entailment models give another zero-shot classifier~\cite{yin2019zeroshot}. Such scores are sensitive to option order~\cite{zheng2024mcq,pezeshkpour2023} and to the prompt's prior, which contextual calibration divides out with a content-free input~\cite{zhao2021calibrate}. We measure both fixes at two model sizes and find they help a 0.5B model and not a 1.5B one.
+
+\textbf{Efficient inference.} Reusing the attention key/value (KV) cache is standard in decoding~\cite{pope2023scaling}; serving systems share prefixes across requests with paged or radix-tree caches~\cite{kwon2023vllm,zheng2024sglang}. We apply the same idea inside one alarm: all 17 question variants share a 1,669-token prefix.
+
+\textbf{Cascades, routing and abstention.} FrugalGPT and RouteLLM send queries to cheaper models first and escalate when needed~\cite{chen2023frugalgpt,ong2024routellm}; selective classification trades coverage for risk with a confidence threshold~\cite{geifman2017selective}. These rely on calibrated confidence~\cite{guo2017calibration}. Averaging the probabilities of several models is a simple, strong ensemble~\cite{lakshminarayanan2017}.
+
+\textbf{How we differ.} Prior routing work escalates between LLMs of different sizes on open-domain text. We route from \emph{typed} models of very different families (rules, classical ML, encoders such as ModernBERT~\cite{warner2024modernbert}, open LLMs such as Qwen2.5~\cite{qwen25}, and typed decision models) to an agent, on a domain benchmark built so that rules fail, and we report paired significance rather than single-run accuracy.
+
+\section{Methodology}
+
+\subsection{Task, data and metric}
+
+Each alarm comes with a sensor snapshot, equipment profile, severity, open work orders and related alarms. The 45 test alarms cover six equipment types (chiller, pump, hydraulic pump, air handler, motor, compressor). Thirty-two are rule-breaking: eight each where severity points to the wrong action (A), the failure mode is ambiguous (B), a work order exists but does not cover the fault (C), or the root cause links different equipment (D). The rest are the eight original alarms and five extended ones. Actions are 5 ignore, 16 keep watching, 18 wake investigator and 6 alert human. Few-shot examples come only from a separate 8-alarm pool, and the loader refuses to use a test alarm as an example. The fine-tuned encoder (Laya) was trained on 30,000 synthetic alarms generated from the eight original alarms.
+
+The \emph{weighted score} per alarm is $0.25\,$action $+\,0.20\,$mode $+\,0.15\,$code $+\,0.15\,$urgency $+\,0.15\,$work order $+\,0.10\,$root cause, where urgency earns partial credit, losing 0.25 per level of error. We report its mean over 45 alarms, action accuracy, expected calibration error (ECE), latency per alarm and, for gating, coverage and selective risk.
+
+\subsection{Typed decision backends}
+
+Every backend implements one interface: given an alarm and a question with a fixed option list, return a probability per option. Table~\ref{tab:families} lists the families. They were chosen to answer deployment questions: is ML needed at all (classical), does training on synthetic data work (encoders), can a free open LLM do it with no training (Qwen), and how close does on-prem get to a hosted model (typed models vs Jev). Strands and Kev are Qwen3.5-based typed decision models; the Strands prompt carries equipment profiles and explicit decision rules.
+
+\begin{table}[t]
+\centering
+\caption{Model families. ``Local'' means the alarm never leaves the site.}
+\label{tab:families}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Family & Models & Local & Train & Latency \\
+\midrule
+Rules & severity, +state, full & \checkmark & no & $<$1\,ms \\
+Classical & log.\ reg., boosting & \checkmark & yes & 2--130\,ms \\
+Encoders & Laya, ModernBERT & \checkmark & yes & 0.1--0.15\,s \\
+Open LLMs & Qwen2.5 0.5--3B & \checkmark & no & 0.5--3.6\,s \\
+Typed open & Strands, Kev, jevos & \checkmark & no & 0.46--21\,s \\
+Hosted & Jev API & -- & no & 0.1\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baselines}
+
+The \emph{system baseline} is the LLM Investigator on every alarm; its cost and latency are planning estimates (we did not run the agent on the benchmark). The \emph{measured baseline} is rule v2 (severity plus equipment state), which is deterministic and instant and scores 0.691 with 33/45 correct actions, but only 0.31 on failure mode.
+
+\subsection{Profiling and bottleneck diagnosis}
+
+We timed every backend per alarm with Python's high-resolution clock, synchronizing the GPU (CUDA or MPS) before each reading and after a warm-up pass, and report medians over repeats. Every run logs per-alarm latency, device, predictions and full probability vectors to \texttt{results/*.json}.
+
+For an open LLM used as a typed model, scoring one alarm takes 17 prompt variants: six questions, with the multi-option questions shown in several option orders (Section~\ref{sec:opt}). Token counting showed the cause of the cost: each variant repeats the same 1,669-token alarm context and adds a mean 87-token question suffix. The naive scorer therefore processes $17\times1{,}756\approx29.9$k tokens per alarm, of which 89\% are the same prefix re-encoded; a scorer that encodes the prefix once needs $1{,}669+17\times87\approx3.1$k, $9.5\times$ fewer. This redundant prefill was the throughput bottleneck. The second bottleneck was quality: small LLMs prefer whichever option comes first.
+
+\subsection{Optimizations}\label{sec:opt}
+
+\textbf{O1 Typed scoring.} No text is generated: each option is scored by its log-probability (or a classifier head), which removes decoding entirely.
+
+\textbf{O2 Shared-prefix KV cache.} We run the alarm prefix once, keep its KV cache, expand it along the batch dimension and score all 17 suffixes in one batched forward pass. Batch size adapts to a KV-memory budget (1\,GB by default), so the scorer fits a 16\,GB laptop.
+
+\textbf{O3 Permutation debiasing.} Options are shown in $K{=}4$ cyclic orders and per-answer probabilities are averaged, cancelling position preference at the cost of $K\times$ more suffixes, which O2 keeps affordable.
+
+\textbf{O4 Contextual calibration.} Each question is also scored against a content-free alarm (``N/A'') and the resulting prior is divided out~\cite{zhao2021calibrate}.
+
+\textbf{O5 Councils and cascades.} A council averages the saved probability vectors of several backends, so it costs no extra inference. A cascade runs a small model and calls a larger one when the small model's margin is below $\tau$.
+
+\textbf{O6 Confidence gate.} The \emph{margin} is $P(\text{top action})-P(\text{second})$. Alarms with margin $\ge0.5$ are resolved by the Watcher; the rest are escalated.
+
+\subsection{Statistical validation}
+
+All backends are scored on the same alarms, so we use paired tests: exact two-sided sign-flip permutation tests over all $2^{45}$ sign patterns, 95\% bootstrap CIs from 10,000 alarm resamples~\cite{efron1993}, and Holm correction within each family of comparisons~\cite{holm1979}. Councils were declared before any 45-alarm council was scored; to bound selection optimism we also choose a council by leave-one-alarm-out (LOO) over all 1,012 combinations of 2--5 backends.
+
+\section{Experimental Results}
+
+\subsection{Setup}
+
+Strands, Laya and the Qwen baselines ran on one NVIDIA L4 (24\,GB, CUDA 12); Kev and the Qwen KV-cache and ablation runs on Apple Silicon (MPS, 16\,GB); ModernBERT on a Colab T4; jevos and classical models on Colab CPU; Jev through its hosted API. Latencies therefore come from different hardware and are not a controlled comparison. Software: PyTorch~2.x, Hugging Face Transformers, scikit-learn and OpenVINO, pinned in \texttt{requirements.txt}.
+
+\subsection{Before and after: KV-cache reuse}
+
+Table~\ref{tab:kv} shows O2 on Qwen2.5-0.5B. Scoring one alarm drops from 11.5\,s to 1.8\,s, a $6.3\times$ speedup, with identical argmax decisions and a maximum absolute log-probability difference of 0.0. The measured gain is below the $9.5\times$ token reduction because the batched suffixes attend to a $K\times$ expanded cache and still pay per-pass overhead. This made the full 48-run Qwen sweep and the ablations feasible on a laptop. It does not make Qwen sub-second; the typed models do that.
+
+\begin{table}[t]
+\centering
+\caption{Shared-prefix KV cache, Qwen2.5-0.5B, Apple MPS, one alarm, 17 prompt variants (median of repeats).}
+\label{tab:kv}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Naive & Prefix cache + batch \\
+\midrule
+Tokens processed per alarm & $\approx$29.9k & $\approx$3.1k \\
+Wall time per alarm & 11.516\,s & \textbf{1.818\,s} \\
+Speedup & 1.0$\times$ & \textbf{6.33$\times$} \\
+Argmax agreement & -- & 100\% \\
+Max $|\Delta \log p|$ & -- & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy across families}
+
+Fig.~\ref{fig:leader} shows the 11 main configurations of 48 runs. The Strands+Jev council is best (0.794, 35/45 actions), followed by Jev (0.766) and Strands (0.720, the best fully on-prem model). Everything else falls below the rule baseline overall. Models win on diagnosis: Jev reaches 0.87 on failure code and 0.56 on failure mode against 0.60 and 0.31 for rules. Rules are hard to beat on the action itself: no single model exceeds their 33/45, only councils do. Domain knowledge matters more than data or size: Strands' prompt with equipment rules (0.720) beats Laya fine-tuned on 30k synthetic examples (0.421), and a plain ModernBERT with one fixed-label head per question (0.684) beats Laya by $+0.263$ (95\% CI $[0.21, 0.32]$). For Qwen, 0.5B$\to$1.5B gains $+0.19$ but 1.5B$\to$3B only $+0.04$ ($p{=}0.25$).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=5.2pt, width=0.80\columnwidth, height=6.4cm,
+  xmin=0.35, xmax=0.85, xlabel={Mean weighted score (45 alarms)},
+  ytick={Council Strands+Jev, Jev hosted API, Strands 2B, Rules v2, ModernBERT, Logistic regression, jevos, Qwen council, Qwen2.5 3B, Kev 0.8B, Laya}, bar shift=0pt, y dir=reverse, symbolic y coords={
+    Council Strands+Jev, Jev hosted API, Strands 2B, Rules v2, ModernBERT, Logistic regression, jevos, Qwen council, Qwen2.5 3B, Kev 0.8B, Laya},
+  yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize}, xlabel style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/fixed,/pgf/number format/precision=3},
+  enlarge y limits=0.05, axis x line*=bottom, axis y line*=left]
+\addplot[fill=navy,draw=none] coordinates {(0.794,Council Strands+Jev)};
+\addplot[fill=amber,draw=none] coordinates {(0.766,Jev hosted API)};
+\addplot[fill=accent,draw=none] coordinates {(0.720,Strands 2B)};
+\addplot[fill=gray,draw=none] coordinates {(0.691,Rules v2)};
+\addplot[fill=lightb,draw=none] coordinates {(0.684,ModernBERT) (0.670,Logistic regression) (0.654,jevos) (0.624,Qwen council) (0.599,Qwen2.5 3B) (0.583,Kev 0.8B) (0.421,Laya)};
+\end{axis}
+\end{tikzpicture}
+\caption{Leaderboard. Navy: council; amber: hosted; blue: best on-prem; gray: rules; light: on-prem below rules. Actions correct: 35, 29, 31, 33, 31, 33, 20, 24, 25, 17, 15 of 45.}
+\label{fig:leader}
+\end{figure}
+
+\subsection{Debiasing and calibration ablations}
+
+Table~\ref{tab:abl} varies O3 and O4 for each prompt. At 0.5B, debiasing is essential: without it the model answers ``ignore'' on every alarm (5/45 actions) and all four prompts lose 0.09--0.19 ($p{<}0.05$). Calibration is what lets 0.5B discriminate: zero-shot goes from 6 to 16 of 45 correct actions ($+0.110$, significant). At 1.5B, debiasing hurts in three of four prompts (two significantly, e.g.\ contrastive $+0.090$ without it), while calibration halves zero-shot ECE (0.214$\to$0.107) at almost no change in score. No ablation beats Qwen2.5-3B (0.599).
+
+\begin{table}[t]
+\centering
+\caption{Ablations (mean score, 45 alarms). $\Delta$ vs.\ debias$\times$4; $^\ast$ exact paired $p{<}0.05$.}
+\label{tab:abl}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Prompt & Debias$\times$4 & No debias & + Calibration \\
+\midrule
+\multirow{4}{*}{0.5B} & zero-shot & 0.374 & 0.268$^\ast$ & \textbf{0.484}$^\ast$ \\
+ & few-shot & 0.379 & 0.263$^\ast$ & 0.446 \\
+ & few-shot-only & 0.462 & 0.271$^\ast$ & 0.458 \\
+ & contrastive & 0.359 & 0.271$^\ast$ & 0.359 \\
+\midrule
+\multirow{4}{*}{1.5B} & zero-shot & 0.562 & 0.580 & 0.558 \\
+ & few-shot & 0.531 & \textbf{0.588}$^\ast$ & 0.557 \\
+ & few-shot-only & 0.562 & 0.558 & 0.529 \\
+ & contrastive & 0.441 & 0.531$^\ast$ & 0.538$^\ast$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Correctness and quality validation}
+
+\textbf{Significance.} The Strands+Jev council beats rules by $+0.10$ (95\% CI $[0.04, 0.16]$, $p{=}0.002$) and Strands by $+0.07$ ($p{=}0.001$). It is $+0.028$ over Jev (CI $[-0.009, 0.067]$, $p{=}0.16$), and Jev is $+0.045$ over Strands ($p{=}0.11$): the top three are not yet separated on 45 alarms. These headline p-values are uncorrected. Jev beats every Qwen configuration by 0.14--0.41 (Holm-adjusted).
+
+\textbf{Selection optimism.} The council chosen by LOO scores 0.784 against 0.801 for the in-sample best combination, so the pre-registered 0.794 is not an artifact of picking on the test set.
+
+\textbf{Reproducibility.} Rule baselines give identical scores on every run. The KV-cache scorer reproduces the naive scorer's log-probabilities exactly. Re-running Qwen2.5-1.5B zero-shot on Apple MPS matched the NVIDIA L4 run on 266 of 270 decisions. Recomputing every mean from per-alarm files matches the published value to four decimals for 48 of 48 runs, and unit tests pin the published numbers.
+
+\subsection{Trade-offs: gating and cascades}
+
+Fig.~\ref{fig:gate} sweeps the gate threshold on Jev's action margin. At margin 0.5, 23 of 45 alarms (51\%) are resolved without the agent, with 4 action errors (17.4\%) against 16 (35.6\%) when every alarm is accepted. That would halve agent calls, an estimated \$10--50 a day instead of \$20--100. The threshold was chosen on the same 45 alarms, so this is exploratory. Confidence-based cascades did not help: Qwen 1.5B$\to$3B ($\tau{=}0.6$) scored 0.563 few-shot against 0.591 for 3B alone. Raw confidence often does not track correctness: Qwen2.5-3B has a confidence AUROC of 0.25, i.e.\ it is more confident when wrong.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\columnwidth, height=4.3cm,
+  xlabel={Coverage (fraction resolved without agent)}, ylabel={Action error on resolved},
+  xmin=0.45, xmax=1.03, ymin=0.1, ymax=0.4,
+  label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  axis x line*=bottom, axis y line*=left, grid=major, grid style={gray!25}]
+\addplot[accent, thick, mark=*, mark size=1.4pt] coordinates {
+ (1.0,0.3556) (0.9111,0.3171) (0.8667,0.3077) (0.8222,0.2973) (0.7556,0.2353)
+ (0.7333,0.2424) (0.6667,0.2667) (0.5556,0.24) (0.5111,0.1739)};
+\node[font=\tiny, anchor=west] at (axis cs:0.515,0.168) {margin $\ge$ 0.5: 51\%, 17.4\%};
+\node[font=\tiny, anchor=east] at (axis cs:0.995,0.37) {no gate: 35.6\%};
+\end{axis}
+\end{tikzpicture}
+\caption{Selective risk vs.\ coverage for a gate on Jev's action margin (thresholds 0 to 0.5).}
+\label{fig:gate}
+\end{figure}
+
+\subsection{Hypotheses: expected vs.\ measured}
+
+Table~\ref{tab:hyp} summarizes our pre-stated hypotheses. Four held, three held partly and three failed.
+
+\begin{table}[t]
+\centering
+\caption{Hypotheses and outcomes.}
+\label{tab:hyp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{3.1cm}L{3.6cm}c@{}}
+\toprule
+Hypothesis & Measured & Held \\
+\midrule
+Typed outputs are sub-second, \$0 & Strands 0.46\,s/alarm on one GPU & yes \\
+Prefix KV reuse speeds scoring & 6.3$\times$, identical decisions & yes \\
+Rules in prompt beat synthetic fine-tuning & Strands 0.720 vs Laya 0.421 & yes \\
+Fixed-label heads fix Laya & ModernBERT 0.684 vs 0.421 & yes \\
+Councils beat members & Strands+Jev best, n.s.\ vs Jev; Qwen councils no & partly \\
+Debiasing helps & essential at 0.5B, worse at 1.5B & partly \\
+Few-shot examples help & only Qwen 0.5B few-shot-only & partly \\
+Synthetic data transfers & 83\% synthetic, 33\% real actions & no \\
+Cascade beats larger model & 0.563 vs 0.591 & no \\
+Gate resolves 60--90\% & 51\% at 17.4\% error & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\textbf{Interpretation.} For this task, domain knowledge placed in a small typed model beats more data, larger generic LLMs and confidence routing. The rules in Strands' prompt encode exactly the distinctions the rule-breaking alarms test; synthetic data generated from eight alarms cannot. Typed outputs also make the system composable: because every backend returns probabilities over the same options, councils are free, and a hosted and an on-prem model can be combined without retraining. The efficiency work matters most for generic open LLMs, where prefill dominates; for typed models the cost is already one short pass.
+
+\textbf{Case study.} Alarm ALR-CH6-A03 is a low-severity (1 of 5) informational alert on a chiller with oil pressure trending down; the correct action is to wake the investigator because the compressor motor is failing. Rules trust the severity and say keep watching, as does Qwen2.5-3B with near-certain confidence. Strands and Jev both escalate, and so does the council, but with a margin of only 0.13. That is the right routing, since the council's diagnosis (condenser fouling) is wrong and the agent is needed.
+
+\textbf{Limitations.} (1)~45 alarms are too few to separate the top three systems. (2)~The agent's cost and latency are estimates; we did not run it on the benchmark. (3)~Latencies come from different hardware. (4)~The gate's threshold was chosen in-sample and the gate uses a hosted model, so it is not yet an on-prem solution, and 17\% error is too high for safety-critical actions. (5)~Headline council p-values are uncorrected. (6)~Only Qwen2.5 up to 3B was tested as a generic open LLM.
+
+\textbf{Future work.} Run the Investigator on the same alarms to measure, not estimate, the savings; label more alarms from more sites, using operator feedback; and build a calibrated on-prem gate on Strands or the council with a threshold that carries an error guarantee.
+
+\section{Conclusion}
+
+The Watcher shows that most industrial alarms do not need a full LLM agent. A 2B on-prem typed model answers six triage questions in under half a second, a free council with a hosted typed model reaches 0.794, significantly above rules, and a confidence gate could halve agent calls. Shared-prefix KV caching makes open LLMs $6.3\times$ cheaper to use as typed scorers with identical outputs, and our ablations show that debiasing and calibration help small models but are not free at larger ones. All runs, per-alarm predictions and tests are public.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\appendices
+
+\section{AI Use Disclosure}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.5cm}L{2.6cm}L{3.6cm}@{}}
+\toprule
+Tool & Used for & How we checked \\
+\midrule
+Claude (Anthropic) & Code for backends, evaluation and statistics scripts; drafting README, slides and this report & Re-ran every experiment, recomputed all reported numbers from per-alarm result files, unit tests pin published values, reviewed all code \\
+GitHub Copilot & Code completion and boilerplate & Manual review \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The analysis, interpretations and conclusions are our own; all AI assistance is disclosed here and in the repository README (Section~9).
+
+\section{Contributions}
+
+\textbf{Bhuvi Ghosh}: Watcher architecture, 45-alarm benchmark, evaluation framework, Strands backend, Laya pipeline. \textbf{Gultaj Seyid}: ModernBERT and classical baselines, jevos, unified decision evaluation, MCP end-to-end tests. \textbf{Nitish Ramaraj}: Qwen/open-LLM backend, KV-cache scorer, debiasing and calibration, councils, cascades, significance testing. \textbf{Amy Nyemah}: Kev backend, Jev API client, Kev/Jev evaluation, selective automation.
+
+\end{document}

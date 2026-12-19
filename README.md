@@ -22,7 +22,7 @@
 
 *Required for each member, written by that member, 2 to 4 sentences: what you built or measured, which files, and which workflow steps you led. Course staff will ask you technical questions about this part at the presentation.*
 
-- **Nitish Ramaraj:** Built the Qwen/open-LLM log-prob decision backend with permutation debiasing, shared-prefix KV cache optimization (6.3x speedup), and council/cascade ensemble methods (`src/jev/qwen_backend.py`, `src/jev/nli_backend.py`, `src/jev/factory.py`). Implemented the Qwen eval harness, cross-team council, and statistical significance analysis with bootstrap CIs and paired sign-flip tests (`src/evaluation/qwen_eval.py`, `src/evaluation/team_council.py`, `src/evaluation/significance.py`). Wrote the Qwen backend documentation (`docs/qwen-watcher.md`).
+- **Nitish Ramaraj:** Built the Qwen/open-LLM log-prob decision backend with permutation debiasing, shared-prefix KV cache optimization (6.3x speedup), and council/cascade ensemble methods (`src/jev/qwen_backend.py`, `src/jev/nli_backend.py`, `src/jev/factory.py`). Implemented the Qwen eval harness, the KV-cache benchmark, the debiasing and contextual-calibration ablations on the 45-alarm set, the cross-team councils, and the significance analysis with bootstrap CIs, exact paired sign-flip tests, Holm correction and leave-one-alarm-out selection (`src/evaluation/qwen_eval.py`, `src/evaluation/qwen_bench_cache.py`, `src/evaluation/team_council.py`, `src/evaluation/team_council_45.py`, `src/evaluation/significance_45.py`). Wrote the Qwen backend documentation (`docs/qwen-watcher.md`).
 - **Gultaj Seyid:** Built the plain ModernBERT baseline (6 fixed-label heads), classical baselines (logistic regression and gradient boosting), and the jevos open-source CPU backend integration (`src/bert_baseline/`, `src/classical_baseline/`, `src/jev/jevos_backend.py`). Implemented the unified `decision_eval.py` evaluation script with calibration and escalation-error metrics, and ran the 45-alarm benchmark for all new backends (`src/evaluation/bert_eval.py`, `src/evaluation/classical_eval.py`, `src/evaluation/decision_eval.py`). Built the MCP E2E test suite for the vibration server and authored the OpenAI/BERT baselines documentation (`docs/openai-bert-baselines.md`).
 - **Amy Nyemah:** Integrated the Kev 0.8B local decision backend with batch inference support and the Jev System One API client (`src/jev/kev_backend.py`, `src/jev/client.py`). Ran the Kev evaluation across three prompting variants (zero-shot, few-shot, few-shot-only) and the Jev evaluation on the expanded 45-alarm benchmark (`src/evaluation/kev_eval.py`, `src/evaluation/jev_eval.py`). Implemented the Jev selective automation analysis with confidence-margin thresholds (`src/evaluation/jev_selective_eval.py`).
 - **Bhuvi Ghosh:** Designed the Watcher two-tier triage architecture and built the Laya fine-tuned ModernBERT training pipeline including synthetic data generation, multi-task training, calibration, and ONNX export (`src/laya/`). Implemented the Strands Decider backend with detailed state engineering and ran evaluations across zero-shot, few-shot, and contrastive variants (`src/evaluation/strands_eval.py`). Expanded the eval from 8 to 45 alarms with rule-breaking test categories (A–D), built the shared evaluation infrastructure (`src/evaluation/alarm_loader.py`, `src/evaluation/triage_common.py`), and led the overall project design and documentation.
@@ -33,8 +33,8 @@
 | --- | --- |
 | GitHub repository | https://github.com/bhuvighosh3/AssetOpsBench-watcher |
 | Experiment-tracking dashboard (static) | [Live Dashboard](https://bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/index.html) — interactive charts, leaderboard, training curves, system metrics |
-| Final report | [`deliverables/Team4_HPML_Final_Report.pdf`](deliverables/) |
-| Final presentation | [`deliverables/presentation.pdf`](deliverables/presentation.pdf) |
+| Final report | [`deliverables/Team4_HPML_Final_Report.pdf`](deliverables/Team4_HPML_Final_Report.pdf) (LaTeX source: [`report/`](report/)) |
+| Final presentation | [`deliverables/Team4_HPML_Final_Presentation.pdf`](deliverables/Team4_HPML_Final_Presentation.pdf) (Slidev source: [`presentation/`](presentation/)) |
 | Interactive results report | [Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) |
 | Blog post | [Does Every Industrial Alarm Need an LLM?](https://medium.com/@seidova.gultaj/does-every-industrial-alarm-need-an-llm-3ebede86d6fb) |
 
@@ -46,7 +46,7 @@ The report and presentation in `deliverables/` are the same files uploaded to Co
 
 Industrial plants generate hundreds of alarms daily. Current approaches route every alarm to an expensive LLM agent (the **Investigator**), costing ~$0.10–0.50 per alarm in API calls and taking 5–30 seconds per response. Most alarms are routine — they don't need a full LLM reasoning chain.
 
-**The Watcher** is a fast first-responder that triages alarms in under a second using typed decision models. It answers 6 structured questions per alarm, and only escalates to the Investigator when confidence is low. This cuts LLM costs by 60–90% while maintaining triage accuracy. We targeted **inference** optimization, addressing the **compute cost and latency** bottleneck of routing every alarm through a full LLM agent.
+**The Watcher** is a fast first-responder that triages alarms in under a second using typed decision models. It answers 6 structured questions per alarm, and only escalates to the Investigator when confidence is low. In our exploratory gate analysis it resolves 51% of alarms without the agent at 17.4% action error, roughly halving LLM calls (we had predicted 60–90%). We targeted **inference** optimization, addressing the **compute cost and latency** bottleneck of routing every alarm through a full LLM agent.
 
 The core research question: **Does domain-specific fine-tuning meaningfully outperform zero-shot typed prompting for alarm triage, and does the confidence gap change escalation behavior?**
 
@@ -61,7 +61,7 @@ The core research question: **Does domain-specific fine-tuning meaningfully outp
   - Laya (ModernBERT-large 421M fine-tuned encoder, 3 classification heads)
   - Plain ModernBERT (395M, 6 fixed-label heads)
   - Jevos (open-source CPU decision model, OpenVINO int8)
-  - Qwen2.5-1.5B/3B (off-the-shelf instruct LLMs, log-prob scoring)
+  - Qwen2.5-0.5B/1.5B/3B (off-the-shelf instruct LLMs, log-prob scoring), Qwen3-Reranker-0.6B, ModernBERT-large NLI
   - Classical baselines: logistic regression, gradient boosting
   - Rule baselines: severity-only, severity+state, full heuristics
 - **Framework:** PyTorch 2.x, HuggingFace Transformers, OpenVINO, scikit-learn
@@ -75,15 +75,20 @@ The core research question: **Does domain-specific fine-tuning meaningfully outp
 
 ## 3. Baseline, Bottleneck and Optimizations
 
-- **Baseline:** Every alarm routed to a full LLM Investigator agent. Cost: $0.10–0.50 per alarm, 5–30 seconds latency. For a plant with 200 alarms/day: $20–100/day, 1–2 hours wall-clock time.
+- **Baseline:** Every alarm routed to a full LLM Investigator agent. Cost: $0.10–0.50 per alarm, 5–30 seconds latency. For a plant with 200 alarms/day: $20–100/day and 17–100 minutes of agent time. These are planning estimates; we did not run the Investigator on the benchmark.
 - **Bottleneck:** Compute cost and latency — most alarms are routine and don't need full LLM reasoning. The bottleneck is *unnecessary inference* on easy alarms.
+- **Profiling:** per-alarm wall-clock timing (`time.perf_counter` with `torch.cuda/mps.synchronize`, warm-up discarded) logged in every results file, plus token counting for the open-LLM scorer. Scoring one alarm with an open LLM takes 17 prompt variants; each re-encodes the same 1,669-token alarm context and adds only ~87 tokens, so 89% of the ~29.9k tokens processed per alarm are a repeated prefix. That redundant prefill was the throughput bottleneck ([`src/evaluation/qwen_bench_cache.py`](src/evaluation/qwen_bench_cache.py)).
 
 | Hypothesis | Optimization | Predicted effect | Measured effect |
 | --- | --- | --- | --- |
-| Typed decision models can answer structured questions without text generation | Replace LLM agent with pointer-head/classifier models (Strands 2B, Kev 0.8B) | Sub-second latency, $0 per alarm | Strands: ~100ms, $0; Kev: ~1.6–4s, $0 |
+| Typed decision models can answer structured questions without text generation | Replace LLM agent with pointer-head/classifier models (Strands 2B, Kev 0.8B) | Sub-second latency, $0 per alarm | Strands: 0.46 s/alarm on one L4, $0; Kev: ~1.6–4s, $0 |
 | Fine-tuning on synthetic data captures domain patterns | Fine-tune ModernBERT on 30k synthetic examples (Laya) | High accuracy on real alarms | 83.2% synthetic val, but only 33.3% action accuracy on real alarms (domain gap) |
 | Structured prompting with decision rules outperforms fine-tuning in small-data regimes | Add equipment profiles + decision rules to zero-shot prompts (Strands) | Better generalization to novel alarm types | Strands 0.720 vs Laya 0.421 — zero-shot wins by a wide margin |
 | Confidence-gated escalation reduces unnecessary LLM calls | Only escalate alarms with confidence < threshold to Investigator | 60–90% of alarms resolved without LLM | Jev selective analysis: at margin 0.50, 51% coverage with 17.4% error rate (down from 35.6%) |
+| Reusing the shared-prefix KV cache removes redundant prefill | Encode the alarm once, batch the 17 short question suffixes over the cached prefix, batch size set by a KV-memory budget | Several-fold faster, identical outputs | 11.516 s → 1.818 s per alarm (6.33×) on Qwen2.5-0.5B / Apple MPS; identical decisions, max log-prob diff 0.0 |
+| Permutation debiasing removes position bias | Show options in 4 cyclic orders, average probabilities | Better accuracy | Essential at 0.5B (without it, `ignore` on every alarm); hurts 1.5B in 3 of 4 prompts |
+| Contextual calibration fixes the prompt prior | Divide out a content-free ("N/A") prior | Better accuracy and calibration | 0.5B zero-shot 6/45 → 16/45 actions (+0.110); 1.5B zero-shot ECE 0.214 → 0.107 |
+| A confidence cascade beats the larger model | Run Qwen 1.5B, defer to 3B when margin < τ | Higher score at lower cost | No: 0.563 vs 0.591 for 3B alone (few-shot) |
 | Fixed-label heads close the domain gap vs Laya's dynamic heads | Plain ModernBERT with one head per question, fixed label set | Better than Laya on real alarms | BERT 0.684 (31/45) vs Laya 0.421 (15/45), p=0.001 |
 | Classical models match neural on action accuracy | Logistic regression / gradient boosting on hand-built features | Competitive action accuracy | logreg: 33/45 actions (tied with rule baseline), 0.670 overall, 2ms latency |
 
@@ -97,24 +102,24 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 | --- | --- | --- | --- | --- |
 | Weighted score (0–1) | 0.691 | 0.766 | **0.794** | [`results/team_council_45.json`](results/team_council_45.json) |
 | Action accuracy | 33/45 (73.3%) | 29/45 (64.4%) | 35/45 (77.8%) | [`results/team_council_45.json`](results/team_council_45.json) |
-| Failure code accuracy | ~0% | 86.7% | — | [`results/jev_eval_results.json`](results/jev_eval_results.json) |
-| Latency per alarm | <1ms | 98ms (Jev), 100ms (Strands) | Sub-second vs 5–30s Investigator | [`results/strands_v2_results_45.json`](results/strands_v2_results_45.json) |
-| Cost per alarm | $0 | $0 (local) / ~$0.002 (API) | 60–90% reduction vs Investigator | — |
+| Failure code accuracy | 60.0% | 86.7% | — | [`results/jev_eval_results.json`](results/jev_eval_results.json) |
+| Latency per alarm | <1ms | 98ms (Jev, hosted), 0.46 s (Strands, L4) | ~0.5 s vs an estimated 5–30 s for the Investigator | [`results/strands_v2_results_45.json`](results/strands_v2_results_45.json) |
+| Cost per alarm | $0 | $0 (local) / ~$0.002 (API) | ~50% fewer Investigator calls with a margin ≥ 0.5 gate (exploratory, est. $10–50/day instead of $20–100) | [`results/jev_selective_results.json`](results/jev_selective_results.json) |
 | Peak GPU memory | — | ~4GB (Strands 2B on L4) | — | — |
 
 ### Full leaderboard (45 alarms)
 
 | Backend | Type | Avg Score | Action Accuracy | Cost | Latency |
 |---------|------|-----------|-----------------|------|---------|
-| council: Strands + Jev | Post-hoc ensemble (avg probs) | **0.794** | 35/45 (77.8%) | API | ~0.2s |
-| council: Strands + Jev + Kev | Post-hoc ensemble (avg probs) | 0.792 | **38/45 (84.4%)** | API | ~4s |
+| council: Strands + Jev | Post-hoc ensemble (avg probs) | **0.794** | 35/45 (77.8%) | API | ~0.5s |
+| council: Strands + Jev + Kev few-shot-only † | Post-hoc ensemble (avg probs) | 0.792 | **38/45 (84.4%)** | API | ~4s |
 | `jev` zero-shot | Hosted System One API | 0.766 | 29/45 (64.4%) | API | 0.098s |
-| `strands` zero-shot | 2B open model + rules | 0.720 | 31/45 (68.9%) | $0 | ~100ms GPU |
-| `strands` few-shot | 2B open model + rules + examples | 0.720 | 31/45 (68.9%) | $0 | ~100ms GPU |
+| `strands` zero-shot | 2B open model + rules | 0.720 | 31/45 (68.9%) | $0 | 0.46s GPU |
+| `strands` few-shot | 2B open model + rules + examples | 0.720 | 31/45 (68.9%) | $0 | 0.45s GPU |
 | Rule baseline v2 (severity+state) | Deterministic rules | 0.691 | 33/45 (73.3%) | $0 | <1ms |
 | `bert` plain ModernBERT | Fine-tuned 395M encoder, 6 fixed-label heads | 0.684 | 31/45 (68.9%) | $0 | ~70–110ms GPU |
 | `logreg` | Logistic regression per question | 0.670 | **33/45 (73.3%)** | $0 | ~2ms CPU |
-| `strands` contrastive | 2B open model + rules + contrastive pairs | 0.665 | **33/45 (73.3%)** | $0 | ~100ms GPU |
+| `strands` contrastive | 2B open model + rules + contrastive pairs | 0.665 | **33/45 (73.3%)** | $0 | 0.69s GPU |
 | `gboost` | Gradient boosting per question | 0.660 | **33/45 (73.3%)** | $0 | ~130ms CPU |
 | `jevos` zero-shot | Open-source CPU decision model (OpenVINO int8) | 0.654 | 20/45 (44.4%) | $0 | ~21s CPU |
 | Rule baseline v1 (severity only) | Deterministic rules | 0.647 | 25/45 (55.6%) | $0 | <1ms |
@@ -136,9 +141,11 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 | `qwen` Qwen2.5-1.5B contrastive | Off-the-shelf 1.5B + contrastive pairs | 0.441 | 19/45 (42.2%) | $0 | ~0.3s GPU |
 | `laya` | Fine-tuned 421M encoder | 0.421 | 15/45 (33.3%) | $0 | ~0.3s GPU |
 
+† Kev's slot uses its best 8-alarm variant. With the variant declared for the 45 alarms (Kev zero-shot) this council scores 0.776, 35/45 ([`results/team_council_45_vs_jev.md`](results/team_council_45_vs_jev.md)).
+
 **Measurement method:** Single run per backend (deterministic or temperature=0). Latency is wall-clock per alarm averaged over 45 alarms. Warm-up: 1 alarm discarded before timing for GPU backends.
 
-**Headline result:** A post-hoc council of Strands + Jev achieves the highest overall score (0.794, 35/45 actions; p=0.001 vs Strands few-shot, but its +0.028 over Jev, the best single backend, is not significant: p=0.16) — adding Kev pushes action accuracy to 84.4% (38/45). Among single backends, structured zero-shot prompting with decision rules (Strands 2B, 0.720) outperforms fine-tuning on 30k synthetic examples (Laya 421M, 0.421) by 71% on real industrial alarms, while the hosted Jev API achieves 0.766 — all at sub-second latency and $0 per alarm for local backends, compared to $0.10–0.50 and 5–30 seconds for a full LLM Investigator.
+**Headline result:** A post-hoc council of Strands + Jev achieves the highest overall score (0.794, 35/45 actions; p=0.001 vs Strands few-shot, but its +0.028 over Jev, the best single backend, is not significant: p=0.16) — adding Kev few-shot-only pushes action accuracy to 84.4% (38/45), though with Kev zero-shot it is 35/45. Among single backends, structured zero-shot prompting with decision rules (Strands 2B, 0.720) outperforms fine-tuning on 30k synthetic examples (Laya 421M, 0.421) by 71% on real industrial alarms, while the hosted Jev API achieves 0.766 — all at sub-second latency and $0 per alarm for local backends, compared to $0.10–0.50 and 5–30 seconds for a full LLM Investigator.
 
 ---
 
@@ -150,11 +157,13 @@ All backends evaluated on 45 alarms, 6 questions each (270 total). Scoring weigh
 ├── LICENSE                          # Apache 2.0
 ├── pyproject.toml                   # pinned versions (uv.lock for exact pins)
 ├── requirements.txt                 # pip-installable pinned dependencies
-├── deliverables/                    # final report PDF and presentation
+├── deliverables/                    # Team4_HPML_Final_Report.pdf, Team4_HPML_Final_Presentation.pdf
+├── report/                          # IEEE LaTeX source of the final report (main.tex, refs.bib)
+├── presentation/                    # Slidev source of the final presentation
 ├── results/                         # JSON results, Markdown reports, significance analysis
 ├── notebook/                        # analysis notebooks
 ├── docs/                            # detailed write-ups per backend
-├── configs/                         # (via pyproject.toml and src/laya/config/)
+├── configs/                         # where every run setting lives (see configs/README.md)
 ├── scripts/                         # preflight, data checks
 └── src/
     ├── jev/                         # Decision backend abstraction
@@ -300,8 +309,9 @@ All scripts save full results (predictions, probabilities, scoring) to `results/
 # Evaluate any backend against ground truth
 PYTHONPATH=src python src/evaluation/decision_eval.py --provider strands --synthetic 0
 
-# Statistical significance
-PYTHONPATH=src python src/evaluation/significance.py
+# Statistical significance (45 alarms: CIs, exact paired tests, Holm, LOO councils)
+PYTHONPATH=src python src/evaluation/significance_45.py
+PYTHONPATH=src python src/evaluation/team_council.py --all
 ```
 
 ### 6.5 Profiling
@@ -325,6 +335,16 @@ uv sync --group laya
 PYTHONPATH=src python src/evaluation/strands_eval.py --all    # Strands: 0.720, 31/45 actions
 PYTHONPATH=src python src/evaluation/rule_baseline.py --all   # Rules:   0.691, 33/45 actions
 PYTHONPATH=src python src/evaluation/laya_eval.py --all       # Laya:    0.421, 15/45 actions
+```
+
+### 6.7 Report and Presentation
+
+```bash
+# Report (IEEE LaTeX; the same source compiles unchanged in Overleaf with pdfLaTeX)
+cd report && tectonic main.tex && cp main.pdf ../deliverables/Team4_HPML_Final_Report.pdf
+
+# Slides (Slidev)
+cd presentation && npm ci && npx slidev export slides.md --format pdf --output ../deliverables/Team4_HPML_Final_Presentation.pdf
 ```
 
 **Checkpoints:** Laya and BERT checkpoints are in `checkpoints/` within the repo. Strands and Qwen models download automatically from HuggingFace.
@@ -554,7 +574,7 @@ ALR-CH6-002  -->  Investigator (LLM agent)  -->  "keep_watching"
                   Doesn't know ALR-CH6-001 already flagged the same root cause
 ```
 
-A plant with 200 alarms/day spends $20–100/day and 1–2 hours of wall-clock LLM time. Most of those alarms are routine.
+A plant with 200 alarms/day spends an estimated $20–100/day and 17–100 minutes of LLM agent time. Most of those alarms are routine.
 
 **With The Watcher** — fast triage first, escalate only when uncertain:
 
@@ -571,7 +591,7 @@ ALR-CH6-003  -->  Watcher (0.8s, $0)  -->  "ignore" (confidence: 0.38)
                                      Investigator confirms: "ignore" (transient spike)
 ```
 
-The Watcher resolves 60–90% of alarms without touching the LLM. The Investigator only sees alarms the Watcher is uncertain about — the hard cases where full reasoning actually helps. Same 200 alarms/day costs $2–10 instead of $20–100.
+The Watcher resolves alarms it is confident about without touching the LLM (51% in our exploratory gate analysis, where we had predicted 60–90%). The Investigator only sees alarms the Watcher is uncertain about — the hard cases where full reasoning actually helps. The same 200 alarms/day would cost an estimated $10–50 instead of $20–100.
 
 ### Anatomy of a query
 
