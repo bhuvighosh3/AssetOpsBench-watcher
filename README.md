@@ -335,6 +335,7 @@ uv sync --group laya
 PYTHONPATH=src python src/evaluation/strands_eval.py --all    # Strands: 0.720, 31/45 actions
 PYTHONPATH=src python src/evaluation/rule_baseline.py --all   # Rules:   0.691, 33/45 actions
 PYTHONPATH=src python src/evaluation/laya_eval.py --all       # Laya:    0.421, 15/45 actions
+PYTHONPATH=src python src/evaluation/team_council.py --all    # Council Strands+Jev: 0.794, 35/45 (headline; CPU, seconds, from saved probabilities)
 ```
 
 ### 6.7 Report and Presentation
