@@ -43,13 +43,9 @@ mdc: true
 
 </div>
 
-<!--
-[0:10 · Bhuvi] One sentence: "We built a fast triage layer that answers routine alarms itself and only calls the expensive LLM agent when it is unsure." Then go.
--->
-
 ---
 
-<div class="arc"><span class="on">Problem</span><span class="">Approach</span><span class="">Challenge</span><span class="">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="on">Problem</span><span class="">Approach</span><span class="">Challenge</span><span class="">Models</span><span class="">Results</span><span class="">Optimize</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>01</b>The problem</div>
 
@@ -71,13 +67,9 @@ mdc: true
 
 <div class="small" style="margin-top:36px">Investigator cost, latency and the 200/day load are planning estimates for a full LLM agent; we did not run the Investigator itself on the benchmark.</div>
 
-<!--
-[0:45 · Bhuvi] Land the pain: every alarm, slow and paid. Then the turn: most alarms are routine. End on the question.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="on">Approach</span><span class="">Challenge</span><span class="">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="on">Approach</span><span class="">Challenge</span><span class="">Models</span><span class="">Results</span><span class="">Optimize</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>02</b>Our approach</div>
 
@@ -108,13 +100,9 @@ mdc: true
 
 <div class="body" style="margin-top:40px;color:#5b6875"><b style="color:#0f2b46">Margin</b> = P(top answer) − P(second answer) on the action question. <b style="color:#0f2b46">Council</b> = averaging the saved probabilities of several models after the fact, at no extra inference cost.</div>
 
-<!--
-[0:40 · Bhuvi] Typed = fixed answers with probabilities, not free text. That gives us two things for free: a confidence to gate on, and models we can average.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="on">Challenge</span><span class="">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="on">Challenge</span><span class="">Models</span><span class="">Results</span><span class="">Optimize</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>03</b>Why it's hard</div>
 
@@ -153,13 +141,9 @@ mdc: true
 
 <div class="small" style="margin-top:12px">Extends IBM’s AssetOpsBench with the 45-alarm suite, a pluggable <code>DecisionBackend</code> interface and one shared scorer for every model.</div>
 
-<!--
-[0:45 · Bhuvi] Rules are a strong, honest baseline: great on action, blind on diagnosis. That's the gap we're closing.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="on">Models</span><span class="">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="on">Models</span><span class="">Results</span><span class="">Optimize</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>04</b>Design space</div>
 
@@ -187,15 +171,49 @@ mdc: true
 
 <div class="small" style="margin-top:22px">Hardware: NVIDIA L4 24 GB; Colab T4; Apple M-series (MPS, MLX); CPU for rules, classical ML, NLI and jevos (int8). Stack: PyTorch, Hugging Face Transformers, Strands SDK, OpenVINO, MLX, scikit-learn.</div>
 
-<!--
-[0:50 · Gultaj] Each row answers a deployment question. Don't read the table: point at the on-prem column, then at the two winners.
--->
+---
+
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="on">Results</span><span class="">Optimize</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+
+<div class="kicker"><b>05</b>Results</div>
+
+# A free council of two models scores best
+
+<div class="bars" style="margin-top:14px">
+<span class="hdr">Backend</span><span class="hdr">Weighted score (0–1)</span><span class="hdr">Score</span><span class="hdr">Actions</span><span class="hdr">Latency</span>
+<b>Council: Strands + Jev</b><div class="track"><div class="fill ens" style="width:79.4%"></div></div><b>0.794</b><b>35/45</b><span>~0.5 s</span>
+<span>Jev (hosted API)</span><div class="track"><div class="fill hosted" style="width:76.6%"></div></div><span>0.766</span><span>29/45</span><span>0.1 s</span>
+<b>Strands 2B (on-prem)</b><div class="track"><div class="fill local" style="width:72.0%"></div></div><b>0.720</b><span>31/45</span><span>0.46 s</span>
+<span>Rules v2 (baseline)</span><div class="track"><div class="fill rules" style="width:69.1%"></div></div><span>0.691</span><span>33/45</span><span>&lt;1 ms</span>
+<span>ModernBERT, 6 heads</span><div class="track"><div class="fill weak" style="width:68.4%"></div></div><span>0.684</span><span>31/45</span><span>~0.1 s</span>
+<span>Logistic regression</span><div class="track"><div class="fill weak" style="width:67.0%"></div></div><span>0.670</span><span>33/45</span><span>2 ms</span>
+<span>jevos (CPU, int8)</span><div class="track"><div class="fill weak" style="width:65.4%"></div></div><span>0.654</span><span>20/45</span><span>21 s</span>
+<span>Qwen council 0.5B+3B+reranker</span><div class="track"><div class="fill weak" style="width:62.4%"></div></div><span>0.624</span><span>24/45</span><span>~3.6 s</span>
+<span>Qwen 2.5 3B</span><div class="track"><div class="fill weak" style="width:59.9%"></div></div><span>0.599</span><span>25/45</span><span>0.6 s</span>
+<span>Kev 0.8B</span><div class="track"><div class="fill weak" style="width:58.3%"></div></div><span>0.583</span><span>17/45</span><span>4 s</span>
+<span>Laya (fine-tuned)</span><div class="track"><div class="fill weak" style="width:42.1%"></div></div><span>0.421</span><span>15/45</span><span>0.15 s</span>
+</div>
+
+<div class="legend" style="margin-top:10px">
+<span><i style="background:#0f2b46"></i>ensemble</span>
+<span><i style="background:#b7791f"></i>hosted API</span>
+<span><i style="background:#1f5f9e"></i>on-prem</span>
+<span><i style="background:#c4d3e3"></i>on-prem, below rules</span>
+<span><i style="background:#9aa6b2"></i>rules</span>
+<span style="margin-left:auto">11 of 48 runs shown · latency on different hardware, not a controlled comparison</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px 28px;margin-top:12px">
+<div class="panel accent"><div class="body"><b>Models win on diagnosis.</b> Jev's failure code 0.87 vs rules 0.60; failure mode 0.56 vs 0.31.</div></div>
+<div class="panel"><div class="body"><b>Rules beat every single model on action</b> (33/45). Only councils do better: 35/45.</div></div>
+<div class="panel"><div class="body"><b>Bigger open LLMs help little.</b> Qwen 0.5B → 1.5B: +0.19; 1.5B → 3B: +0.04 (p = 0.25).</div></div>
+</div>
 
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="on">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Results</span><span class="on">Optimize</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
-<div class="kicker"><b>05</b>Bottleneck → optimization</div>
+<div class="kicker"><b>06</b>Bottleneck → optimization</div>
 
 # KV-cache reuse: 6.3× faster, identical decisions
 
@@ -233,15 +251,11 @@ mdc: true
 
 </div>
 
-<!--
-[0:50 · Nitish] Measure first: 17 prompts per alarm, each re-encoding the same 1,700 tokens. Fix: encode once, reuse the KV cache, batch the suffixes: 11.5 s to 1.8 s, identical decisions. Ablations: debiasing is essential at 0.5B and calibration adds more; at 1.5B debiasing hurts. If asked why 1.8 s isn't sub-second: Qwen is the slowest family; the cache is what made the full Qwen sweep feasible on a laptop.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="on">Optimize</span><span class="">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Results</span><span class="on">Optimize</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
-<div class="kicker"><b>06</b>Hypothesis → measurement</div>
+<div class="kicker"><b>07</b>Hypothesis → measurement</div>
 
 # What we expected, and what we measured
 
@@ -264,55 +278,9 @@ mdc: true
 
 <div class="panel accent" style="margin-top:12px"><div class="body"><b>Four held, three partly, three failed.</b> The failures taught us the most: confidence that doesn’t track correctness can’t route or gate, and synthetic data from 8 alarms can’t teach real diversity.</div></div>
 
-<!--
-[1:00 · Nitish] This is the HPML core. Don't read every row: name the four that held in one breath, then spend the time on the three that failed.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="on">Results</span><span class="">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
-
-<div class="kicker"><b>07</b>Results</div>
-
-# A free council of two models scores best
-
-<div class="bars" style="margin-top:14px">
-<span class="hdr">Backend</span><span class="hdr">Weighted score (0–1)</span><span class="hdr">Score</span><span class="hdr">Actions</span><span class="hdr">Latency</span>
-<b>Council: Strands + Jev</b><div class="track"><div class="fill ens" style="width:79.4%"></div></div><b>0.794</b><b>35/45</b><span>~0.5 s</span>
-<span>Jev (hosted API)</span><div class="track"><div class="fill hosted" style="width:76.6%"></div></div><span>0.766</span><span>29/45</span><span>0.1 s</span>
-<b>Strands 2B (on-prem)</b><div class="track"><div class="fill local" style="width:72.0%"></div></div><b>0.720</b><span>31/45</span><span>0.46 s</span>
-<span>Rules v2 (baseline)</span><div class="track"><div class="fill rules" style="width:69.1%"></div></div><span>0.691</span><span>33/45</span><span>&lt;1 ms</span>
-<span>ModernBERT, 6 heads</span><div class="track"><div class="fill weak" style="width:68.4%"></div></div><span>0.684</span><span>31/45</span><span>~0.1 s</span>
-<span>Logistic regression</span><div class="track"><div class="fill weak" style="width:67.0%"></div></div><span>0.670</span><span>33/45</span><span>2 ms</span>
-<span>jevos (CPU, int8)</span><div class="track"><div class="fill weak" style="width:65.4%"></div></div><span>0.654</span><span>20/45</span><span>21 s</span>
-<span>Qwen council 0.5B+3B+reranker</span><div class="track"><div class="fill weak" style="width:62.4%"></div></div><span>0.624</span><span>24/45</span><span>~3.6 s</span>
-<span>Qwen 2.5 3B</span><div class="track"><div class="fill weak" style="width:59.9%"></div></div><span>0.599</span><span>25/45</span><span>0.6 s</span>
-<span>Kev 0.8B</span><div class="track"><div class="fill weak" style="width:58.3%"></div></div><span>0.583</span><span>17/45</span><span>4 s</span>
-<span>Laya (fine-tuned)</span><div class="track"><div class="fill weak" style="width:42.1%"></div></div><span>0.421</span><span>15/45</span><span>0.15 s</span>
-</div>
-
-<div class="legend" style="margin-top:10px">
-<span><i style="background:#0f2b46"></i>ensemble</span>
-<span><i style="background:#b7791f"></i>hosted API</span>
-<span><i style="background:#1f5f9e"></i>on-prem</span>
-<span><i style="background:#c4d3e3"></i>on-prem, below rules</span>
-<span><i style="background:#9aa6b2"></i>rules</span>
-<span style="margin-left:auto">11 of 48 runs shown · latency on different hardware, not a controlled comparison</span>
-</div>
-
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px 28px;margin-top:12px">
-<div class="panel accent"><div class="body"><b>Models win on diagnosis.</b> Jev's failure code 0.87 vs rules 0.60; failure mode 0.56 vs 0.31.</div></div>
-<div class="panel"><div class="body"><b>Rules beat every single model on action</b> (33/45). Only councils do better: 35/45.</div></div>
-<div class="panel"><div class="body"><b>Bigger open LLMs help little.</b> Qwen 0.5B → 1.5B: +0.19; 1.5B → 3B: +0.04 (p = 0.25).</div></div>
-</div>
-
-<!--
-[0:55 · Gultaj] Top three: council, Jev, Strands. The story: rules are hard to beat on action; models earn their keep on diagnosis. 48 runs in total, including 16 Qwen ablations; all in results/significance_45.md and team_council_45_vs_jev.md.
--->
-
----
-
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="on">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Results</span><span class="done">Optimize</span><span class="on">Proof</span><span class="">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>08</b>Validation</div>
 
@@ -341,13 +309,9 @@ mdc: true
 
 <div class="small" style="margin-top:30px">Tracking: every run saves per-alarm predictions, full probability distributions, latency and device to <code>results/*_45.json</code>, plus a static dashboard. These numbers are regenerated from those files by <code>significance_45.py</code> and <code>team_council.py --all</code>; tests pin the published values. Headline council p-values are uncorrected.</div>
 
-<!--
-[0:40 · Nitish] Be the honest one: significant against rules, not yet against Jev. That honesty is a strength with this audience.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="done">Proof</span><span class="on">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Results</span><span class="done">Optimize</span><span class="done">Proof</span><span class="on">Demo</span><span class="">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>09</b>Demo · a real alarm from the test set</div>
 
@@ -386,13 +350,9 @@ No open work orders · 1 alarm in 7 days
 <div class="panel warn"><div class="body"><b>Why Qwen can't gate:</b> across 45 alarms, 3B is more confident when it is wrong than when it is right (AUROC 0.25). Here it is 100% sure and wrong.</div></div>
 </div>
 
-<!--
-[1:00 · Amy] Read the alarm: severity 1, "informational". Rules ignore it, Qwen is 100% sure it's fine, both typed models wake the investigator. Low margin → escalated, which is right because the diagnosis needs the LLM.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="done">Proof</span><span class="done">Demo</span><span class="on">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Results</span><span class="done">Optimize</span><span class="done">Proof</span><span class="done">Demo</span><span class="on">Impact</span><span class="">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>10</b>Impact</div>
 
@@ -427,13 +387,9 @@ No open work orders · 1 alarm in 7 days
 
 </div>
 
-<!--
-[0:40 · Amy] Coverage and error are measured from Jev's probabilities; the dollar figures are estimates. Be explicit about the 17% error and that we expected 60–90%: it's the open problem.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="done">Proof</span><span class="done">Demo</span><span class="done">Impact</span><span class="on">Lessons</span><span class="">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Results</span><span class="done">Optimize</span><span class="done">Proof</span><span class="done">Demo</span><span class="done">Impact</span><span class="on">Lessons</span><span class="">Next</span></div>
 
 <div class="kicker"><b>11</b>Lessons</div>
 
@@ -456,13 +412,9 @@ No open work orders · 1 alarm in 7 days
 
 <div class="panel dark" style="margin-top:34px"><div class="body" style="font-size:0.88rem"><b>Takeaway:</b> for industrial triage, <b>domain knowledge in a small typed model</b> beats more data, bigger generic LLMs and clever routing, and a free council on top gives the best score we measured.</div></div>
 
-<!--
-[0:35 · Gultaj] One line per column, then the takeaway. Don't read the lists.
--->
-
 ---
 
-<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Optimize</span><span class="done">Results</span><span class="done">Proof</span><span class="done">Demo</span><span class="done">Impact</span><span class="done">Lessons</span><span class="on">Next</span></div>
+<div class="arc"><span class="done">Problem</span><span class="done">Approach</span><span class="done">Challenge</span><span class="done">Models</span><span class="done">Results</span><span class="done">Optimize</span><span class="done">Proof</span><span class="done">Demo</span><span class="done">Impact</span><span class="done">Lessons</span><span class="on">Next</span></div>
 
 <div class="kicker"><b>12</b>What's next · who did what</div>
 
@@ -486,10 +438,6 @@ No open work orders · 1 alarm in 7 days
 </div>
 
 <div class="small" style="margin-top:10px">AI tools: Claude and GitHub Copilot for code and drafting; every experiment re-run and checked against ground truth (README §9).</div>
-
-<!--
-[0:30 · Amy] Three next steps, then hand to questions.
--->
 
 ---
 
