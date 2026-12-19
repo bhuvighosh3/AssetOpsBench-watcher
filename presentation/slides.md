@@ -24,6 +24,7 @@ mdc: true
 <div class="kicker"><b>The Watcher</b>Fast alarm triage with typed decision models</div>
 <div style="font-family:var(--serif);font-size:3.1rem;font-weight:700;color:#0f2b46;line-height:1.04;letter-spacing:-0.015em;margin-top:0.6rem">Most alarms don’t need<br/>the full LLM agent</div>
 <div style="margin-top:1rem;width:72px;height:3px;background:#1f5f9e"></div>
+<div style="margin-top:0.9rem;font-size:0.8rem;color:#1f5f9e;font-weight:600">github.com/bhuvighosh3/AssetOpsBench-watcher</div>
 </div>
 
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:2rem">
