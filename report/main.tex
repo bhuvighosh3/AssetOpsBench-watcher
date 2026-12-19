@@ -293,24 +293,6 @@ The Watcher shows that most industrial alarms do not need a full LLM agent. A 2B
 
 \appendices
 
-\section{AI Use Disclosure}
-
-\begin{table}[h]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}L{1.5cm}L{2.6cm}L{3.6cm}@{}}
-\toprule
-Tool & Used for & How we checked \\
-\midrule
-Claude (Anthropic) & Code for backends, evaluation and statistics scripts; drafting README, slides and this report & Re-ran every experiment, recomputed all reported numbers from per-alarm result files, unit tests pin published values, reviewed all code \\
-GitHub Copilot & Code completion and boilerplate & Manual review \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\noindent The analysis, interpretations and conclusions are our own; all AI assistance is disclosed here and in the repository README (Section~9).
-
 \section{Contributions}
 
 \textbf{Bhuvi Ghosh}: Watcher architecture, 45-alarm benchmark, evaluation framework, Strands backend, Laya pipeline. \textbf{Gultaj Seyid}: ModernBERT and classical baselines, jevos, unified decision evaluation, MCP end-to-end tests. \textbf{Nitish Ramaraj}: Qwen/open-LLM backend, KV-cache scorer, debiasing and calibration, councils, cascades, significance testing. \textbf{Amy Nyemah}: Kev backend, Jev API client, Kev/Jev evaluation, selective automation.

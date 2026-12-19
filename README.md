@@ -381,22 +381,7 @@ cd presentation && npm ci && npx slidev export slides.md --format pdf --output .
 
 ---
 
-## 9. AI Use Disclosure
-
-**Did your team use any AI tool in this project?**
-
-- [x] Yes, as described below.
-
-| Tool | What we used it for | Files or sections affected | How we checked the result |
-| --- | --- | --- | --- |
-| Claude (Anthropic) | Code generation for decision backends, evaluation scripts, synthetic data pipeline, README drafting | `src/jev/`, `src/laya/`, `src/evaluation/`, `README.md` | Re-ran all experiments independently, verified results against ground truths, reviewed all generated code |
-| GitHub Copilot | Code completion and boilerplate | Various source files | Manual review of all suggestions |
-
-By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
-
----
-
-## 10. License and Citation
+## 9. License and Citation
 
 Released under the [Apache 2.0](LICENSE) License. See [`LICENSE`](LICENSE).
 
