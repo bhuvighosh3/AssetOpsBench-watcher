@@ -35,7 +35,6 @@
 | Experiment-tracking dashboard (static) | [Live Dashboard](https://bhuvighosh3.github.io/AssetOpsBench-watcher/results/dashboard/index.html) — interactive charts, leaderboard, training curves, system metrics |
 | Final report | [`deliverables/Team4_HPML_Final_Report.pdf`](deliverables/Team4_HPML_Final_Report.pdf) (LaTeX source: [`report/`](report/)) |
 | Final presentation | [`deliverables/Team4_HPML_Final_Presentation.pdf`](deliverables/Team4_HPML_Final_Presentation.pdf) (Slidev source: [`presentation/`](presentation/)) |
-| Interactive results report | [Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) |
 | Blog post | [Does Every Industrial Alarm Need an LLM?](https://medium.com/@seidova.gultaj/does-every-industrial-alarm-need-an-llm-3ebede86d6fb) |
 
 The report and presentation in `deliverables/` are the same files uploaded to CourseWorks.
@@ -357,7 +356,7 @@ cd presentation && npm ci && npx slidev export slides.md --format pdf --output .
 - **Dashboard:** [`results/dashboard/index.html`](results/dashboard/index.html) — static interactive dashboard with leaderboard, training curves, system metrics, latency comparison, KV-cache benchmark, permutation debiasing, council ensembles, selective automation, and calibration charts. Open in any browser (no server needed).
 - **Platform:** File-based (no W&B/MLflow). Each eval script writes structured JSON to `results/`.
 - **Run tags:** Files are named by backend and variant (e.g., `strands_v2_results_45.json`, `jev_eval_results.json`, `classical_eval_logreg_45.json`). Runs are tagged as `baseline` (rule baselines), `optimized` (councils, typed decision models), or `failed` (Laya fine-tuning).
-- **Report:** [Interactive Watcher Backend Comparison](https://claude.ai/artifact/42ry2j5qruf2PAanaZ5Fr5) — per-alarm action accuracy, head-to-head rankings, training curves, and deployment recommendations. Static Markdown reports in [`results/significance.md`](results/significance.md), [`results/qwen_report.md`](results/qwen_report.md), and [`results/team_council.md`](results/team_council.md) (legacy 8 alarms), and [`results/significance_45.md`](results/significance_45.md), [`results/qwen_report_45.md`](results/qwen_report_45.md), [`results/team_council_45.md`](results/team_council_45.md) and [`results/team_council_45_vs_jev.md`](results/team_council_45_vs_jev.md) (45 alarms).
+- **Reports:** Static Markdown reports in [`results/significance.md`](results/significance.md), [`results/qwen_report.md`](results/qwen_report.md), and [`results/team_council.md`](results/team_council.md) (legacy 8 alarms), and [`results/significance_45.md`](results/significance_45.md), [`results/qwen_report_45.md`](results/qwen_report_45.md), [`results/team_council_45.md`](results/team_council_45.md) and [`results/team_council_45_vs_jev.md`](results/team_council_45_vs_jev.md) (45 alarms).
 
 ---
 
